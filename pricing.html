@@ -28,6 +28,161 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>
+
+/* =========================================================
+   GROWTHFORGE PRICING PAGE — INLINE PAGE STYLES
+   Prices retained: $750 / $1,500 / $3,000 / $5,000
+========================================================= */
+.pricing-hero{
+  position:relative; overflow:hidden; padding:148px 0 170px;
+  background:
+    radial-gradient(circle at 78% 18%,rgba(37,99,235,.19),transparent 34%),
+    radial-gradient(circle at 16% 82%,rgba(59,130,246,.10),transparent 38%),
+    linear-gradient(180deg,#07111d 0%,#0f172a 100%);
+  color:#fff;
+}
+.pricing-hero:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:52px 52px;
+}
+.pricing-hero .container{position:relative;z-index:1}
+.pricing-hero .hero-content{max-width:920px;margin:auto;text-align:center}
+.pricing-hero .eyebrow{
+  display:inline-flex;padding:9px 19px;margin-bottom:23px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+  color:#93c5fd;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase
+}
+.pricing-hero h1{
+  max-width:900px;margin:0 auto 22px;color:#fff;
+  font:800 clamp(42px,6vw,68px)/1.04 Manrope, sans-serif;letter-spacing:-.045em
+}
+.pricing-hero .lead{max-width:760px;margin:auto;color:rgba(255,255,255,.76);font-size:clamp(16px,2vw,20px);line-height:1.75}
+.pricing-links{display:flex;justify-content:center;flex-wrap:wrap;gap:11px;margin-top:34px}
+.pricing-links a{
+  display:inline-flex;align-items:center;justify-content:center;padding:11px 19px;
+  border:1px solid rgba(255,255,255,.13);border-radius:999px;
+  background:rgba(255,255,255,.06);color:#dbeafe;text-decoration:none;transition:.2s ease
+}
+.pricing-links a:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}
+
+.pricing-package{
+  position:relative;overflow:hidden;margin-top:-92px;padding:0 0 100px;
+  background:
+    radial-gradient(circle at 14% 20%,rgba(37,99,235,.20),transparent 34%),
+    radial-gradient(circle at 86% 12%,rgba(59,130,246,.15),transparent 30%),
+    linear-gradient(180deg,#0b1220 0%,#08111f 52%,#0f172a 100%);
+}
+.pricing-package:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:58px 58px
+}
+.pricing-package .container{position:relative;z-index:1;width:min(1500px,96%);max-width:1500px;margin:auto}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch}
+.pricing-card-inner{
+  position:relative;display:flex;flex-direction:column;min-width:0;height:100%;
+  padding:28px 25px 26px;background:#fff;border:1px solid #e2e8f0;border-radius:22px;
+  box-shadow:0 25px 65px rgba(0,0,0,.19);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease
+}
+.pricing-card-inner:hover{transform:translateY(-6px);border-color:#93c5fd;box-shadow:0 32px 75px rgba(0,0,0,.25)}
+.pricing-card-inner.featured-plan{
+  border:2px solid #2563eb;box-shadow:0 30px 75px rgba(37,99,235,.22)
+}
+.featured-badge{
+  position:absolute;top:16px;right:16px;padding:7px 12px;border-radius:999px;
+  background:#2563eb;color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase
+}
+.pricing-icon{
+  width:52px;height:52px;display:flex;align-items:center;justify-content:center;
+  margin:0 0 17px;border-radius:15px;background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#2563eb
+}
+.pricing-icon svg{width:26px;height:26px}
+.pricing-category{display:block;margin-bottom:7px;color:#2563eb;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.pricing-plan{margin:0 0 16px;color:#64748b;font-size:14px;line-height:1.45}
+.pricing-cost{display:flex;align-items:flex-start;margin:0 0 5px}
+.pricing-cost .currency{margin:6px 4px 0 0;color:#0f172a;font-size:20px;font-weight:800}
+.pricing-cost .amount{color:#0f172a;font:800 clamp(39px,3.4vw,49px)/.98 Manrope,sans-serif;letter-spacing:-.045em}
+.pricing-frequency{margin:0 0 15px;color:#64748b;font-size:14px}
+.pricing-divider{width:100%;height:1px;margin:17px 0;background:#e5e7eb}
+.pricing-description{margin:0 0 16px;color:#475569;font-size:13.5px;line-height:1.6}
+.pricing-list-title{margin:0 0 11px;color:#2563eb;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.pricing-features{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.pricing-features li{position:relative;padding-left:21px;color:#334155;font-size:13px;line-height:1.42}
+.pricing-features li:before{content:"✓";position:absolute;left:0;top:0;color:#2563eb;font-weight:800}
+.pricing-highlight{margin:20px 0 20px;padding:15px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px}
+.highlight-title{display:block;margin-bottom:6px;color:#2563eb;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.pricing-highlight p{margin:0;color:#475569;font-size:12.5px;line-height:1.5}
+.pricing-button{display:block;width:100%;margin-top:auto;text-align:center;text-decoration:none}
+.pricing-card-inner .pricing-button{padding:13px 16px;border-radius:10px;background:#2563eb;color:#fff;font-weight:700;transition:background .2s ease}
+.pricing-card-inner .pricing-button:hover{background:#1d4ed8}
+
+.enterprise-cta{padding:30px 0 90px;background:#0f172a}
+.enterprise-card{
+  max-width:1100px;margin:auto;padding:48px 42px;border-radius:24px;
+  background:linear-gradient(135deg,#111c30,#1e293b);color:#fff;text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.25)
+}
+.enterprise-badge{display:inline-flex;padding:8px 16px;margin-bottom:18px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  color:#93c5fd;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.enterprise-card h2{margin:0 0 16px;color:#fff;font:800 clamp(30px,4vw,42px)/1.12 Manrope,sans-serif}
+.enterprise-card p{max-width:760px;margin:0 auto;color:#cbd5e1;font-size:16px;line-height:1.7}
+.enterprise-features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:30px 0;text-align:left}
+.enterprise-features div{padding:15px 17px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(255,255,255,.05);color:#f8fafc;font-size:13px;font-weight:600}
+.enterprise-card .btn{display:inline-flex;justify-content:center;min-width:280px}
+
+.pricing-comparison,.pricing-details,.faq-section{padding:85px 0;background:#fff}
+.pricing-comparison .container,.pricing-details .container,.faq-section .container{width:min(1200px,92%);margin:auto}
+.pricing-comparison .section-heading,.pricing-details .section-heading,.faq-section .section-heading{max-width:790px;margin:0 auto 38px;text-align:center}
+.pricing-comparison .section-heading h2,.pricing-details .section-heading h2,.faq-section .section-heading h2{color:#0f172a;font:800 clamp(28px,4vw,40px)/1.15 Manrope,sans-serif}
+.pricing-comparison .section-heading p,.pricing-details .section-heading p,.faq-section .section-heading p{color:#64748b;line-height:1.7}
+.comparison-table-wrapper{overflow-x:auto;border:1px solid #e2e8f0;border-radius:15px;box-shadow:0 12px 35px rgba(15,23,42,.05)}
+.comparison-table{width:100%;min-width:760px;border-collapse:collapse;background:#fff}
+.comparison-table th{padding:16px 14px;background:#0f172a;color:#fff;text-align:left;font-size:12px}
+.comparison-table td{padding:13px 14px;border-top:1px solid #e8edf4;color:#475569;font-size:12.5px;line-height:1.45}
+.comparison-table tbody tr:nth-child(even){background:#f8fafc}
+.comparison-table td:first-child{color:#17243a;font-weight:700}
+.pricing-details{background:#f8fafc}
+.pricing-details .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pricing-details .detail-card{padding:23px;background:#fff;border:1px solid #e2e8f0;border-radius:16px}
+.pricing-details .detail-card h3{color:#0f172a;font:700 18px Manrope,sans-serif}
+.pricing-details .detail-card ul{padding-left:19px;color:#475569;line-height:1.8;font-size:13px}
+.faq-list{max-width:900px;margin:auto}
+.faq-item{padding:18px 20px;border-bottom:1px solid #e2e8f0}
+.faq-item summary{cursor:pointer;color:#17243a;font-weight:700}
+.faq-item p{margin:12px 0 0;color:#526174;font-size:14px;line-height:1.7}
+
+@media(max-width:1250px){
+  .pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pricing-card-inner{padding:27px}
+}
+@media(max-width:850px){
+  .pricing-hero{padding:120px 0 145px}
+  .pricing-package{margin-top:-70px}
+  .enterprise-card{padding:38px 25px}
+  .enterprise-features{grid-template-columns:repeat(2,1fr)}
+  .pricing-details .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+  .pricing-hero{padding:105px 0 125px}
+  .pricing-hero h1{font-size:42px}
+  .pricing-hero .lead{font-size:16px}
+  .pricing-links{gap:8px;margin-top:25px}
+  .pricing-links a{padding:9px 13px;font-size:12px}
+  .pricing-package{padding-bottom:65px}
+  .pricing-grid{grid-template-columns:1fr;gap:17px}
+  .pricing-card-inner{padding:25px}
+  .pricing-cost .amount{font-size:47px}
+  .enterprise-features,.pricing-details .grid{grid-template-columns:1fr}
+  .enterprise-card .btn{width:100%;min-width:0}
+  .pricing-comparison,.pricing-details,.faq-section{padding:62px 0}
+}
+
+</style>
 
 
 <script type="application/ld+json">
@@ -73,7 +228,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "What's included in support for each tier?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Growth Partner includes email support. Growth Accelerator includes bi-weekly strategy calls and priority support. Growth Engine includes weekly leadership meetings and priority implementation planning. All partnerships have a dedicated Growth Partner (strategist) assigned to your account."
+        "text": "Growth Partner includes monthly strategy sessions and email support. Growth Accelerator includes one monthly strategic performance review, weekly asynchronous updates, and priority support. Growth Engine includes bi-weekly executive growth reviews, ongoing asynchronous coordination, and prioritized implementation planning. All partnerships have a dedicated Growth Strategist assigned to the account."
       }
     },
     {
@@ -189,7 +344,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "@type": "Service",
       "name": "Growth Accelerator",
       "provider": {"@type": "Organization", "name": "GrowthForge", "url": "https://www.growthforge-ai.com"},
-      "description": "Integrated multi-channel growth systems including AI SEO, Google Ads, Meta Ads, CRO, landing page optimization, analytics setup, bi-weekly strategy calls, and priority support.",
+      "description": "Integrated acquisition and conversion growth system including paid acquisition management, campaign-to-landing-page alignment, conversion optimization, analytics and tracking coordination, monthly strategic performance review, and asynchronous optimization updates.",
       "url": "https://www.growthforge-ai.com/pricing",
       "offers": {
         "@type": "Offer",
@@ -203,7 +358,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "@type": "Service",
       "name": "Growth Engine",
       "provider": {"@type": "Organization", "name": "GrowthForge", "url": "https://www.growthforge-ai.com"},
-      "description": "Outsourced AI-powered growth department including executive consulting, weekly leadership meetings, quarterly roadmaps, advanced AI automation, funnel architecture, and priority implementation.",
+      "description": "Executive growth department including executive growth leadership, cross-functional coordination, performance intelligence, scoped website and funnel implementation, AI-enabled automation, and bi-weekly executive growth reviews.",
       "url": "https://www.growthforge-ai.com/pricing",
       "offers": {
         "@type": "Offer",
@@ -389,7 +544,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="pricing-divider"></div>
 
                 <p class="pricing-description">
-                    Executive growth strategy, AI guidance, and ongoing business advisory.
+                    Ongoing executive growth direction, strategic prioritization, and business advisory.
                 </p>
 
                 <h4 class="pricing-list-title">
@@ -398,15 +553,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                 <ul class="pricing-features">
                     <li>Dedicated Growth Strategist</li>
-                    <li>Monthly Executive Strategy Sessions</li>
+                    <li>Monthly Executive Strategy Session</li>
+                    <li>Growth Strategy & Business Advisory</li>
                     <li>AI SEO & GEO Strategy</li>
-                    <li>KPI Reporting</li>
-                    <li>$750 Executive Growth Audit included</li>
+                    <li>KPI Reporting & Strategic Recommendations</li>
+                    <li>$750 Executive Growth Audit included with a six-month partnership</li>
                 </ul>
 
                 <div class="pricing-highlight">
                     <span class="highlight-title">Best For</span>
-                    <p>Companies requiring ongoing strategic leadership.</p>
+                    <p>Companies that need consistent strategic direction while retaining responsibility for day-to-day execution.</p>
                 </div>
 
                 <a href="/executive-growth-audit" class="btn pricing-button">
@@ -447,7 +603,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="pricing-divider"></div>
 
                 <p class="pricing-description">
-                    An integrated AI-powered acquisition, conversion, automation, and growth system.
+                    A managed acquisition and conversion system focused on improving campaign performance, lead quality, and marketing measurement.
                 </p>
 
                 <h4 class="pricing-list-title">
@@ -456,15 +612,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                 <ul class="pricing-features">
                     <li>Everything in Growth Partner</li>
-                    <li>Paid Acquisition Management</li>
-                    <li>Conversion Optimization</li>
-                    <li>Marketing Automation</li>
-                    <li>$750 Executive Growth Audit included</li>
+                    <li>Paid Acquisition Strategy & Management</li>
+                    <li>Keyword, Search-Intent & Campaign Optimization</li>
+                    <li>Campaign-to-Landing-Page Alignment</li>
+                    <li>Conversion-Path & CTA Optimization</li>
+                    <li>GA4, GTM & Conversion-Tracking Coordination</li>
+                    <li>Monthly Strategic Performance Review</li>
+                    <li>Weekly Asynchronous Performance Updates</li>
+                    <li>$750 Executive Growth Audit included with a six-month partnership</li>
                 </ul>
 
                 <div class="pricing-highlight">
                     <span class="highlight-title">Best For</span>
-                    <p>Businesses ready to scale predictable revenue.</p>
+                    <p>Businesses investing in paid acquisition that need disciplined optimization, stronger conversion paths, and clearer performance visibility.</p>
                 </div>
 
                 <a href="/executive-growth-audit" class="btn pricing-button">
@@ -501,7 +661,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="pricing-divider"></div>
 
                 <p class="pricing-description">
-                    Your outsourced executive growth department with strategy, execution, AI, and leadership.
+                    Executive growth leadership coordinating acquisition, conversion, analytics, website improvements, and AI-enabled operations.
                 </p>
 
                 <h4 class="pricing-list-title">
@@ -509,17 +669,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </h4>
 
                 <ul class="pricing-features">
-                    <li>Everything in Accelerator</li>
-                    <li>Executive Growth Leadership</li>
-                    <li>Advanced AI Automation</li>
+                    <li>Everything in Growth Accelerator</li>
+                    <li>Executive Growth Leadership & Prioritization</li>
+                    <li>Cross-Functional Marketing & Sales Coordination</li>
                     <li>Executive Performance Dashboard</li>
-                    <li>Website Redevelopment</li>
-                    <li>$750 Executive Growth Audit included</li>
+                    <li>Funnel & Revenue Performance Oversight</li>
+                    <li>Scoped Website & Landing-Page Implementation</li>
+                    <li>AI-Enabled Workflow & Marketing Automation</li>
+                    <li>Bi-Weekly Executive Growth Reviews</li>
+                    <li>Ongoing Asynchronous Coordination</li>
+                    <li>$750 Executive Growth Audit included with a six-month partnership</li>
                 </ul>
 
                 <div class="pricing-highlight">
                     <span class="highlight-title">Best For</span>
-                    <p>Organizations requiring complete growth leadership.</p>
+                    <p>Organizations that need an external executive growth function to lead and coordinate an integrated growth operation.</p>
                 </div>
 
                 <a href="/executive-growth-audit" class="btn pricing-button">
@@ -564,7 +728,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div>✓ Multi-Market Expansion</div>
                 <div>✓ Growth Infrastructure Design</div>
                 <div>✓ Executive Advisory</div>
-                <li>$750 Executive Growth Audit included</li>
+                <div>✓ Custom Implementation Scope</div>
                 <div>✓ Custom Marketing Systems</div>
 
             </div>
@@ -692,33 +856,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <tr>
                         <td>Marketing Automation</td>
                         <td>Recommendations</td>
-                        <td>Planning</td>
-                        <td>Implementation</td>
-                        <td>Advanced Systems</td>
+                        <td>Strategic Guidance</td>
+                        <td>Agreed Marketing Workflows</td>
+                        <td>Broader AI-Enabled Workflows</td>
                     </tr>
 
                     <tr>
                         <td>Analytics Dashboard</td>
                         <td>Audit</td>
-                        <td>✓</td>
-                        <td>Advanced</td>
-                        <td>Executive Dashboard</td>
+                        <td>KPI Reporting</td>
+                        <td>Campaign & Conversion Reporting</td>
+                        <td>Executive Performance Dashboard</td>
                     </tr>
 
                     <tr>
                         <td>Strategy Meetings</td>
                         <td>Presentation</td>
                         <td>Monthly</td>
+                        <td>Monthly</td>
                         <td>Bi-Weekly</td>
-                        <td>Weekly</td>
                     </tr>
 
                     <tr>
                         <td>Executive Advisory</td>
-                        <td>Presentation</td>
-                        <td>✓</td>
-                        <td>Priority</td>
-                        <td>Dedicated</td>
+                        <td>Audit Presentation</td>
+                        <td>Ongoing</td>
+                        <td>Monthly Review</td>
+                        <td>Bi-Weekly Reviews</td>
                     </tr>
 
                     <tr>
@@ -927,7 +1091,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <details class="faq-item">
                 <summary>What level of support is included?</summary>
                 <p>
-                    Growth Partner includes monthly strategy sessions and email support. Growth Accelerator includes bi-weekly strategy sessions with priority support. Growth Engine includes weekly executive meetings, strategic planning, and the highest level of implementation support.
+                    Growth Partner includes one monthly strategy session and email support. Growth Accelerator includes one monthly strategic performance review, weekly asynchronous updates, and priority support. Growth Engine includes two executive growth reviews per month, ongoing asynchronous coordination, and prioritized implementation planning.
                 </p>
             </details>
 
