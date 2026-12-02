@@ -39377,3 +39377,918 @@ File: goalstation-bottleneck.css
   }
 
 }
+
+
+/* =========================================================
+   GROWTHFORGE — EXECUTIVE GROWTH AUDIT
+   FINAL CSS — MATCHED TO PROVIDED HTML
+   White Background | Two Columns | Responsive
+========================================================= */
+
+/* =========================================================
+   1. MAIN PRODUCT SECTION
+========================================================= */
+
+.audit-product {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr);
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 45px 40px;
+    box-sizing: border-box;
+    background: #ffffff;
+    color: #111a31;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(15, 35, 70, .07);
+}
+
+.audit-product *,
+.audit-product *::before,
+.audit-product *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   2. LEFT COLUMN — PDF PREVIEW
+========================================================= */
+
+.audit-document-preview {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #dbe4ef;
+    border-radius: 17px;
+    box-shadow: 0 15px 45px rgba(15, 35, 70, .09);
+}
+
+/* =========================================================
+   3. PREVIEW HEADER
+========================================================= */
+
+.audit-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 58px;
+    padding: 15px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5eaf2;
+}
+
+.audit-preview-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #111a31;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .02em;
+}
+
+.audit-preview-indicator {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 10px rgba(56, 189, 248, .4);
+}
+
+.audit-preview-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .06em;
+}
+
+#pageCounter {
+    color: #2563eb;
+}
+
+/* =========================================================
+   4. PREVIEW STAGE
+========================================================= */
+
+.audit-preview-stage {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    height: 540px;
+    min-height: 0;
+    background: #f8fafc;
+}
+
+/* =========================================================
+   5. THUMBNAIL SIDEBAR
+========================================================= */
+
+.preview-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 10px;
+    overflow-y: auto;
+    background: #f8fafc;
+    border-right: 1px solid #e5eaf2;
+}
+
+.preview-sidebar-label {
+    display: block;
+    margin-bottom: 3px;
+    color: #64748b;
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   6. INDIVIDUAL THUMBNAILS
+========================================================= */
+
+.preview-thumb {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex-shrink: 0;
+    width: 100%;
+    padding: 5px;
+    overflow: hidden;
+    border: 1px solid #dbe4ef;
+    border-radius: 9px;
+    background: #ffffff;
+    cursor: pointer;
+    text-align: left;
+    transition: .25s ease;
+}
+
+.preview-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.preview-thumb span {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    color: #64748b;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.preview-thumb:hover {
+    border-color: #93c5fd;
+    transform: translateY(-2px);
+}
+
+.preview-thumb.active {
+    border: 2px solid #2563eb;
+    padding: 4px;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, .12);
+}
+
+.preview-thumb.active span {
+    color: #2563eb;
+}
+
+/* =========================================================
+   7. MAIN DOCUMENT CANVAS
+========================================================= */
+
+.preview-canvas {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 32px 42px;
+    overflow: hidden;
+    background: #f8fafc;
+}
+
+.preview-document {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+}
+
+.preview-document img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    box-shadow: 0 15px 40px rgba(15, 23, 42, .12);
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+/* =========================================================
+   8. PREVIEW NAVIGATION ARROWS
+========================================================= */
+
+.preview-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 1px solid #e2e8f0;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #111a31;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .14);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.preview-arrow:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #2563eb;
+    transform: translateY(-50%) scale(1.07);
+}
+
+.preview-arrow.left {
+    left: 12px;
+}
+
+.preview-arrow.right {
+    right: 12px;
+}
+
+/* =========================================================
+   9. PREVIEW FOOTER
+========================================================= */
+
+.audit-preview-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #ffffff;
+    border-top: 1px solid #e5eaf2;
+}
+
+/* Progress Bar */
+
+.preview-progress {
+    width: 100%;
+    height: 5px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e2e8f0;
+}
+
+.preview-progress-fill {
+    width: 16.6667%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2563eb, #7650ed);
+    transition: width .35s ease;
+}
+
+/* Footer Controls */
+
+.preview-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+
+.preview-control-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Pause Button */
+
+.preview-control-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid #dbeafe;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.preview-control-actions button:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* Open Full Report */
+
+.preview-control-actions a {
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.preview-control-actions a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* =========================================================
+   10. RIGHT COLUMN — AUDIT INFORMATION
+========================================================= */
+
+.audit-info {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 0;
+    background: #ffffff;
+}
+
+/* =========================================================
+   11. PRODUCT BADGE
+========================================================= */
+
+.audit-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 15px;
+    margin-bottom: 27px;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   12. VERSION LABEL
+========================================================= */
+
+.audit-version {
+    display: block;
+    margin-bottom: 20px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   13. MAIN HEADLINE
+========================================================= */
+
+.audit-info h2 {
+    max-width: 600px;
+    margin: 0 0 22px;
+    color: #111a31;
+    font-family: Manrope, sans-serif;
+    font-size: clamp(36px, 3.3vw, 48px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+}
+
+/* =========================================================
+   14. PRICE
+========================================================= */
+
+.audit-price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+.audit-price .amount {
+    color: #111a31;
+    font-family: Manrope, sans-serif;
+    font-size: 58px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.045em;
+}
+
+.price-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 58px;
+    padding: 10px 16px;
+    border: 1px solid #cbdcf2;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #29466e;
+    font-family: Manrope, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+/* =========================================================
+   15. SUBTITLE
+========================================================= */
+
+.audit-subtitle {
+    margin: 0 0 14px;
+    color: #111a31;
+    font-family: Manrope, sans-serif;
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   16. DESCRIPTION
+========================================================= */
+
+.audit-description {
+    max-width: 600px;
+    margin: 0 0 21px;
+    color: #526079;
+    font-family: Manrope, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   17. EXECUTIVE GROWTH ROADMAP
+========================================================= */
+
+.audit-session {
+    width: 100%;
+    margin-bottom: 17px;
+    padding: 19px 20px;
+    border: 1px solid #cbdcf2;
+    border-radius: 13px;
+    background: #eff6ff;
+}
+
+.audit-section-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #2563eb;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.audit-session h3 {
+    margin: 0 0 8px;
+    color: #111a31;
+    font-family: Manrope, sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.035em;
+}
+
+.audit-session p {
+    margin: 0;
+    color: #526079;
+    font-family: Manrope, sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+/* =========================================================
+   18. ONE-HOUR STRATEGY SESSION
+========================================================= */
+
+.audit-strategy-session {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 15px 17px;
+    border: 1px solid #dbe4ef;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(15, 35, 70, .04);
+}
+
+.strategy-session-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.audit-strategy-session strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #111a31;
+    font-family: Manrope, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.audit-strategy-session p {
+    margin: 0;
+    color: #64748b;
+    font-family: Manrope, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.55;
+}
+
+/* =========================================================
+   19. CALL TO ACTIONS
+========================================================= */
+
+.audit-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+}
+
+/* Primary CTA */
+
+.audit-actions .btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    min-height: 53px;
+    padding: 14px 19px;
+    border: 1px solid #5145e5;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #4f46e5, #7041e8);
+    color: #ffffff;
+    font-family: Manrope, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-decoration: none;
+    box-shadow: 0 7px 18px rgba(79, 70, 229, .16);
+    transition: transform .25s ease,
+                box-shadow .25s ease,
+                filter .25s ease;
+}
+
+.audit-actions .btn span {
+    flex-shrink: 0;
+    font-size: 19px;
+}
+
+.audit-actions .btn:hover {
+    color: #ffffff;
+    filter: brightness(1.07);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(79, 70, 229, .24);
+}
+
+/* Secondary CTA */
+
+.audit-actions .ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    padding: 8px 0;
+    color: #2563eb;
+    font-family: Manrope, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.audit-actions .ghost:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* =========================================================
+   20. PURCHASE DETAILS
+========================================================= */
+
+.audit-purchase-note {
+    display: block;
+    margin-top: 10px;
+    color: #64748b;
+    font-family: Manrope, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   21. TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .audit-product {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 26px;
+        padding: 28px;
+    }
+
+    .audit-preview-stage {
+        height: 440px;
+    }
+
+    .preview-canvas {
+        padding: 25px 32px;
+    }
+
+    .audit-info h2 {
+        font-size: 37px;
+    }
+
+    .audit-price .amount {
+        font-size: 49px;
+    }
+
+    .price-tag {
+        min-height: 50px;
+        font-size: 11px;
+    }
+
+    .audit-session h3 {
+        font-size: 23px;
+    }
+
+}
+
+/* =========================================================
+   22. MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .audit-product {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 24px;
+        border-radius: 18px;
+    }
+
+    .audit-info {
+        order: 1;
+    }
+
+    .audit-document-preview {
+        order: 2;
+    }
+
+    .audit-info h2 {
+        max-width: none;
+        font-size: 40px;
+        line-height: 1.08;
+    }
+
+    .audit-price .amount {
+        font-size: 54px;
+    }
+
+    .audit-preview-stage {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .preview-sidebar {
+        display: none;
+    }
+
+    .preview-canvas {
+        min-height: 380px;
+        padding: 25px 38px;
+    }
+
+    .preview-document {
+        min-height: 330px;
+    }
+
+    .preview-document img {
+        max-height: 400px;
+    }
+
+    .preview-arrow {
+        width: 39px;
+        height: 39px;
+        font-size: 20px;
+    }
+
+    .preview-arrow.left {
+        left: 7px;
+    }
+
+    .preview-arrow.right {
+        right: 7px;
+    }
+
+    .audit-preview-footer {
+        padding: 13px 15px;
+    }
+
+}
+
+/* =========================================================
+   23. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .audit-product {
+        padding: 19px;
+        gap: 27px;
+    }
+
+    .audit-badge {
+        margin-bottom: 20px;
+        font-size: 9px;
+    }
+
+    .audit-version {
+        margin-bottom: 14px;
+        font-size: 9px;
+    }
+
+    .audit-info h2 {
+        font-size: 34px;
+    }
+
+    .audit-price {
+        gap: 11px;
+    }
+
+    .audit-price .amount {
+        font-size: 46px;
+    }
+
+    .price-tag {
+        min-height: 46px;
+        padding: 8px 11px;
+        font-size: 10px;
+    }
+
+    .audit-subtitle {
+        font-size: 15px;
+    }
+
+    .audit-description {
+        font-size: 14px;
+    }
+
+    .audit-session {
+        padding: 16px;
+    }
+
+    .audit-session h3 {
+        font-size: 22px;
+    }
+
+    .audit-strategy-session {
+        padding: 13px;
+    }
+
+    .audit-preview-header {
+        padding: 12px;
+    }
+
+    .audit-preview-brand {
+        font-size: 10px;
+    }
+
+    .audit-preview-meta {
+        gap: 6px;
+        font-size: 8px;
+    }
+
+    .preview-canvas {
+        min-height: 280px;
+        padding: 18px 30px;
+    }
+
+    .preview-document {
+        min-height: 250px;
+    }
+
+    .preview-document img {
+        max-height: 300px;
+    }
+
+    .preview-controls {
+        font-size: 8px;
+    }
+
+    .preview-control-actions {
+        gap: 7px;
+    }
+
+    .preview-control-actions a {
+        font-size: 9px;
+    }
+
+    .preview-control-actions button {
+        width: 30px;
+        height: 30px;
+        font-size: 10px;
+    }
+
+    .audit-actions .btn {
+        font-size: 12px;
+    }
+
+    .audit-purchase-note {
+        font-size: 9px;
+    }
+
+}
+
+/* =========================================================
+   24. WHITE BACKGROUND ENFORCEMENT
+========================================================= */
+
+.audit-product,
+.audit-document-preview,
+.audit-info,
+.audit-preview-header,
+.audit-preview-footer,
+.preview-document,
+.audit-session,
+.audit-strategy-session {
+    background-color: #ffffff;
+}
+
+.audit-preview-stage,
+.preview-canvas,
+.preview-sidebar {
+    background-color: #f8fafc;
+}
+
+/* =========================================================
+   25. ACCESSIBILITY
+========================================================= */
+
+.preview-thumb:focus-visible,
+.preview-arrow:focus-visible,
+.preview-control-actions button:focus-visible,
+.audit-actions a:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .4);
+    outline-offset: 3px;
+}
