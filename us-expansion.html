@@ -2839,426 +2839,434 @@
 
   </main>
 
-  <script>
-  
+<script>
 (function () {
-  "use strict";
-
-  /* ==========================================
-     1. CAPTURE AND STORE GOOGLE ADS CLICK IDs
-     ========================================== */
-
-  const WEBHOOK_URL = "https://growthforgegrowth.app.n8n.cloud/webhook/415d4b19-ea31-4c81-a4c6-c2626a1831a0";
-
-  const UTM_KEYS = [
-    "utm_source",
-    "utm_medium",
-    "utm_campaign",
-    "utm_content",
-    "utm_term"
-  ];
-
-  const ATTRIBUTION_STORAGE_KEY = "gf_utm_attribution";
-
-  function readStoredAttribution(storage) {
-    try {
-      const raw = storage.getItem(ATTRIBUTION_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : {};
-    } catch (error) {
-      return {};
-    }
-  }
-
-  function getAttributionData() {
-    const params = new URLSearchParams(window.location.search);
-    const current = {};
-    const session = readStoredAttribution(sessionStorage);
-    const persistent = readStoredAttribution(localStorage);
-
-    UTM_KEYS.forEach(function (key) {
-      const value = params.get(key);
-      current[key] = value || session[key] || persistent[key] || "";
-    });
-
-    return current;
-  }
-
-  function storeUtmParameters() {
-    const params = new URLSearchParams(window.location.search);
-    const incoming = {};
-    let hasIncomingUtm = false;
-
-    UTM_KEYS.forEach(function (key) {
-      const value = params.get(key);
-      if (value) {
-        incoming[key] = value;
-        hasIncomingUtm = true;
-      }
-    });
-
-    if (!hasIncomingUtm) return getAttributionData();
-
-    // Keep the latest campaign touch for this session and for later conversion attribution.
-    const session = Object.assign(
-      {},
-      readStoredAttribution(sessionStorage),
-      incoming
-    );
-    const persistent = Object.assign(
-      {},
-      readStoredAttribution(localStorage),
-      incoming
-    );
-
-    try {
-      sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(session));
-    } catch (error) {
-      console.warn("GrowthForge: Could not store session UTM attribution", error);
-    }
-
-    try {
-      localStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(persistent));
-    } catch (error) {
-      console.warn("GrowthForge: Could not store persistent UTM attribution", error);
-    }
-
-    return getAttributionData();
-  }
-
-  const landingAttribution = storeUtmParameters();
-
-  function getTrackingFields() {
-    const clickIds = getStoredClickIds();
-    const utms = getAttributionData();
-
-    return {
-      utm_source: utms.utm_source || null,
-      utm_medium: utms.utm_medium || null,
-      utm_campaign: utms.utm_campaign || null,
-      utm_content: utms.utm_content || null,
-      utm_term: utms.utm_term || null,
-      gclid: clickIds.gclid || null,
-      gbraid: clickIds.gbraid || null,
-      wbraid: clickIds.wbraid || null
-    };
-  }
-
-  // Custom event for GTM Preview / Tag Assistant.
-  // In GTM, create a Custom Event trigger named "campaign_landing".
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(Object.assign({
-    event: "campaign_landing",
-    campaign_name: "holiday_season_2026",
-    page_location: window.location.href,
-    page_path: window.location.pathname,
-    page_referrer: document.referrer || ""
-  }, getTrackingFields()));
-
-  const CLICK_ID_KEYS = ["gclid", "gbraid", "wbraid"];
-
-  function getStoredClickIds() {
-    const values = {};
-
-    CLICK_ID_KEYS.forEach(function (key) {
-      try {
-        values[key] =
-          localStorage.getItem("gf_" + key) ||
-          sessionStorage.getItem("gf_" + key) ||
-          "";
-      } catch (error) {
-        console.error(
-          "GrowthForge: Could not retrieve " + key,
-          error
-        );
-        values[key] = "";
-      }
-    });
-
-    return values;
-  }
-
-  function storeClickIds() {
-    const params = new URLSearchParams(window.location.search);
-
-    const hashQuery = window.location.hash.includes("?")
-      ? window.location.hash.split("?").slice(1).join("?")
-      : "";
-
-    const hashParams = new URLSearchParams(hashQuery);
-
-    CLICK_ID_KEYS.forEach(function (key) {
-      const value =
-        params.get(key) ||
-        hashParams.get(key);
-
-      if (!value) return;
-
-      let stored = false;
-
-      try {
-        localStorage.setItem("gf_" + key, value);
-
-        if (localStorage.getItem("gf_" + key) === value) {
-          stored = true;
-        }
-      } catch (error) {
-        console.warn(
-          "GrowthForge: localStorage failed for " + key,
-          error
-        );
-      }
-
-      try {
-        sessionStorage.setItem("gf_" + key, value);
-
-        if (sessionStorage.getItem("gf_" + key) === value) {
-          stored = true;
-        }
-      } catch (error) {
-        console.warn(
-          "GrowthForge: sessionStorage failed for " + key,
-          error
-        );
-      }
-
-      if (stored) {
-        console.log(
-          "GrowthForge: Successfully captured " + key
-        );
-      } else {
-        console.error(
-          "GrowthForge: Failed to store " + key
-        );
-      }
-    });
-
-    return getStoredClickIds();
-  }
-
-  // Capture immediately on page load.
-  storeClickIds();
-
-  // Capture again when the page becomes visible.
-  document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) {
-      storeClickIds();
-    }
-  });
-
-  // Capture again when browser navigation restores the page.
-  window.addEventListener("pageshow", function () {
-    storeClickIds();
-  });
-
-  /* ==========================================
-     2. INITIALIZE CAL.COM EMBED
-     ========================================== */
-
-  (function (C, A, L) {
-    let p = function (a, ar) {
-      a.q.push(ar);
-    };
-
-    let d = C.document;
-
-    C.Cal = C.Cal || function () {
-      let cal = C.Cal;
-      let ar = arguments;
-
-      if (!cal.loaded) {
-        cal.ns = {};
-        cal.q = cal.q || [];
-
-        const script = d.createElement("script");
-        script.src = A;
-        script.async = true;
-
-        d.head.appendChild(script);
-        cal.loaded = true;
-      }
-
-      if (ar[0] === L) {
-        const api = function () {
-          p(api, arguments);
-        };
-
-        const namespace = ar[1];
-        api.q = api.q || [];
-
-        if (typeof namespace === "string") {
-          cal.ns[namespace] = cal.ns[namespace] || api;
-          p(cal.ns[namespace], ar);
-          p(cal, ["initNamespace", namespace]);
-        } else {
-          p(cal, ar);
-        }
-
-        return;
-      }
-
-      p(cal, ar);
-    };
-  })(
-    window,
-    "https://app.cal.com/embed/embed.js",
-    "init"
-  );
-
-  Cal("init", "growthforge", {
-    origin: "https://app.cal.com"
-  });
-
-
-  /* ==========================================
-     3. TRACK SUCCESSFUL CAL.COM BOOKINGS
-     ========================================== */
-
-  let activeBookingMetadata = {};
-  let lastTrackedBookingUid = null;
-
-  Cal.ns.growthforge("on", {
-    action: "bookingSuccessfulV2",
-
-    callback: function (event) {
-      const detail =
-        event && event.detail ? event.detail : {};
-
-      const bookingData = detail.data || detail;
-      const savedIds = getStoredClickIds();
-
-      const bookingUid =
-        bookingData.uid ||
-        bookingData.bookingUid ||
-        "";
-
-      // Prevent duplicate event pushes for the same booking.
-      if (
-        bookingUid &&
-        bookingUid === lastTrackedBookingUid
-      ) {
-        return;
-      }
-
-      if (bookingUid) {
-        lastTrackedBookingUid = bookingUid;
-      }
-
-      window.dataLayer = window.dataLayer || [];
-
-      window.dataLayer.push({
-        event: "booking_completed",
-
-        campaign_name: "holiday_season_2026",
-        conversion_type: "growth_strategy_call",
-
-        booking_uid: bookingUid,
-        booking_title: bookingData.title || "",
-        booking_status: bookingData.status || "",
-
-        event_type_id: bookingData.eventTypeId || null,
-
-        gclid: savedIds.gclid || null,
-        gbraid: savedIds.gbraid || null,
-        wbraid: savedIds.wbraid || null,
-
-        cta_location:
-          activeBookingMetadata.cta_location || "unknown",
-
-        utm_source: activeBookingMetadata.utm_source || getAttributionData().utm_source || null,
-        utm_medium: activeBookingMetadata.utm_medium || getAttributionData().utm_medium || null,
-        utm_campaign: activeBookingMetadata.utm_campaign || getAttributionData().utm_campaign || null,
-        utm_content: activeBookingMetadata.utm_content || getAttributionData().utm_content || null,
-        utm_term: activeBookingMetadata.utm_term || getAttributionData().utm_term || null
-      });
-
-      console.log(
-        "GrowthForge: booking_completed sent to GTM",
-        {
-          bookingUid: bookingUid,
-          bookingData: bookingData,
-          clickIds: savedIds
-        }
-      );
-    }
-  });
+    "use strict";
 
     /* ==========================================
-       4. CREATE BOOKING POPUP
+       GROWTHFORGE — CAMPAIGN TRACKING
+       ========================================== */
+
+    const WEBHOOK_URL = "https://growthforgegrowth.app.n8n.cloud/webhook/415d4b19-ea31-4c81-a4c6-c2626a1831a0";
+
+    const CAMPAIGN_NAME = "holiday_season_2026";
+
+    const UTM_KEYS = [
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content",
+        "utm_term"
+    ];
+
+    const CLICK_ID_KEYS = ["gclid", "gbraid", "wbraid"];
+    const ATTRIBUTION_STORAGE_KEY = "gf_utm_attribution";
+
+    window.dataLayer = window.dataLayer || [];
+
+    /* ==========================================
+       1. ATTRIBUTION STORAGE
+       ========================================== */
+
+    function readStoredAttribution(storage) {
+        try {
+            const raw = storage.getItem(ATTRIBUTION_STORAGE_KEY);
+            return raw ? JSON.parse(raw) : {};
+        } catch (error) {
+            return {};
+        }
+    }
+
+    function getAttributionData() {
+        const params = new URLSearchParams(window.location.search);
+        const session = readStoredAttribution(sessionStorage);
+        const persistent = readStoredAttribution(localStorage);
+        const attribution = {};
+
+        UTM_KEYS.forEach(function (key) {
+            attribution[key] =
+                params.get(key) ||
+                session[key] ||
+                persistent[key] ||
+                "";
+        });
+
+        return attribution;
+    }
+
+    function storeUtmParameters() {
+        const params = new URLSearchParams(window.location.search);
+        const incoming = {};
+
+        UTM_KEYS.forEach(function (key) {
+            const value = params.get(key);
+            if (value) incoming[key] = value;
+        });
+
+        if (!Object.keys(incoming).length) {
+            return getAttributionData();
+        }
+
+        const session = Object.assign(
+            {},
+            readStoredAttribution(sessionStorage),
+            incoming
+        );
+
+        const persistent = Object.assign(
+            {},
+            readStoredAttribution(localStorage),
+            incoming
+        );
+
+        try {
+            sessionStorage.setItem(
+                ATTRIBUTION_STORAGE_KEY,
+                JSON.stringify(session)
+            );
+        } catch (error) {
+            console.warn("GrowthForge: Session attribution storage failed.", error);
+        }
+
+        try {
+            localStorage.setItem(
+                ATTRIBUTION_STORAGE_KEY,
+                JSON.stringify(persistent)
+            );
+        } catch (error) {
+            console.warn("GrowthForge: Persistent attribution storage failed.", error);
+        }
+
+        return getAttributionData();
+    }
+
+    function getStoredClickIds() {
+        const values = {};
+
+        CLICK_ID_KEYS.forEach(function (key) {
+            try {
+                values[key] =
+                    localStorage.getItem("gf_" + key) ||
+                    sessionStorage.getItem("gf_" + key) ||
+                    "";
+            } catch (error) {
+                values[key] = "";
+            }
+        });
+
+        return values;
+    }
+
+    function storeClickIds() {
+        const params = new URLSearchParams(window.location.search);
+
+        const hashQuery = window.location.hash.includes("?")
+            ? window.location.hash.split("?").slice(1).join("?")
+            : "";
+
+        const hashParams = new URLSearchParams(hashQuery);
+
+        CLICK_ID_KEYS.forEach(function (key) {
+            const value =
+                params.get(key) ||
+                hashParams.get(key);
+
+            if (!value) return;
+
+            try {
+                localStorage.setItem("gf_" + key, value);
+            } catch (error) {
+                console.warn("GrowthForge: localStorage failed for " + key, error);
+            }
+
+            try {
+                sessionStorage.setItem("gf_" + key, value);
+            } catch (error) {
+                console.warn("GrowthForge: sessionStorage failed for " + key, error);
+            }
+        });
+
+        return getStoredClickIds();
+    }
+
+    function getTrackingFields() {
+        const clickIds = getStoredClickIds();
+        const utms = getAttributionData();
+
+        return {
+            utm_source: utms.utm_source || null,
+            utm_medium: utms.utm_medium || null,
+            utm_campaign: utms.utm_campaign || null,
+            utm_content: utms.utm_content || null,
+            utm_term: utms.utm_term || null,
+            gclid: clickIds.gclid || null,
+            gbraid: clickIds.gbraid || null,
+            wbraid: clickIds.wbraid || null
+        };
+    }
+
+    storeUtmParameters();
+    storeClickIds();
+
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) storeClickIds();
+    });
+
+    window.addEventListener("pageshow", storeClickIds);
+
+    /* ==========================================
+       2. WEBHOOK DISPATCH
+       ========================================== */
+
+    async function sendToWebhook(eventName, payload) {
+        const data = Object.assign(
+            {
+                event: eventName,
+                campaign_name: CAMPAIGN_NAME,
+                page_url: window.location.href,
+                page_path: window.location.pathname,
+                page_referrer: document.referrer || "",
+                timestamp: new Date().toISOString()
+            },
+            getTrackingFields(),
+            payload || {}
+        );
+
+        try {
+            const response = await fetch(WEBHOOK_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data),
+                keepalive: true
+            });
+
+            if (!response.ok) {
+                throw new Error("Webhook returned HTTP " + response.status);
+            }
+
+            console.log("GrowthForge: Webhook event sent:", eventName);
+            return true;
+
+        } catch (error) {
+            console.error(
+                "GrowthForge: Webhook delivery failed for " + eventName,
+                error
+            );
+            return false;
+        }
+    }
+
+    /* ==========================================
+       3. CAMPAIGN LANDING EVENT
+       ========================================== */
+
+    window.dataLayer.push(Object.assign({
+        event: "campaign_landing",
+        campaign_name: CAMPAIGN_NAME,
+        page_location: window.location.href,
+        page_path: window.location.pathname,
+        page_referrer: document.referrer || ""
+    }, getTrackingFields()));
+
+    /* ==========================================
+       4. INITIALIZE CAL.COM
+       ========================================== */
+
+    (function (C, A, L) {
+        let p = function (a, ar) {
+            a.q.push(ar);
+        };
+
+        let d = C.document;
+
+        C.Cal = C.Cal || function () {
+            let cal = C.Cal;
+            let ar = arguments;
+
+            if (!cal.loaded) {
+                cal.ns = {};
+                cal.q = cal.q || [];
+
+                const script = d.createElement("script");
+                script.src = A;
+                script.async = true;
+
+                d.head.appendChild(script);
+                cal.loaded = true;
+            }
+
+            if (ar[0] === L) {
+                const api = function () {
+                    p(api, arguments);
+                };
+
+                const namespace = ar[1];
+                api.q = api.q || [];
+
+                if (typeof namespace === "string") {
+                    cal.ns[namespace] = cal.ns[namespace] || api;
+                    p(cal.ns[namespace], ar);
+                    p(cal, ["initNamespace", namespace]);
+                } else {
+                    p(cal, ar);
+                }
+
+                return;
+            }
+
+            p(cal, ar);
+        };
+    })(
+        window,
+        "https://app.cal.com/embed/embed.js",
+        "init"
+    );
+
+    Cal("init", "growthforge", {
+        origin: "https://app.cal.com"
+    });
+
+    /* ==========================================
+       5. TRACK SUCCESSFUL CAL.COM BOOKINGS
+       ========================================== */
+
+    let activeBookingMetadata = {};
+    let lastTrackedBookingUid = null;
+
+    Cal.ns.growthforge("on", {
+        action: "bookingSuccessfulV2",
+
+        callback: function (event) {
+            const detail =
+                event && event.detail ? event.detail : {};
+
+            const bookingData = detail.data || detail;
+            const savedIds = getStoredClickIds();
+
+            const bookingUid =
+                bookingData.uid ||
+                bookingData.bookingUid ||
+                "";
+
+            if (
+                bookingUid &&
+                bookingUid === lastTrackedBookingUid
+            ) {
+                return;
+            }
+
+            if (bookingUid) {
+                lastTrackedBookingUid = bookingUid;
+            }
+
+            const bookingPayload = {
+                conversion_type: "growth_strategy_call",
+                booking_uid: bookingUid,
+                booking_title: bookingData.title || "",
+                booking_status: bookingData.status || "",
+                event_type_id: bookingData.eventTypeId || null,
+                cta_location: activeBookingMetadata.cta_location || "unknown",
+                ...getTrackingFields()
+            };
+
+            window.dataLayer.push(
+                Object.assign(
+                    {
+                        event: "booking_completed",
+                        campaign_name: CAMPAIGN_NAME
+                    },
+                    bookingPayload
+                )
+            );
+
+            sendToWebhook("booking_completed", bookingPayload);
+
+            console.log(
+                "GrowthForge: Booking completed",
+                bookingPayload
+            );
+        }
+    });
+
+    /* ==========================================
+       6. CREATE BOOKING POPUP
        ========================================== */
 
     const modalStyle = document.createElement("style");
 
     modalStyle.textContent = `
-      #gf-cal-modal {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 999999;
-        align-items: center;
-        justify-content: center;
-        padding: 16px;
-        background: rgba(3, 13, 29, 0.82);
-      }
-
-      #gf-cal-modal.gf-cal-modal-open {
-        display: flex;
-      }
-
-      #gf-cal-modal .gf-cal-modal-panel {
-        position: relative;
-        width: min(100%, 760px);
-        height: min(850px, 92vh);
-        overflow: auto;
-        border-radius: 14px;
-        background: #fff;
-        box-shadow: 0 20px 70px rgba(0,0,0,.35);
-      }
-
-      #gf-cal-modal .gf-cal-modal-close {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        display: flex;
-        width: 100%;
-        height: 46px;
-        align-items: center;
-        justify-content: flex-end;
-        padding: 0 18px;
-        border: 0;
-        background: #fff;
-        color: #071a35;
-        font-size: 28px;
-        cursor: pointer;
-      }
-
-      #gf-cal-modal .gf-cal-modal-content {
-        width: 100%;
-        min-height: 720px;
-      }
-
-      #gf-cal-modal .gf-cal-modal-content iframe {
-        width: 100%;
-        min-height: 720px;
-        border: 0;
-      }
-
-      @media (max-width: 600px) {
         #gf-cal-modal {
-          padding: 0;
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(3, 13, 29, 0.82);
+        }
+
+        #gf-cal-modal.gf-cal-modal-open {
+            display: flex;
         }
 
         #gf-cal-modal .gf-cal-modal-panel {
-          width: 100%;
-          height: 100%;
-          max-height: 100%;
-          border-radius: 0;
+            position: relative;
+            width: min(100%, 760px);
+            height: min(850px, 92vh);
+            overflow: auto;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 20px 70px rgba(0,0,0,.35);
         }
 
-        #gf-cal-modal .gf-cal-modal-content,
-        #gf-cal-modal .gf-cal-modal-content iframe {
-          min-height: 85vh;
+        #gf-cal-modal .gf-cal-modal-close {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            display: flex;
+            width: 100%;
+            height: 46px;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 18px;
+            border: 0;
+            background: #fff;
+            color: #071a35;
+            font-size: 28px;
+            cursor: pointer;
         }
-      }
+
+        #gf-cal-modal .gf-cal-modal-content {
+            width: 100%;
+            min-height: 720px;
+        }
+
+        #gf-cal-modal .gf-cal-modal-content iframe {
+            width: 100%;
+            min-height: 720px;
+            border: 0;
+        }
+
+        @media (max-width: 600px) {
+            #gf-cal-modal {
+                padding: 0;
+            }
+
+            #gf-cal-modal .gf-cal-modal-panel {
+                width: 100%;
+                height: 100%;
+                max-height: 100%;
+                border-radius: 0;
+            }
+
+            #gf-cal-modal .gf-cal-modal-content,
+            #gf-cal-modal .gf-cal-modal-content iframe {
+                min-height: 85vh;
+            }
+        }
     `;
 
     document.head.appendChild(modalStyle);
@@ -3267,222 +3275,261 @@
     modal.id = "gf-cal-modal";
 
     modal.innerHTML = `
-      <div class="gf-cal-modal-panel"
-           role="dialog"
-           aria-modal="true"
-           aria-label="Book a Growth Strategy Call">
+        <div class="gf-cal-modal-panel"
+             role="dialog"
+             aria-modal="true"
+             aria-label="Book a Growth Strategy Call">
 
-        <button type="button"
-                class="gf-cal-modal-close"
-                aria-label="Close booking window">
-          &times;
-        </button>
+            <button type="button"
+                    class="gf-cal-modal-close"
+                    aria-label="Close booking window">
+                &times;
+            </button>
 
-        <div class="gf-cal-modal-content"
-             id="gf-cal-modal-content"></div>
-      </div>
+            <div class="gf-cal-modal-content"
+                 id="gf-cal-modal-content"></div>
+        </div>
     `;
 
     document.body.appendChild(modal);
 
     const modalContent =
-      document.getElementById("gf-cal-modal-content");
+        document.getElementById("gf-cal-modal-content");
 
     const closeButton =
-      modal.querySelector(".gf-cal-modal-close");
+        modal.querySelector(".gf-cal-modal-close");
 
     function closeBookingModal() {
-      modal.classList.remove("gf-cal-modal-open");
-      document.body.style.overflow = "";
+        modal.classList.remove("gf-cal-modal-open");
+        document.body.style.overflow = "";
     }
 
-    closeButton.addEventListener(
-      "click",
-      closeBookingModal
-    );
+    closeButton.addEventListener("click", closeBookingModal);
 
     modal.addEventListener("click", function (event) {
-      if (event.target === modal) {
-        closeBookingModal();
-      }
+        if (event.target === modal) {
+            closeBookingModal();
+        }
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeBookingModal();
-      }
+        if (event.key === "Escape") {
+            closeBookingModal();
+        }
     });
 
-
     /* ==========================================
-       5. OPEN CAL.COM WITH BOOKING METADATA
+       7. OPEN CAL.COM WITH BOOKING METADATA
        ========================================== */
 
     function openCalBooking(link) {
-      const savedIds = getStoredClickIds();
+        const savedIds = getStoredClickIds();
 
-      const originalUrl = new URL(
-        link.href,
-        window.location.href
-      );
+        const originalUrl = new URL(
+            link.href,
+            window.location.href
+        );
 
-      const metadata = Object.assign(
-        {
-          campaign_name: "holiday_season_2026",
-          cta_location: link.dataset.campaignCta || "unknown"
-        },
-        getAttributionData()
-      );
+        const metadata = Object.assign(
+            {
+                campaign_name: CAMPAIGN_NAME,
+                cta_location: link.dataset.campaignCta || "unknown"
+            },
+            getAttributionData()
+        );
 
-      // Pass all available Google Ads click identifiers.
-      CLICK_ID_KEYS.forEach(function (key) {
-        if (savedIds[key]) {
-          metadata[key] = savedIds[key];
+        CLICK_ID_KEYS.forEach(function (key) {
+            if (savedIds[key]) {
+                metadata[key] = savedIds[key];
+            }
+        });
+
+        const selectedPlan =
+            originalUrl.searchParams.get("plan");
+
+        if (selectedPlan) {
+            metadata.plan = selectedPlan;
         }
-      });
 
-      // Preserve selected plan.
-      const selectedPlan =
-        originalUrl.searchParams.get("plan");
+        UTM_KEYS.forEach(function (key) {
+            const value = originalUrl.searchParams.get(key);
+            if (value) metadata[key] = value;
+        });
 
-      if (selectedPlan) {
-        metadata.plan = selectedPlan;
-      }
+        activeBookingMetadata = metadata;
 
-      // Explicit CTA URL parameters take precedence over stored attribution.
-      UTM_KEYS.forEach(function (key) {
-        const value = originalUrl.searchParams.get(key);
-        if (value) metadata[key] = value;
-      });
+        modalContent.innerHTML = "";
 
-      activeBookingMetadata = metadata;
+        const embedContainer = document.createElement("div");
+        embedContainer.id = "gf-cal-inline-" + Date.now();
+        embedContainer.style.width = "100%";
+        embedContainer.style.minHeight = "720px";
 
-      modalContent.innerHTML = "";
+        modalContent.appendChild(embedContainer);
 
-      const embedContainer = document.createElement("div");
+        modal.classList.add("gf-cal-modal-open");
+        document.body.style.overflow = "hidden";
 
-      embedContainer.id =
-        "gf-cal-inline-" + Date.now();
+        const calConfig = {
+            layout: "month_view"
+        };
 
-      embedContainer.style.width = "100%";
-      embedContainer.style.minHeight = "720px";
+        Object.entries(metadata).forEach(function ([key, value]) {
+            if (
+                value !== undefined &&
+                value !== null &&
+                String(value).trim() !== ""
+            ) {
+                calConfig[`metadata[${key}]`] = String(value);
+            }
+        });
 
-      modalContent.appendChild(embedContainer);
+        Cal.ns.growthforge("inline", {
+            elementOrSelector: "#" + embedContainer.id,
+            calLink: "charlie-chan-j6zugj/10min-growth-strategy-call",
+            config: calConfig
+        });
 
-      modal.classList.add("gf-cal-modal-open");
-      document.body.style.overflow = "hidden";
+        const ctaPayload = {
+            cta_location: link.dataset.campaignCta || "unknown",
+            destination: link.href,
+            ...getTrackingFields()
+        };
 
-      
-      // Convert metadata into Cal.com's supported format.
-      const calConfig = {
-        layout: "month_view"
-      };
+        window.dataLayer.push(
+            Object.assign(
+                {
+                    event: "campaign_cta_click",
+                    campaign_name: CAMPAIGN_NAME
+                },
+                ctaPayload
+            )
+        );
 
-      Object.entries(metadata).forEach(function ([key, value]) {
-        if (
-          value !== undefined &&
-          value !== null &&
-          String(value).trim() !== ""
-        ) {
-          calConfig[`metadata[${key}]`] = String(value);
-        }
-      });
-
-      Cal.ns.growthforge("inline", {
-        elementOrSelector: "#" + embedContainer.id,
-        calLink: "charlie-chan-j6zugj/10min-growth-strategy-call",
-        config: calConfig
-      });
-      
-      // Track CTA click in GTM.
-      window.dataLayer = window.dataLayer || [];
-
-      window.dataLayer.push({
-        event: "campaign_cta_click",
-
-        campaign_name: "holiday_season_2026",
-
-        cta_location:
-          link.dataset.campaignCta || "unknown",
-
-        ...getTrackingFields()
-      });
+        sendToWebhook("campaign_cta_click", ctaPayload);
     }
 
-
     /* ==========================================
-       6. INTERCEPT EXISTING BOOKING CTA BUTTONS
+       8. INTERCEPT BOOKING CTA BUTTONS
        ========================================== */
 
     document.addEventListener("click", function (event) {
-      const target = event.target;
+        const target = event.target;
 
-      if (!target || typeof target.closest !== "function") {
-        return;
-      }
+        if (!target || typeof target.closest !== "function") {
+            return;
+        }
 
-      const link = target.closest("a[data-campaign-cta]");
+        const link = target.closest("a[data-campaign-cta]");
 
-      if (!link) return;
+        if (!link) return;
 
-      const destination = new URL(
-        link.href,
-        window.location.href
-      );
+        const destination = new URL(
+            link.href,
+            window.location.href
+        );
 
-      const isCalLink =
-        destination.hostname === "cal.com" ||
-        destination.hostname.endsWith(".cal.com");
+        const isCalLink =
+            destination.hostname === "cal.com" ||
+            destination.hostname.endsWith(".cal.com");
 
-      // Cal.com clicks are tracked by openCalBooking to avoid duplicate events.
-      if (isCalLink) {
-        event.preventDefault();
-        openCalBooking(link);
-        return;
-      }
+        if (isCalLink) {
+            event.preventDefault();
+            openCalBooking(link);
+            return;
+        }
 
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: "campaign_cta_click",
-        campaign_name: "holiday_season_2026",
-        cta_location: link.dataset.campaignCta || "unknown",
-        ...getTrackingFields()
-      });
+        const ctaPayload = {
+            cta_location: link.dataset.campaignCta || "unknown",
+            destination: link.href,
+            ...getTrackingFields()
+        };
+
+        window.dataLayer.push(
+            Object.assign(
+                {
+                    event: "campaign_cta_click",
+                    campaign_name: CAMPAIGN_NAME
+                },
+                ctaPayload
+            )
+        );
+
+        sendToWebhook("campaign_cta_click", ctaPayload);
     });
 
-    // Record application form interaction separately from confirmed submission.
-    const executiveApplication = document.getElementById("gfExecutiveApplication");
+    /* ==========================================
+       9. EXECUTIVE APPLICATION FORM TRACKING
+       ========================================== */
+
+    const executiveApplication =
+        document.getElementById("gfExecutiveApplication");
+
     let applicationStartTracked = false;
+    let applicationSubmitTracked = false;
 
     if (executiveApplication) {
-      executiveApplication.addEventListener("input", function () {
-        if (applicationStartTracked) return;
-        applicationStartTracked = true;
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-          event: "form_start",
-          campaign_name: "holiday_season_2026",
-          form_name: "executive_application",
-          ...getTrackingFields()
-        });
-      });
+        executiveApplication.addEventListener("input", function () {
+            if (applicationStartTracked) return;
 
-      executiveApplication.addEventListener("submit", function () {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-          event: "application_submit_attempt",
-          campaign_name: "holiday_season_2026",
-          form_name: "executive_application",
-          ...getTrackingFields()
+            applicationStartTracked = true;
+
+            const payload = {
+                form_name: "executive_application",
+                form_location: "executive_application",
+                ...getTrackingFields()
+            };
+
+            window.dataLayer.push(
+                Object.assign(
+                    {
+                        event: "form_start",
+                        campaign_name: CAMPAIGN_NAME
+                    },
+                    payload
+                )
+            );
+
+            sendToWebhook("form_start", payload);
         });
-      });
+
+        executiveApplication.addEventListener("submit", function () {
+            if (applicationSubmitTracked) return;
+
+            applicationSubmitTracked = true;
+
+            const formData = new FormData(executiveApplication);
+            const fields = {};
+
+            formData.forEach(function (value, key) {
+                if (typeof value === "string") {
+                    fields[key] = value;
+                }
+            });
+
+            const payload = {
+                form_name: "executive_application",
+                form_location: "executive_application",
+                form_data: fields,
+                ...getTrackingFields()
+            };
+
+            window.dataLayer.push(
+                Object.assign(
+                    {
+                        event: "application_submit_attempt",
+                        campaign_name: CAMPAIGN_NAME
+                    },
+                    payload
+                )
+            );
+
+            sendToWebhook("application_submit_attempt", payload);
+        });
     }
 
-
 })();
-
-
-  </script>
+</script>
 
 </body>
 </html>
