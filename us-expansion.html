@@ -3507,6 +3507,7 @@
         sendToWebhook("campaign_cta_click", ctaPayload);
     });
 
+
     /* ==========================================
        9. EXECUTIVE APPLICATION FORM
        ========================================== */
@@ -3516,6 +3517,8 @@
 
     let applicationStartTracked = false;
     let applicationSubmitTracked = false;
+
+    window.dataLayer = window.dataLayer || [];
 
     if (executiveApplication) {
 
@@ -3542,15 +3545,13 @@
             const oldMessage =
                 executiveApplication.querySelector("." + otherClass);
 
-            if (oldMessage) {
-                oldMessage.remove();
-            }
+            if (oldMessage) oldMessage.remove();
 
             if (!messageElement) {
                 messageElement = document.createElement("p");
                 messageElement.className = className;
                 messageElement.setAttribute(
-                    type === "success" ? "role" : "role",
+                    "role",
                     type === "success" ? "status" : "alert"
                 );
 
@@ -3566,7 +3567,7 @@
             messageElement.textContent = message;
         }
 
-        // Track the first form interaction.
+        // Track first form interaction.
         executiveApplication.addEventListener("input", function () {
 
             if (applicationStartTracked) return;
@@ -3579,20 +3580,16 @@
                 ...getTrackingFields()
             };
 
-            window.dataLayer.push(
-                Object.assign(
-                    {
-                        event: "form_start",
-                        campaign_name: CAMPAIGN_NAME
-                    },
-                    payload
-                )
-            );
+            window.dataLayer.push({
+                event: "form_start",
+                campaign_name: CAMPAIGN_NAME,
+                ...payload
+            });
 
             sendToWebhook("form_start", payload);
         });
 
-        // Submit the application directly to n8n.
+        // Submit application to n8n.
         executiveApplication.addEventListener(
             "submit",
             async function (event) {
@@ -3628,15 +3625,13 @@
                     ...getTrackingFields()
                 };
 
-                window.dataLayer.push(
-                    Object.assign(
-                        {
-                            event: "application_submit_attempt",
-                            campaign_name: CAMPAIGN_NAME
-                        },
-                        payload
-                    )
-                );
+                // Submission attempt: not a conversion yet.
+                window.dataLayer.push({
+                    event: "application_submit_attempt",
+                    campaign_name: CAMPAIGN_NAME,
+                    form_name: "executive_application",
+                    form_location: "executive_application"
+                });
 
                 try {
 
@@ -3649,7 +3644,7 @@
                         throw new Error("Webhook delivery failed.");
                     }
 
-                    // Confirm successful webhook delivery.
+                    // Reset form after successful webhook delivery.
                     executiveApplication.reset();
 
                     applicationStartTracked = false;
@@ -3662,12 +3657,16 @@
 
                     showApplicationMessage(
                         "success",
-                        "Your executive application has been received. GrowthForge will review your information and contact in the next 24 hrs."
+                        "Your executive application has been received. GrowthForge will review your information and contact you within the next 24 hours."
                     );
 
+                    // SUCCESS EVENT: Google Tag Manager conversion trigger.
                     window.dataLayer.push({
                         event: "gfExecutiveApplicationSubmitted",
-                        campaign_name: CAMPAIGN_NAME
+                        campaign_name: CAMPAIGN_NAME,
+                        form_name: "executive_application",
+                        form_location: "executive_application",
+                        conversion_action: "US Expansion Application Submitted"
                     });
 
                 } catch (error) {
@@ -3695,6 +3694,7 @@
 
 })();
 </script>
+
 
 </body>
 </html>
