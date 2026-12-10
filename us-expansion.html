@@ -2867,20 +2867,16 @@
 
   </main>
 
-<script>
 
+<script>
 (function () {
     "use strict";
-
-    /* ==========================================
-       GROWTHFORGE — CAMPAIGN TRACKING
-       ========================================== */
 
     const WEBHOOK_URL =
         "https://growthforgegrowth.app.n8n.cloud/webhook/415d4b19-ea31-4c81-a4c6-c2626a1831a0";
 
     const CAMPAIGN_NAME = "holiday_season_2026";
-
+    const STORAGE_KEY = "gf_utm_attribution";
     const UTM_KEYS = [
         "utm_source",
         "utm_medium",
@@ -2888,43 +2884,50 @@
         "utm_content",
         "utm_term"
     ];
-
     const CLICK_ID_KEYS = ["gclid", "gbraid", "wbraid"];
-    const ATTRIBUTION_STORAGE_KEY = "gf_utm_attribution";
 
     window.dataLayer = window.dataLayer || [];
 
     /* ==========================================
-       1. ATTRIBUTION STORAGE
+       1. ATTRIBUTION TRACKING
        ========================================== */
 
-    function readStoredAttribution(storage) {
+    function readStorage(storage, key) {
         try {
-            const raw = storage.getItem(ATTRIBUTION_STORAGE_KEY);
-            return raw ? JSON.parse(raw) : {};
-        } catch (error) {
+            return JSON.parse(storage.getItem(key) || "{}");
+        } catch {
             return {};
         }
     }
 
-    function getAttributionData() {
+    function getTrackingFields() {
         const params = new URLSearchParams(window.location.search);
-        const session = readStoredAttribution(sessionStorage);
-        const persistent = readStoredAttribution(localStorage);
-        const attribution = {};
+        const storedUtms = {
+            ...readStorage(sessionStorage, STORAGE_KEY),
+            ...readStorage(localStorage, STORAGE_KEY)
+        };
+
+        const tracking = {};
 
         UTM_KEYS.forEach(function (key) {
-            attribution[key] =
+            tracking[key] =
                 params.get(key) ||
-                session[key] ||
-                persistent[key] ||
-                "";
+                storedUtms[key] ||
+                null;
         });
 
-        return attribution;
+        CLICK_ID_KEYS.forEach(function (key) {
+            tracking[key] =
+                params.get(key) ||
+                localStorage.getItem("gf_" + key) ||
+                sessionStorage.getItem("gf_" + key) ||
+                null;
+        });
+
+        return tracking;
     }
 
-    function storeUtmParameters() {
+    function storeAttribution() {
         const params = new URLSearchParams(window.location.search);
         const incoming = {};
 
@@ -2933,68 +2936,19 @@
             if (value) incoming[key] = value;
         });
 
-        if (!Object.keys(incoming).length) {
-            return getAttributionData();
-        }
+        if (Object.keys(incoming).length) {
+            const stored = {
+                ...readStorage(localStorage, STORAGE_KEY),
+                ...incoming
+            };
 
-        const session = Object.assign(
-            {},
-            readStoredAttribution(sessionStorage),
-            incoming
-        );
-
-        const persistent = Object.assign(
-            {},
-            readStoredAttribution(localStorage),
-            incoming
-        );
-
-        try {
-            sessionStorage.setItem(
-                ATTRIBUTION_STORAGE_KEY,
-                JSON.stringify(session)
-            );
-        } catch (error) {
-            console.warn(
-                "GrowthForge: Session attribution storage failed.",
-                error
-            );
-        }
-
-        try {
-            localStorage.setItem(
-                ATTRIBUTION_STORAGE_KEY,
-                JSON.stringify(persistent)
-            );
-        } catch (error) {
-            console.warn(
-                "GrowthForge: Persistent attribution storage failed.",
-                error
-            );
-        }
-
-        return getAttributionData();
-    }
-
-    function getStoredClickIds() {
-        const values = {};
-
-        CLICK_ID_KEYS.forEach(function (key) {
             try {
-                values[key] =
-                    localStorage.getItem("gf_" + key) ||
-                    sessionStorage.getItem("gf_" + key) ||
-                    "";
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
             } catch (error) {
-                values[key] = "";
+                console.warn("GrowthForge: Attribution storage failed.", error);
             }
-        });
-
-        return values;
-    }
-
-    function storeClickIds() {
-        const params = new URLSearchParams(window.location.search);
+        }
 
         const hashQuery = window.location.hash.includes("?")
             ? window.location.hash.split("?").slice(1).join("?")
@@ -3003,76 +2957,35 @@
         const hashParams = new URLSearchParams(hashQuery);
 
         CLICK_ID_KEYS.forEach(function (key) {
-            const value =
-                params.get(key) ||
-                hashParams.get(key);
-
+            const value = params.get(key) || hashParams.get(key);
             if (!value) return;
 
             try {
                 localStorage.setItem("gf_" + key, value);
-            } catch (error) {
-                console.warn(
-                    "GrowthForge: localStorage failed for " + key,
-                    error
-                );
-            }
-
-            try {
                 sessionStorage.setItem("gf_" + key, value);
             } catch (error) {
-                console.warn(
-                    "GrowthForge: sessionStorage failed for " + key,
-                    error
-                );
+                console.warn("GrowthForge: Click ID storage failed.", error);
             }
         });
-
-        return getStoredClickIds();
     }
 
-    function getTrackingFields() {
-        const clickIds = getStoredClickIds();
-        const utms = getAttributionData();
-
-        return {
-            utm_source: utms.utm_source || null,
-            utm_medium: utms.utm_medium || null,
-            utm_campaign: utms.utm_campaign || null,
-            utm_content: utms.utm_content || null,
-            utm_term: utms.utm_term || null,
-            gclid: clickIds.gclid || null,
-            gbraid: clickIds.gbraid || null,
-            wbraid: clickIds.wbraid || null
-        };
-    }
-
-    storeUtmParameters();
-    storeClickIds();
-
-    document.addEventListener("visibilitychange", function () {
-        if (!document.hidden) storeClickIds();
-    });
-
-    window.addEventListener("pageshow", storeClickIds);
+    storeAttribution();
 
     /* ==========================================
-       2. WEBHOOK DISPATCH
+       2. N8N WEBHOOK
        ========================================== */
 
-    async function sendToWebhook(eventName, payload) {
-        const data = Object.assign(
-            {
-                event: eventName,
-                campaign_name: CAMPAIGN_NAME,
-                page_url: window.location.href,
-                page_path: window.location.pathname,
-                page_referrer: document.referrer || "",
-                timestamp: new Date().toISOString()
-            },
-            getTrackingFields(),
-            payload || {}
-        );
+    async function sendToWebhook(eventName, payload = {}) {
+        const data = {
+            event: eventName,
+            campaign_name: CAMPAIGN_NAME,
+            page_url: window.location.href,
+            page_path: window.location.pathname,
+            page_referrer: document.referrer || "",
+            timestamp: new Date().toISOString(),
+            ...getTrackingFields(),
+            ...payload
+        };
 
         try {
             const response = await fetch(WEBHOOK_URL, {
@@ -3085,612 +2998,156 @@
             });
 
             if (!response.ok) {
-                throw new Error(
-                    "Webhook returned HTTP " + response.status
-                );
+                throw new Error("Webhook returned HTTP " + response.status);
             }
-
-            console.log(
-                "GrowthForge: Webhook event sent:",
-                eventName
-            );
 
             return true;
 
         } catch (error) {
-            console.error(
-                "GrowthForge: Webhook delivery failed for " + eventName,
-                error
-            );
-
+            console.error("GrowthForge: Webhook delivery failed:", error);
             return false;
         }
     }
 
     /* ==========================================
-       3. CAMPAIGN LANDING EVENT
+       3. EXECUTIVE APPLICATION FORM
        ========================================== */
 
-    window.dataLayer.push(Object.assign({
-        event: "campaign_landing",
-        campaign_name: CAMPAIGN_NAME,
-        page_location: window.location.href,
-        page_path: window.location.pathname,
-        page_referrer: document.referrer || ""
-    }, getTrackingFields()));
+    const form = document.getElementById("gfExecutiveApplication");
 
-    /* ==========================================
-       4. INITIALIZE CAL.COM
-       ========================================== */
+    if (!form) return;
 
-    (function (C, A, L) {
-        let p = function (a, ar) {
-            a.q.push(ar);
-        };
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton
+        ? submitButton.textContent
+        : "Start Your Executive Application";
 
-        let d = C.document;
+    let formStarted = false;
+    let submitting = false;
 
-        C.Cal = C.Cal || function () {
-            let cal = C.Cal;
-            let ar = arguments;
+    function showMessage(type, message) {
+        form.querySelectorAll(
+            ".gf-application-success, .gf-application-error"
+        ).forEach(element => element.remove());
 
-            if (!cal.loaded) {
-                cal.ns = {};
-                cal.q = cal.q || [];
+        const element = document.createElement("p");
 
-                const script = d.createElement("script");
-                script.src = A;
-                script.async = true;
+        element.className = type === "success"
+            ? "gf-application-success"
+            : "gf-application-error";
 
-                d.head.appendChild(script);
-                cal.loaded = true;
-            }
+        element.setAttribute(
+            "role",
+            type === "success" ? "status" : "alert"
+        );
 
-            if (ar[0] === L) {
-                const api = function () {
-                    p(api, arguments);
-                };
+        element.style.cssText =
+            "margin-top:16px;font-weight:700;";
 
-                const namespace = ar[1];
-                api.q = api.q || [];
+        element.style.color =
+            type === "success" ? "#16803c" : "#c62828";
 
-                if (typeof namespace === "string") {
-                    cal.ns[namespace] = cal.ns[namespace] || api;
-                    p(cal.ns[namespace], ar);
-                    p(cal, ["initNamespace", namespace]);
-                } else {
-                    p(cal, ar);
-                }
-
-                return;
-            }
-
-            p(cal, ar);
-        };
-    })(
-        window,
-        "https://app.cal.com/embed/embed.js",
-        "init"
-    );
-
-    Cal("init", "growthforge", {
-        origin: "https://app.cal.com"
-    });
-
-    /* ==========================================
-       5. TRACK SUCCESSFUL CAL.COM BOOKINGS
-       ========================================== */
-
-    let activeBookingMetadata = {};
-    let lastTrackedBookingUid = null;
-
-    Cal.ns.growthforge("on", {
-        action: "bookingSuccessfulV2",
-
-        callback: function (event) {
-            const detail =
-                event && event.detail ? event.detail : {};
-
-            const bookingData = detail.data || detail;
-
-            const bookingUid =
-                bookingData.uid ||
-                bookingData.bookingUid ||
-                "";
-
-            if (
-                bookingUid &&
-                bookingUid === lastTrackedBookingUid
-            ) {
-                return;
-            }
-
-            if (bookingUid) {
-                lastTrackedBookingUid = bookingUid;
-            }
-
-            const bookingPayload = {
-                conversion_type: "growth_strategy_call",
-                booking_uid: bookingUid,
-                booking_title: bookingData.title || "",
-                booking_status: bookingData.status || "",
-                event_type_id: bookingData.eventTypeId || null,
-                cta_location:
-                    activeBookingMetadata.cta_location || "unknown",
-                ...getTrackingFields()
-            };
-
-            window.dataLayer.push(
-                Object.assign(
-                    {
-                        event: "booking_completed",
-                        campaign_name: CAMPAIGN_NAME
-                    },
-                    bookingPayload
-                )
-            );
-
-            sendToWebhook("booking_completed", bookingPayload);
-
-            console.log(
-                "GrowthForge: Booking completed",
-                bookingPayload
-            );
-        }
-    });
-
-    /* ==========================================
-       6. CREATE BOOKING POPUP
-       ========================================== */
-
-    const modalStyle = document.createElement("style");
-
-    modalStyle.textContent = `
-        #gf-cal-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 999999;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            background: rgba(3, 13, 29, 0.82);
-        }
-
-        #gf-cal-modal.gf-cal-modal-open {
-            display: flex;
-        }
-
-        #gf-cal-modal .gf-cal-modal-panel {
-            position: relative;
-            width: min(100%, 760px);
-            height: min(850px, 92vh);
-            overflow: auto;
-            border-radius: 14px;
-            background: #fff;
-            box-shadow: 0 20px 70px rgba(0,0,0,.35);
-        }
-
-        #gf-cal-modal .gf-cal-modal-close {
-            position: sticky;
-            top: 0;
-            z-index: 5;
-            display: flex;
-            width: 100%;
-            height: 46px;
-            align-items: center;
-            justify-content: flex-end;
-            padding: 0 18px;
-            border: 0;
-            background: #fff;
-            color: #071a35;
-            font-size: 28px;
-            cursor: pointer;
-        }
-
-        #gf-cal-modal .gf-cal-modal-content {
-            width: 100%;
-            min-height: 720px;
-        }
-
-        #gf-cal-modal .gf-cal-modal-content iframe {
-            width: 100%;
-            min-height: 720px;
-            border: 0;
-        }
-
-        @media (max-width: 600px) {
-            #gf-cal-modal {
-                padding: 0;
-            }
-
-            #gf-cal-modal .gf-cal-modal-panel {
-                width: 100%;
-                height: 100%;
-                max-height: 100%;
-                border-radius: 0;
-            }
-
-            #gf-cal-modal .gf-cal-modal-content,
-            #gf-cal-modal .gf-cal-modal-content iframe {
-                min-height: 85vh;
-            }
-        }
-    `;
-
-    document.head.appendChild(modalStyle);
-
-    const modal = document.createElement("div");
-    modal.id = "gf-cal-modal";
-
-    modal.innerHTML = `
-        <div class="gf-cal-modal-panel"
-             role="dialog"
-             aria-modal="true"
-             aria-label="Book a Growth Strategy Call">
-
-            <button type="button"
-                    class="gf-cal-modal-close"
-                    aria-label="Close booking window">
-                &times;
-            </button>
-
-            <div class="gf-cal-modal-content"
-                 id="gf-cal-modal-content"></div>
-        </div>
-    `;
-
-    document.body.appendChild(modal);
-
-    const modalContent =
-        document.getElementById("gf-cal-modal-content");
-
-    const closeButton =
-        modal.querySelector(".gf-cal-modal-close");
-
-    function closeBookingModal() {
-        modal.classList.remove("gf-cal-modal-open");
-        document.body.style.overflow = "";
+        element.textContent = message;
+        form.appendChild(element);
     }
 
-    closeButton.addEventListener("click", closeBookingModal);
+    // Track the first interaction with the application form.
+    form.addEventListener("input", function () {
+        if (formStarted) return;
 
-    modal.addEventListener("click", function (event) {
-        if (event.target === modal) {
-            closeBookingModal();
-        }
+        formStarted = true;
+
+        const payload = {
+            form_name: "executive_application",
+            form_location: "executive_application"
+        };
+
+        window.dataLayer.push({
+            event: "form_start",
+            campaign_name: CAMPAIGN_NAME,
+            ...payload
+        });
+
+        sendToWebhook("form_start", payload);
     });
 
-    document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-            closeBookingModal();
+    // Submit application to n8n.
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        if (submitting || !form.reportValidity()) return;
+
+        submitting = true;
+
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting...";
         }
-    });
 
-    /* ==========================================
-       7. OPEN CAL.COM WITH BOOKING METADATA
-       ========================================== */
+        const fields = {};
 
-    function openCalBooking(link) {
-        const savedIds = getStoredClickIds();
-
-        const originalUrl = new URL(
-            link.href,
-            window.location.href
-        );
-
-        const metadata = Object.assign(
-            {
-                campaign_name: CAMPAIGN_NAME,
-                cta_location: link.dataset.campaignCta || "unknown"
-            },
-            getAttributionData()
-        );
-
-        CLICK_ID_KEYS.forEach(function (key) {
-            if (savedIds[key]) {
-                metadata[key] = savedIds[key];
+        new FormData(form).forEach(function (value, key) {
+            if (typeof value === "string") {
+                fields[key] = value.trim();
             }
         });
 
-        const selectedPlan =
-            originalUrl.searchParams.get("plan");
-
-        if (selectedPlan) {
-            metadata.plan = selectedPlan;
-        }
-
-        UTM_KEYS.forEach(function (key) {
-            const value = originalUrl.searchParams.get(key);
-            if (value) metadata[key] = value;
-        });
-
-        activeBookingMetadata = metadata;
-
-        modalContent.innerHTML = "";
-
-        const embedContainer = document.createElement("div");
-        embedContainer.id = "gf-cal-inline-" + Date.now();
-        embedContainer.style.width = "100%";
-        embedContainer.style.minHeight = "720px";
-
-        modalContent.appendChild(embedContainer);
-
-        modal.classList.add("gf-cal-modal-open");
-        document.body.style.overflow = "hidden";
-
-        const calConfig = {
-            layout: "month_view"
+        const payload = {
+            form_name: "executive_application",
+            form_location: "executive_application",
+            form_data: fields
         };
 
-        Object.entries(metadata).forEach(function ([key, value]) {
-            if (
-                value !== undefined &&
-                value !== null &&
-                String(value).trim() !== ""
-            ) {
-                calConfig[`metadata[${key}]`] = String(value);
-            }
+        window.dataLayer.push({
+            event: "application_submit_attempt",
+            campaign_name: CAMPAIGN_NAME,
+            form_name: "executive_application",
+            form_location: "executive_application"
         });
 
-        Cal.ns.growthforge("inline", {
-            elementOrSelector: "#" + embedContainer.id,
-            calLink: "charlie-chan-j6zugj/10min-growth-strategy-call",
-            config: calConfig
-        });
-
-        const ctaPayload = {
-            cta_location: link.dataset.campaignCta || "unknown",
-            destination: link.href,
-            ...getTrackingFields()
-        };
-
-        window.dataLayer.push(
-            Object.assign(
-                {
-                    event: "campaign_cta_click",
-                    campaign_name: CAMPAIGN_NAME
-                },
-                ctaPayload
-            )
+        const success = await sendToWebhook(
+            "application_submit_attempt",
+            payload
         );
 
-        sendToWebhook("campaign_cta_click", ctaPayload);
-    }
+        if (!success) {
+            submitting = false;
 
-    /* ==========================================
-       8. INTERCEPT BOOKING CTA BUTTONS
-       ========================================== */
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+            }
 
-    document.addEventListener("click", function (event) {
-        const target = event.target;
+            showMessage(
+                "error",
+                "We could not submit your application. Please try again."
+            );
 
-        if (!target || typeof target.closest !== "function") {
             return;
         }
 
-        const link = target.closest("a[data-campaign-cta]");
+        form.reset();
+        formStarted = false;
 
-        if (!link) return;
-
-        const destination = new URL(
-            link.href,
-            window.location.href
-        );
-
-        const isCalLink =
-            destination.hostname === "cal.com" ||
-            destination.hostname.endsWith(".cal.com");
-
-        if (isCalLink) {
-            event.preventDefault();
-            openCalBooking(link);
-            return;
+        if (submitButton) {
+            submitButton.textContent = "Application Submitted";
+            submitButton.disabled = true;
         }
 
-        const ctaPayload = {
-            cta_location: link.dataset.campaignCta || "unknown",
-            destination: link.href,
-            ...getTrackingFields()
-        };
-
-        window.dataLayer.push(
-            Object.assign(
-                {
-                    event: "campaign_cta_click",
-                    campaign_name: CAMPAIGN_NAME
-                },
-                ctaPayload
-            )
+        showMessage(
+            "success",
+            "Your executive application has been received. GrowthForge will review your information and contact you within the next 24 hours."
         );
 
-        sendToWebhook("campaign_cta_click", ctaPayload);
-    });
-
-
-    /* ==========================================
-       9. EXECUTIVE APPLICATION FORM
-       ========================================== */
-
-    const executiveApplication =
-        document.getElementById("gfExecutiveApplication");
-
-    let applicationStartTracked = false;
-    let applicationSubmitTracked = false;
-
-    window.dataLayer = window.dataLayer || [];
-
-    if (executiveApplication) {
-
-        const submitButton = executiveApplication.querySelector(
-            'button[type="submit"]'
-        );
-
-        const originalButtonText = submitButton
-            ? submitButton.textContent
-            : "Send My Executive Application";
-
-        function showApplicationMessage(type, message) {
-            const className = type === "success"
-                ? "gf-application-success"
-                : "gf-application-error";
-
-            const otherClass = type === "success"
-                ? "gf-application-error"
-                : "gf-application-success";
-
-            let messageElement =
-                executiveApplication.querySelector("." + className);
-
-            const oldMessage =
-                executiveApplication.querySelector("." + otherClass);
-
-            if (oldMessage) oldMessage.remove();
-
-            if (!messageElement) {
-                messageElement = document.createElement("p");
-                messageElement.className = className;
-                messageElement.setAttribute(
-                    "role",
-                    type === "success" ? "status" : "alert"
-                );
-
-                messageElement.style.cssText =
-                    "margin-top:16px;font-weight:700;";
-
-                executiveApplication.appendChild(messageElement);
-            }
-
-            messageElement.style.color =
-                type === "success" ? "#16803c" : "#c62828";
-
-            messageElement.textContent = message;
-        }
-
-        // Track first form interaction.
-        executiveApplication.addEventListener("input", function () {
-
-            if (applicationStartTracked) return;
-
-            applicationStartTracked = true;
-
-            const payload = {
-                form_name: "executive_application",
-                form_location: "executive_application",
-                ...getTrackingFields()
-            };
-
-            window.dataLayer.push({
-                event: "form_start",
-                campaign_name: CAMPAIGN_NAME,
-                ...payload
-            });
-
-            sendToWebhook("form_start", payload);
+        // Google Ads conversion event — GTM Custom Event trigger.
+        window.dataLayer.push({
+            event: "gfExecutiveApplicationSubmitted",
+            campaign_name: CAMPAIGN_NAME,
+            form_name: "executive_application",
+            form_location: "executive_application",
+            conversion_action: "US Expansion Application Submitted"
         });
-
-        // Submit application to n8n.
-        executiveApplication.addEventListener(
-            "submit",
-            async function (event) {
-
-                event.preventDefault();
-
-                if (applicationSubmitTracked) return;
-
-                if (!executiveApplication.reportValidity()) {
-                    return;
-                }
-
-                applicationSubmitTracked = true;
-
-                if (submitButton) {
-                    submitButton.disabled = true;
-                    submitButton.textContent = "Submitting...";
-                }
-
-                const formData = new FormData(executiveApplication);
-                const fields = {};
-
-                formData.forEach(function (value, key) {
-                    if (typeof value === "string") {
-                        fields[key] = value.trim();
-                    }
-                });
-
-                const payload = {
-                    form_name: "executive_application",
-                    form_location: "executive_application",
-                    form_data: fields,
-                    ...getTrackingFields()
-                };
-
-                // Submission attempt: not a conversion yet.
-                window.dataLayer.push({
-                    event: "application_submit_attempt",
-                    campaign_name: CAMPAIGN_NAME,
-                    form_name: "executive_application",
-                    form_location: "executive_application"
-                });
-
-                try {
-
-                    const success = await sendToWebhook(
-                        "application_submit_attempt",
-                        payload
-                    );
-
-                    if (!success) {
-                        throw new Error("Webhook delivery failed.");
-                    }
-
-                    // Reset form after successful webhook delivery.
-                    executiveApplication.reset();
-
-                    applicationStartTracked = false;
-                    applicationSubmitTracked = false;
-
-                    if (submitButton) {
-                        submitButton.textContent = "Application Submitted";
-                        submitButton.disabled = true;
-                    }
-
-                    showApplicationMessage(
-                        "success",
-                        "Your executive application has been received. GrowthForge will review your information and contact you within the next 24 hours."
-                    );
-
-                    // SUCCESS EVENT: Google Tag Manager conversion trigger.
-                    window.dataLayer.push({
-                        event: "gfExecutiveApplicationSubmitted",
-                        campaign_name: CAMPAIGN_NAME,
-                        form_name: "executive_application",
-                        form_location: "executive_application",
-                        conversion_action: "US Expansion Application Submitted"
-                    });
-
-                } catch (error) {
-
-                    console.error(
-                        "GrowthForge: Executive application submission failed:",
-                        error
-                    );
-
-                    applicationSubmitTracked = false;
-
-                    if (submitButton) {
-                        submitButton.disabled = false;
-                        submitButton.textContent = originalButtonText;
-                    }
-
-                    showApplicationMessage(
-                        "error",
-                        "We could not submit your application. Please try again."
-                    );
-                }
-            }
-        );
-    }
+    });
 
 })();
 </script>
