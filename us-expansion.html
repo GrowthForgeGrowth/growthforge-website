@@ -2868,128 +2868,161 @@
   </main>
 
 
+
 <script>
+(function () {
+    "use strict";
 
-function getTrackingFields() {
-    const params = new URLSearchParams(window.location.search);
+    const WEBHOOK_URL =
+        "https://growthforgegrowth.app.n8n.cloud/webhook/415d4b19-ea31-4c81-a4c6-c2626a1831a0";
 
-    const storedUtms = {
-        ...readStorage(localStorage, STORAGE_KEY),
-        ...readStorage(sessionStorage, STORAGE_KEY)
-    };
+    const CAMPAIGN_NAME = "holiday_season_2026";
+    const STORAGE_KEY = "gf_utm_attribution";
 
-    const tracking = {};
+    const UTM_KEYS = [
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content",
+        "utm_term"
+    ];
 
-    UTM_KEYS.forEach(function (key) {
-        tracking[key] =
-            params.get(key) ||
-            storedUtms[key] ||
-            null;
-    });
+    const CLICK_ID_KEYS = ["gclid", "gbraid", "wbraid"];
 
-    CLICK_ID_KEYS.forEach(function (key) {
-        const urlValue = params.get(key);
+    window.dataLayer = window.dataLayer || [];
 
-        const localValue = localStorage.getItem("gf_" + key);
-        const sessionValue = sessionStorage.getItem("gf_" + key);
+    /* ==========================================
+       1. STORAGE HELPERS
+       ========================================== */
 
-        const valid = function (value) {
-            return value && value !== "GFTEST123"
-                ? value
-                : null;
-        };
-
-        tracking[key] =
-            valid(urlValue) ||
-            valid(sessionValue) ||
-            valid(localValue) ||
-            null;
-    });
-
-    return tracking;
-}
-
-function storeAttribution() {
-    const params = new URLSearchParams(window.location.search);
-
-    const hashQuery = window.location.hash.includes("?")
-        ? window.location.hash.split("?").slice(1).join("?")
-        : "";
-
-    const hashParams = new URLSearchParams(hashQuery);
-
-    // Store incoming UTM parameters.
-    const incoming = {};
-
-    UTM_KEYS.forEach(function (key) {
-        const value = params.get(key);
-
-        if (value) {
-            incoming[key] = value;
-        }
-    });
-
-    if (Object.keys(incoming).length) {
-        const stored = {
-            ...readStorage(localStorage, STORAGE_KEY),
-            ...incoming
-        };
-
+    function readStorage(storage, key) {
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
-            sessionStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+            return JSON.parse(storage.getItem(key) || "{}");
         } catch (error) {
-            console.warn(
-                "GrowthForge: Attribution storage failed.",
-                error
-            );
+            return {};
         }
     }
 
-    // Preserve genuine Google Ads click identifiers.
-    CLICK_ID_KEYS.forEach(function (key) {
-        const value =
-            params.get(key) ||
-            hashParams.get(key);
+    function isValidClickId(value) {
+        return Boolean(value && value !== "GFTEST123");
+    }
 
-        try {
+    /* ==========================================
+       2. ATTRIBUTION TRACKING
+       ========================================== */
+
+    function getTrackingFields() {
+        const params = new URLSearchParams(window.location.search);
+
+        const storedUtms = {
+            ...readStorage(localStorage, STORAGE_KEY),
+            ...readStorage(sessionStorage, STORAGE_KEY)
+        };
+
+        const tracking = {};
+
+        UTM_KEYS.forEach(function (key) {
+            tracking[key] =
+                params.get(key) ||
+                storedUtms[key] ||
+                null;
+        });
+
+        CLICK_ID_KEYS.forEach(function (key) {
+            const urlValue = params.get(key);
+            const localValue = localStorage.getItem("gf_" + key);
+            const sessionValue = sessionStorage.getItem("gf_" + key);
+
+            tracking[key] =
+                (isValidClickId(urlValue) ? urlValue : null) ||
+                (isValidClickId(sessionValue) ? sessionValue : null) ||
+                (isValidClickId(localValue) ? localValue : null) ||
+                null;
+        });
+
+        return tracking;
+    }
+
+    function storeAttribution() {
+        const params = new URLSearchParams(window.location.search);
+
+        const hashQuery = window.location.hash.includes("?")
+            ? window.location.hash.split("?").slice(1).join("?")
+            : "";
+
+        const hashParams = new URLSearchParams(hashQuery);
+
+        // Store incoming UTM parameters.
+        const incoming = {};
+
+        UTM_KEYS.forEach(function (key) {
+            const value = params.get(key);
+
+            if (value) {
+                incoming[key] = value;
+            }
+        });
+
+        if (Object.keys(incoming).length) {
+            const stored = {
+                ...readStorage(localStorage, STORAGE_KEY),
+                ...incoming
+            };
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+            } catch (error) {
+                console.warn(
+                    "GrowthForge: Attribution storage failed.",
+                    error
+                );
+            }
+        }
+
+        // Preserve genuine Google Ads click identifiers.
+        CLICK_ID_KEYS.forEach(function (key) {
+            const value =
+                params.get(key) ||
+                hashParams.get(key);
+
             const localKey = "gf_" + key;
             const sessionKey = "gf_" + key;
 
-            if (value === "GFTEST123") {
-                localStorage.removeItem(localKey);
-                sessionStorage.removeItem(sessionKey);
-                return;
+            try {
+                if (value === "GFTEST123") {
+                    localStorage.removeItem(localKey);
+                    sessionStorage.removeItem(sessionKey);
+                    return;
+                }
+
+                if (isValidClickId(value)) {
+                    localStorage.setItem(localKey, value);
+                    sessionStorage.setItem(sessionKey, value);
+                }
+
+                // Remove previously stored test identifiers.
+                if (localStorage.getItem(localKey) === "GFTEST123") {
+                    localStorage.removeItem(localKey);
+                }
+
+                if (sessionStorage.getItem(sessionKey) === "GFTEST123") {
+                    sessionStorage.removeItem(sessionKey);
+                }
+
+            } catch (error) {
+                console.warn(
+                    "GrowthForge: Click ID storage failed.",
+                    error
+                );
             }
+        });
+    }
 
-            if (value) {
-                localStorage.setItem(localKey, value);
-                sessionStorage.setItem(sessionKey, value);
-            }
-
-            // Remove any previously stored test identifier.
-            if (localStorage.getItem(localKey) === "GFTEST123") {
-                localStorage.removeItem(localKey);
-            }
-
-            if (sessionStorage.getItem(sessionKey) === "GFTEST123") {
-                sessionStorage.removeItem(sessionKey);
-            }
-
-        } catch (error) {
-            console.warn(
-                "GrowthForge: Click ID storage failed.",
-                error
-            );
-        }
-    });
-}
-
-storeAttribution();
-
+    storeAttribution();
 
     /* ==========================================
-       2. N8N WEBHOOK
+       3. N8N WEBHOOK
        ========================================== */
 
     async function sendToWebhook(eventName, payload = {}) {
@@ -3015,19 +3048,25 @@ storeAttribution();
             });
 
             if (!response.ok) {
-                throw new Error("Webhook returned HTTP " + response.status);
+                throw new Error(
+                    "Webhook returned HTTP " + response.status
+                );
             }
 
             return true;
 
         } catch (error) {
-            console.error("GrowthForge: Webhook delivery failed:", error);
+            console.error(
+                "GrowthForge: Webhook delivery failed:",
+                error
+            );
+
             return false;
         }
     }
 
     /* ==========================================
-       3. EXECUTIVE APPLICATION FORM
+       4. EXECUTIVE APPLICATION FORM
        ========================================== */
 
     const form = document.getElementById("gfExecutiveApplication");
@@ -3035,6 +3074,7 @@ storeAttribution();
     if (!form) return;
 
     const submitButton = form.querySelector('button[type="submit"]');
+
     const originalButtonText = submitButton
         ? submitButton.textContent
         : "Start Your Executive Application";
@@ -3045,7 +3085,9 @@ storeAttribution();
     function showMessage(type, message) {
         form.querySelectorAll(
             ".gf-application-success, .gf-application-error"
-        ).forEach(element => element.remove());
+        ).forEach(function (element) {
+            element.remove();
+        });
 
         const element = document.createElement("p");
 
@@ -3058,8 +3100,7 @@ storeAttribution();
             type === "success" ? "status" : "alert"
         );
 
-        element.style.cssText =
-            "margin-top:16px;font-weight:700;";
+        element.style.cssText = "margin-top:16px;font-weight:700;";
 
         element.style.color =
             type === "success" ? "#16803c" : "#c62828";
@@ -3068,7 +3109,7 @@ storeAttribution();
         form.appendChild(element);
     }
 
-    // Track the first interaction with the application form.
+    // Track first interaction with the application form.
     form.addEventListener("input", function () {
         if (formStarted) return;
 
@@ -3168,7 +3209,6 @@ storeAttribution();
 
 })();
 </script>
-
 
 </body>
 </html>
