@@ -2869,6 +2869,7 @@
 
 
 
+
 <script>
 (function () {
     "use strict";
@@ -2888,6 +2889,7 @@
     ];
 
     const CLICK_ID_KEYS = ["gclid", "gbraid", "wbraid"];
+    const GOOGLE_ADS_KEYS = ["gad_campaignid"];
 
     window.dataLayer = window.dataLayer || [];
 
@@ -2903,8 +2905,37 @@
         }
     }
 
+    function getStoredValue(storage, key) {
+        try {
+            return storage.getItem(key);
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function setStoredValue(storage, key, value) {
+        try {
+            storage.setItem(key, value);
+        } catch (error) {
+            console.warn("GrowthForge: Storage write failed.", error);
+        }
+    }
+
+    function removeStoredValue(storage, key) {
+        try {
+            storage.removeItem(key);
+        } catch (error) {
+            console.warn("GrowthForge: Storage cleanup failed.", error);
+        }
+    }
+
     function isValidClickId(value) {
-        return Boolean(value && value !== "GFTEST123");
+        return Boolean(
+            value &&
+            typeof value === "string" &&
+            value.trim() &&
+            value !== "GFTEST123"
+        );
     }
 
     /* ==========================================
@@ -2921,6 +2952,7 @@
 
         const tracking = {};
 
+        // UTM parameters.
         UTM_KEYS.forEach(function (key) {
             tracking[key] =
                 params.get(key) ||
@@ -2928,15 +2960,33 @@
                 null;
         });
 
+        // Google Ads click identifiers.
         CLICK_ID_KEYS.forEach(function (key) {
             const urlValue = params.get(key);
-            const localValue = localStorage.getItem("gf_" + key);
-            const sessionValue = sessionStorage.getItem("gf_" + key);
+
+            const sessionValue = getStoredValue(
+                sessionStorage,
+                "gf_" + key
+            );
+
+            const localValue = getStoredValue(
+                localStorage,
+                "gf_" + key
+            );
 
             tracking[key] =
                 (isValidClickId(urlValue) ? urlValue : null) ||
                 (isValidClickId(sessionValue) ? sessionValue : null) ||
                 (isValidClickId(localValue) ? localValue : null) ||
+                null;
+        });
+
+        // Google Ads campaign ID (not a click identifier).
+        GOOGLE_ADS_KEYS.forEach(function (key) {
+            tracking[key] =
+                params.get(key) ||
+                getStoredValue(sessionStorage, "gf_" + key) ||
+                getStoredValue(localStorage, "gf_" + key) ||
                 null;
         });
 
@@ -2966,15 +3016,23 @@
         if (Object.keys(incoming).length) {
             const stored = {
                 ...readStorage(localStorage, STORAGE_KEY),
+                ...readStorage(sessionStorage, STORAGE_KEY),
                 ...incoming
             };
 
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
-                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(stored)
+                );
+
+                sessionStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(stored)
+                );
             } catch (error) {
                 console.warn(
-                    "GrowthForge: Attribution storage failed.",
+                    "GrowthForge: UTM storage failed.",
                     error
                 );
             }
@@ -2986,34 +3044,50 @@
                 params.get(key) ||
                 hashParams.get(key);
 
-            const localKey = "gf_" + key;
-            const sessionKey = "gf_" + key;
+            const storageKey = "gf_" + key;
 
-            try {
-                if (value === "GFTEST123") {
-                    localStorage.removeItem(localKey);
-                    sessionStorage.removeItem(sessionKey);
-                    return;
-                }
+            if (value === "GFTEST123") {
+                removeStoredValue(localStorage, storageKey);
+                removeStoredValue(sessionStorage, storageKey);
+                return;
+            }
 
-                if (isValidClickId(value)) {
-                    localStorage.setItem(localKey, value);
-                    sessionStorage.setItem(sessionKey, value);
-                }
+            if (isValidClickId(value)) {
+                setStoredValue(localStorage, storageKey, value);
+                setStoredValue(sessionStorage, storageKey, value);
+            }
 
-                // Remove previously stored test identifiers.
-                if (localStorage.getItem(localKey) === "GFTEST123") {
-                    localStorage.removeItem(localKey);
-                }
+            // Remove previously stored test identifiers.
+            if (
+                getStoredValue(localStorage, storageKey) === "GFTEST123"
+            ) {
+                removeStoredValue(localStorage, storageKey);
+            }
 
-                if (sessionStorage.getItem(sessionKey) === "GFTEST123") {
-                    sessionStorage.removeItem(sessionKey);
-                }
+            if (
+                getStoredValue(sessionStorage, storageKey) === "GFTEST123"
+            ) {
+                removeStoredValue(sessionStorage, storageKey);
+            }
+        });
 
-            } catch (error) {
-                console.warn(
-                    "GrowthForge: Click ID storage failed.",
-                    error
+        // Preserve Google Ads campaign ID separately.
+        GOOGLE_ADS_KEYS.forEach(function (key) {
+            const value =
+                params.get(key) ||
+                hashParams.get(key);
+
+            if (value) {
+                setStoredValue(
+                    localStorage,
+                    "gf_" + key,
+                    value
+                );
+
+                setStoredValue(
+                    sessionStorage,
+                    "gf_" + key,
+                    value
                 );
             }
         });
@@ -3100,7 +3174,8 @@
             type === "success" ? "status" : "alert"
         );
 
-        element.style.cssText = "margin-top:16px;font-weight:700;";
+        element.style.cssText =
+            "margin-top:16px;font-weight:700;";
 
         element.style.color =
             type === "success" ? "#16803c" : "#c62828";
