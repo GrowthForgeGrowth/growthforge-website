@@ -3139,150 +3139,194 @@
         }
     }
 
-    /* ==========================================
-       4. EXECUTIVE APPLICATION FORM
-       ========================================== */
 
-    const form = document.getElementById("gfExecutiveApplication");
+/* ==========================================
+   4. EXECUTIVE APPLICATION FORM
+   ========================================== */
 
-    if (!form) return;
+const form = document.getElementById("gfExecutiveApplication");
 
-    const submitButton = form.querySelector('button[type="submit"]');
+if (!form) return;
 
-    const originalButtonText = submitButton
-        ? submitButton.textContent
-        : "Start Your Executive Application";
+const submitButton = form.querySelector('button[type="submit"]');
 
-    let formStarted = false;
-    let submitting = false;
+const originalButtonText = submitButton
+    ? submitButton.textContent
+    : "Start Your Executive Application";
 
-    function showMessage(type, message) {
-        form.querySelectorAll(
-            ".gf-application-success, .gf-application-error"
-        ).forEach(function (element) {
-            element.remove();
-        });
+let formStarted = false;
+let submitting = false;
+let applicationSubmitted = false;
 
-        const element = document.createElement("p");
+// Ensure dataLayer exists.
+window.dataLayer = window.dataLayer || [];
 
-        element.className = type === "success"
-            ? "gf-application-success"
-            : "gf-application-error";
+// Push events to Google Tag Manager.
+function pushDataLayerEvent(eventName, parameters = {}) {
+    window.dataLayer.push({
+        event: eventName,
+        campaign_name: CAMPAIGN_NAME,
+        form_name: "executive_application",
+        form_location: "executive_application",
+        ...parameters
+    });
+}
 
-        element.setAttribute(
-            "role",
-            type === "success" ? "status" : "alert"
-        );
-
-        element.style.cssText =
-            "margin-top:16px;font-weight:700;";
-
-        element.style.color =
-            type === "success" ? "#16803c" : "#c62828";
-
-        element.textContent = message;
-        form.appendChild(element);
-    }
-
-    // Track first interaction with the application form.
-    form.addEventListener("input", function () {
-        if (formStarted) return;
-
-        formStarted = true;
-
-        const payload = {
-            form_name: "executive_application",
-            form_location: "executive_application"
-        };
-
-        window.dataLayer.push({
-            event: "form_start",
-            campaign_name: CAMPAIGN_NAME,
-            ...payload
-        });
-
-        sendToWebhook("form_start", payload);
+// Display success/error messages.
+function showMessage(type, message) {
+    form.querySelectorAll(
+        ".gf-application-success, .gf-application-error"
+    ).forEach(function (element) {
+        element.remove();
     });
 
-    // Submit application to n8n.
-    form.addEventListener("submit", async function (event) {
-        event.preventDefault();
+    const element = document.createElement("p");
 
-        if (submitting || !form.reportValidity()) return;
+    element.className = type === "success"
+        ? "gf-application-success"
+        : "gf-application-error";
 
-        submitting = true;
+    element.setAttribute(
+        "role",
+        type === "success" ? "status" : "alert"
+    );
 
-        if (submitButton) {
-            submitButton.disabled = true;
-            submitButton.textContent = "Submitting...";
+    element.style.cssText =
+        "margin-top:16px;font-weight:700;";
+
+    element.style.color =
+        type === "success" ? "#16803c" : "#c62828";
+
+    element.textContent = message;
+
+    form.appendChild(element);
+}
+
+// Track the first application interaction only once.
+function trackApplicationStart() {
+    if (formStarted || applicationSubmitted) return;
+
+    formStarted = true;
+
+    const payload = {
+        form_name: "executive_application",
+        form_location: "executive_application"
+    };
+
+    // GA4 custom event: application_start.
+    pushDataLayerEvent("application_start");
+
+    // Preserve existing form_start tracking.
+    pushDataLayerEvent("form_start");
+
+    // Preserve existing n8n webhook event.
+    sendToWebhook("form_start", payload);
+}
+
+// Track text input, selections, and other form interactions.
+form.addEventListener("input", trackApplicationStart);
+form.addEventListener("change", trackApplicationStart);
+form.addEventListener("focusin", trackApplicationStart);
+
+// Submit Executive Application to n8n.
+form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    if (
+        submitting ||
+        applicationSubmitted ||
+        !form.reportValidity()
+    ) {
+        return;
+    }
+
+    // Ensure application start is recorded even with autofill.
+    trackApplicationStart();
+
+    submitting = true;
+
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+    }
+
+    const fields = {};
+
+    new FormData(form).forEach(function (value, key) {
+        if (typeof value === "string") {
+            fields[key] = value.trim();
         }
+    });
 
-        const fields = {};
+    const payload = {
+        form_name: "executive_application",
+        form_location: "executive_application",
+        form_data: fields
+    };
 
-        new FormData(form).forEach(function (value, key) {
-            if (typeof value === "string") {
-                fields[key] = value.trim();
-            }
-        });
+    // Track the submission attempt separately.
+    pushDataLayerEvent("application_submit_attempt");
 
-        const payload = {
-            form_name: "executive_application",
-            form_location: "executive_application",
-            form_data: fields
-        };
+    let success = false;
 
-        window.dataLayer.push({
-            event: "application_submit_attempt",
-            campaign_name: CAMPAIGN_NAME,
-            form_name: "executive_application",
-            form_location: "executive_application"
-        });
-
-        const success = await sendToWebhook(
+    try {
+        // Preserve existing n8n webhook integration.
+        success = await sendToWebhook(
             "application_submit_attempt",
             payload
         );
+    } catch (error) {
+        console.error(
+            "Executive Application submission failed:",
+            error
+        );
+    }
 
-        if (!success) {
-            submitting = false;
-
-            if (submitButton) {
-                submitButton.disabled = false;
-                submitButton.textContent = originalButtonText;
-            }
-
-            showMessage(
-                "error",
-                "We could not submit your application. Please try again."
-            );
-
-            return;
-        }
-
-        form.reset();
-        formStarted = false;
+    if (!success) {
+        submitting = false;
 
         if (submitButton) {
-            submitButton.textContent = "Application Submitted";
-            submitButton.disabled = true;
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
         }
 
         showMessage(
-            "success",
-            "Your executive application has been received. GrowthForge will review your information and contact you within the next 24 hours."
+            "error",
+            "We could not submit your application. Please try again."
         );
 
-        // Google Ads conversion event — GTM Custom Event trigger.
-        window.dataLayer.push({
-            event: "gfExecutiveApplicationSubmitted",
-            campaign_name: CAMPAIGN_NAME,
-            form_name: "executive_application",
-            form_location: "executive_application",
-            conversion_action: "US Expansion Application Submitted"
-        });
+        return;
+    }
+
+    // Submission successfully acknowledged by n8n.
+    applicationSubmitted = true;
+
+    // GA4 recommended lead-generation event.
+    pushDataLayerEvent("generate_lead", {
+        lead_type: "executive_application"
     });
 
-})();
+    // Custom GA4 event: full Executive Application completed.
+    pushDataLayerEvent("executive_application_submitted");
+
+    // Preserve existing Google Ads GTM Custom Event trigger.
+    pushDataLayerEvent("gfExecutiveApplicationSubmitted", {
+        conversion_action: "US Expansion Application Submitted"
+    });
+
+    form.reset();
+
+    if (submitButton) {
+        submitButton.textContent = "Application Submitted";
+        submitButton.disabled = true;
+    }
+
+    showMessage(
+        "success",
+        "Your executive application has been received. GrowthForge will review your information and contact you within the next 24 hours."
+    );
+});
+
 </script>
 
 </body>
