@@ -2870,6 +2870,7 @@
 
 
 
+
 <script>
 (function () {
     "use strict";
@@ -2917,7 +2918,10 @@
         try {
             storage.setItem(key, value);
         } catch (error) {
-            console.warn("GrowthForge: Storage write failed.", error);
+            console.warn(
+                "GrowthForge: Storage write failed.",
+                error
+            );
         }
     }
 
@@ -2925,7 +2929,10 @@
         try {
             storage.removeItem(key);
         } catch (error) {
-            console.warn("GrowthForge: Storage cleanup failed.", error);
+            console.warn(
+                "GrowthForge: Storage cleanup failed.",
+                error
+            );
         }
     }
 
@@ -2943,7 +2950,9 @@
        ========================================== */
 
     function getTrackingFields() {
-        const params = new URLSearchParams(window.location.search);
+        const params = new URLSearchParams(
+            window.location.search
+        );
 
         const storedUtms = {
             ...readStorage(localStorage, STORAGE_KEY),
@@ -2981,12 +2990,18 @@
                 null;
         });
 
-        // Google Ads campaign ID (not a click identifier).
+        // Google Ads campaign ID.
         GOOGLE_ADS_KEYS.forEach(function (key) {
             tracking[key] =
                 params.get(key) ||
-                getStoredValue(sessionStorage, "gf_" + key) ||
-                getStoredValue(localStorage, "gf_" + key) ||
+                getStoredValue(
+                    sessionStorage,
+                    "gf_" + key
+                ) ||
+                getStoredValue(
+                    localStorage,
+                    "gf_" + key
+                ) ||
                 null;
         });
 
@@ -2994,7 +3009,9 @@
     }
 
     function storeAttribution() {
-        const params = new URLSearchParams(window.location.search);
+        const params = new URLSearchParams(
+            window.location.search
+        );
 
         const hashQuery = window.location.hash.includes("?")
             ? window.location.hash.split("?").slice(1).join("?")
@@ -3047,27 +3064,56 @@
             const storageKey = "gf_" + key;
 
             if (value === "GFTEST123") {
-                removeStoredValue(localStorage, storageKey);
-                removeStoredValue(sessionStorage, storageKey);
+                removeStoredValue(
+                    localStorage,
+                    storageKey
+                );
+
+                removeStoredValue(
+                    sessionStorage,
+                    storageKey
+                );
+
                 return;
             }
 
             if (isValidClickId(value)) {
-                setStoredValue(localStorage, storageKey, value);
-                setStoredValue(sessionStorage, storageKey, value);
+                setStoredValue(
+                    localStorage,
+                    storageKey,
+                    value
+                );
+
+                setStoredValue(
+                    sessionStorage,
+                    storageKey,
+                    value
+                );
             }
 
             // Remove previously stored test identifiers.
             if (
-                getStoredValue(localStorage, storageKey) === "GFTEST123"
+                getStoredValue(
+                    localStorage,
+                    storageKey
+                ) === "GFTEST123"
             ) {
-                removeStoredValue(localStorage, storageKey);
+                removeStoredValue(
+                    localStorage,
+                    storageKey
+                );
             }
 
             if (
-                getStoredValue(sessionStorage, storageKey) === "GFTEST123"
+                getStoredValue(
+                    sessionStorage,
+                    storageKey
+                ) === "GFTEST123"
             ) {
-                removeStoredValue(sessionStorage, storageKey);
+                removeStoredValue(
+                    sessionStorage,
+                    storageKey
+                );
             }
         });
 
@@ -3139,196 +3185,306 @@
         }
     }
 
+    /* ==========================================
+       4. DATA LAYER EVENTS
+       ========================================== */
 
-/* ==========================================
-   4. EXECUTIVE APPLICATION FORM
-   ========================================== */
-
-const form = document.getElementById("gfExecutiveApplication");
-
-if (!form) return;
-
-const submitButton = form.querySelector('button[type="submit"]');
-
-const originalButtonText = submitButton
-    ? submitButton.textContent
-    : "Start Your Executive Application";
-
-let formStarted = false;
-let submitting = false;
-let applicationSubmitted = false;
-
-// Ensure dataLayer exists.
-window.dataLayer = window.dataLayer || [];
-
-// Push events to Google Tag Manager.
-function pushDataLayerEvent(eventName, parameters = {}) {
-    window.dataLayer.push({
-        event: eventName,
-        campaign_name: CAMPAIGN_NAME,
-        form_name: "executive_application",
-        form_location: "executive_application",
-        ...parameters
-    });
-}
-
-// Display success/error messages.
-function showMessage(type, message) {
-    form.querySelectorAll(
-        ".gf-application-success, .gf-application-error"
-    ).forEach(function (element) {
-        element.remove();
-    });
-
-    const element = document.createElement("p");
-
-    element.className = type === "success"
-        ? "gf-application-success"
-        : "gf-application-error";
-
-    element.setAttribute(
-        "role",
-        type === "success" ? "status" : "alert"
-    );
-
-    element.style.cssText =
-        "margin-top:16px;font-weight:700;";
-
-    element.style.color =
-        type === "success" ? "#16803c" : "#c62828";
-
-    element.textContent = message;
-
-    form.appendChild(element);
-}
-
-// Track the first application interaction only once.
-function trackApplicationStart() {
-    if (formStarted || applicationSubmitted) return;
-
-    formStarted = true;
-
-    const payload = {
-        form_name: "executive_application",
-        form_location: "executive_application"
-    };
-
-    // GA4 custom event: application_start.
-    pushDataLayerEvent("application_start");
-
-    // Preserve existing form_start tracking.
-    pushDataLayerEvent("form_start");
-
-    // Preserve existing n8n webhook event.
-    sendToWebhook("form_start", payload);
-}
-
-// Track text input, selections, and other form interactions.
-form.addEventListener("input", trackApplicationStart);
-form.addEventListener("change", trackApplicationStart);
-form.addEventListener("focusin", trackApplicationStart);
-
-// Submit Executive Application to n8n.
-form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    if (
-        submitting ||
-        applicationSubmitted ||
-        !form.reportValidity()
-    ) {
-        return;
+    function pushDataLayerEvent(eventName, parameters = {}) {
+        window.dataLayer.push({
+            event: eventName,
+            campaign_name: CAMPAIGN_NAME,
+            form_name: "executive_application",
+            form_location: "executive_application",
+            ...parameters
+        });
     }
 
-    // Ensure application start is recorded even with autofill.
-    trackApplicationStart();
+    /* ==========================================
+       5. EXECUTIVE APPLICATION INITIALIZATION
+       ========================================== */
 
-    submitting = true;
-
-    if (submitButton) {
-        submitButton.disabled = true;
-        submitButton.textContent = "Submitting...";
-    }
-
-    const fields = {};
-
-    new FormData(form).forEach(function (value, key) {
-        if (typeof value === "string") {
-            fields[key] = value.trim();
-        }
-    });
-
-    const payload = {
-        form_name: "executive_application",
-        form_location: "executive_application",
-        form_data: fields
-    };
-
-    // Track the submission attempt separately.
-    pushDataLayerEvent("application_submit_attempt");
-
-    let success = false;
-
-    try {
-        // Preserve existing n8n webhook integration.
-        success = await sendToWebhook(
-            "application_submit_attempt",
-            payload
+    function initializeExecutiveApplication() {
+        const form = document.getElementById(
+            "gfExecutiveApplication"
         );
-    } catch (error) {
-        console.error(
-            "Executive Application submission failed:",
-            error
-        );
-    }
 
-    if (!success) {
-        submitting = false;
-
-        if (submitButton) {
-            submitButton.disabled = false;
-            submitButton.textContent = originalButtonText;
+        if (!form) {
+            return false;
         }
 
-        showMessage(
-            "error",
-            "We could not submit your application. Please try again."
+        // Prevent duplicate event listeners.
+        if (form.dataset.gfInitialized === "true") {
+            return true;
+        }
+
+        form.dataset.gfInitialized = "true";
+
+        console.log(
+            "GrowthForge: Executive Application initialized."
         );
 
-        return;
+        const submitButton = form.querySelector(
+            'button[type="submit"]'
+        );
+
+        const originalButtonText = submitButton
+            ? submitButton.textContent
+            : "Start Your Executive Application";
+
+        let formStarted = false;
+        let submitting = false;
+        let applicationSubmitted = false;
+
+        /* ==========================================
+           5A. MESSAGE DISPLAY
+           ========================================== */
+
+        function showMessage(type, message) {
+            form.querySelectorAll(
+                ".gf-application-success, .gf-application-error"
+            ).forEach(function (element) {
+                element.remove();
+            });
+
+            const element = document.createElement("p");
+
+            element.className =
+                type === "success"
+                    ? "gf-application-success"
+                    : "gf-application-error";
+
+            element.setAttribute(
+                "role",
+                type === "success" ? "status" : "alert"
+            );
+
+            element.style.cssText =
+                "margin-top:16px;font-weight:700;";
+
+            element.style.color =
+                type === "success" ? "#16803c" : "#c62828";
+
+            element.textContent = message;
+
+            form.appendChild(element);
+        }
+
+        /* ==========================================
+           5B. APPLICATION START TRACKING
+           ========================================== */
+
+        function trackApplicationStart() {
+            if (formStarted || applicationSubmitted) {
+                return;
+            }
+
+            formStarted = true;
+
+            const payload = {
+                form_name: "executive_application",
+                form_location: "executive_application"
+            };
+
+            // GA4 custom event.
+            pushDataLayerEvent("application_start");
+
+            // Preserve existing form_start event.
+            pushDataLayerEvent("form_start");
+
+            // Preserve existing n8n webhook event.
+            sendToWebhook("form_start", payload);
+        }
+
+        form.addEventListener(
+            "input",
+            trackApplicationStart
+        );
+
+        form.addEventListener(
+            "change",
+            trackApplicationStart
+        );
+
+        form.addEventListener(
+            "focusin",
+            trackApplicationStart
+        );
+
+        /* ==========================================
+           5C. APPLICATION SUBMISSION
+           ========================================== */
+
+        form.addEventListener(
+            "submit",
+            async function (event) {
+                event.preventDefault();
+
+                if (
+                    submitting ||
+                    applicationSubmitted
+                ) {
+                    return;
+                }
+
+                if (!form.reportValidity()) {
+                    return;
+                }
+
+                // Record application start if not already recorded.
+                trackApplicationStart();
+
+                submitting = true;
+
+                if (submitButton) {
+                    submitButton.disabled = true;
+                    submitButton.textContent = "Submitting...";
+                }
+
+                // Collect form fields.
+                const fields = {};
+
+                new FormData(form).forEach(
+                    function (value, key) {
+                        if (typeof value === "string") {
+                            fields[key] = value.trim();
+                        }
+                    }
+                );
+
+                const payload = {
+                    form_name: "executive_application",
+                    form_location: "executive_application",
+                    form_data: fields
+                };
+
+                // Track submission attempt.
+                pushDataLayerEvent(
+                    "application_submit_attempt"
+                );
+
+                let success = false;
+
+                try {
+                    success = await sendToWebhook(
+                        "application_submit_attempt",
+                        payload
+                    );
+
+                } catch (error) {
+                    console.error(
+                        "GrowthForge: Application submission error:",
+                        error
+                    );
+                }
+
+                /* ==========================================
+                   5D. FAILED SUBMISSION
+                   ========================================== */
+
+                if (!success) {
+                    submitting = false;
+
+                    if (submitButton) {
+                        submitButton.disabled = false;
+                        submitButton.textContent =
+                            originalButtonText;
+                    }
+
+                    showMessage(
+                        "error",
+                        "We could not submit your application. Please try again."
+                    );
+
+                    return;
+                }
+
+                /* ==========================================
+                   5E. SUCCESSFUL SUBMISSION
+                   ========================================== */
+
+                applicationSubmitted = true;
+
+                // GA4 recommended lead-generation event.
+                pushDataLayerEvent("generate_lead", {
+                    lead_type: "executive_application"
+                });
+
+                // Custom GA4 event.
+                pushDataLayerEvent(
+                    "executive_application_submitted"
+                );
+
+                // Preserve existing Google Ads conversion event.
+                pushDataLayerEvent(
+                    "gfExecutiveApplicationSubmitted",
+                    {
+                        conversion_action:
+                            "US Expansion Application Submitted"
+                    }
+                );
+
+                form.reset();
+
+                if (submitButton) {
+                    submitButton.textContent =
+                        "Application Submitted";
+
+                    submitButton.disabled = true;
+                }
+
+                showMessage(
+                    "success",
+                    "Your executive application has been received. GrowthForge will review your information and contact you within the next 24 hours."
+                );
+            }
+        );
+
+        return true;
     }
 
-    // Submission successfully acknowledged by n8n.
-    applicationSubmitted = true;
+    /* ==========================================
+       6. INITIALIZE WHEN FORM IS AVAILABLE
+       ========================================== */
 
-    // GA4 recommended lead-generation event.
-    pushDataLayerEvent("generate_lead", {
-        lead_type: "executive_application"
-    });
+    function startApplicationInitialization() {
+        // Try immediately.
+        if (initializeExecutiveApplication()) {
+            return;
+        }
 
-    // Custom GA4 event: full Executive Application completed.
-    pushDataLayerEvent("executive_application_submitted");
+        // Wait for a dynamically inserted form.
+        const observer = new MutationObserver(
+            function () {
+                if (initializeExecutiveApplication()) {
+                    observer.disconnect();
 
-    // Preserve existing Google Ads GTM Custom Event trigger.
-    pushDataLayerEvent("gfExecutiveApplicationSubmitted", {
-        conversion_action: "US Expansion Application Submitted"
-    });
+                    console.log(
+                        "GrowthForge: Dynamically loaded application form initialized."
+                    );
+                }
+            }
+        );
 
-    form.reset();
-
-    if (submitButton) {
-        submitButton.textContent = "Application Submitted";
-        submitButton.disabled = true;
+        observer.observe(document.documentElement, {
+            childList: true,
+            subtree: true
+        });
     }
 
-        showMessage(
-        "success",
-        "Your executive application has been received. GrowthForge will review your information and contact you within the next 24 hours."
-    );
-});
+    // Handle both normal and delayed script execution.
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            startApplicationInitialization,
+            { once: true }
+        );
+    } else {
+        startApplicationInitialization();
+    }
 
-})(); 
+})();
 </script>
+
 
 </body>
 </html>
