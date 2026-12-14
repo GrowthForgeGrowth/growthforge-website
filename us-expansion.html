@@ -2722,21 +2722,42 @@
       <h2>Ready to Plan Your 2027 US Expansion?</h2>
       <p>Apply for a 10-minute fit review. No commitment—just a focused discussion if there’s a fit.</p>
     </div>
+
     <div class="gf-bf-campaign__application-panel">
       <form class="gf-bf-campaign__application-form" id="gfExecutiveApplication">
         <div class="gf-bf-campaign__form-grid">
-          <label>Company name<input name="Company name" type="text" autocomplete="organization" required></label>
-          <label>Company website *<input name="Company website" type="url" placeholder="https://" autocomplete="url" required aria-required="true"></label>
-          <label>Work email *<input name="Work email" type="email" autocomplete="email" required aria-required="true"></label>
-          <label>Country<input name="Country" type="text" required></label>
-          <label>Business model
+
+          <label>
+            Company name
+            <input name="Company name" type="text" autocomplete="organization" required>
+          </label>
+
+          <label>
+            Company website *
+            <input name="Company website" type="url" placeholder="https://" autocomplete="url" required aria-required="true">
+          </label>
+
+          <label>
+            Work email *
+            <input name="Work email" type="email" autocomplete="email" required aria-required="true">
+          </label>
+
+          <label>
+            Country
+            <input name="Country" type="text" autocomplete="country-name" required>
+          </label>
+
+          <label>
+            Business model
             <select name="Business model" required>
               <option value="">Select one</option>
-              <option>B2B SaaS</option>
-              <option>Other</option>
+              <option value="B2B SaaS">B2B SaaS</option>
+              <option value="Other">Other</option>
             </select>
           </label>
-          <label>Annual revenue
+
+          <label>
+            Annual revenue
             <select name="Annual revenue range" required>
               <option value="">Select a range</option>
               <option>Under $1M</option>
@@ -2747,7 +2768,9 @@
               <option>Prefer to discuss</option>
             </select>
           </label>
-          <label>Monthly marketing budget *
+
+          <label>
+            Monthly marketing budget *
             <select name="Monthly marketing budget" required aria-required="true">
               <option value="">Select a range</option>
               <option>Under $5,000</option>
@@ -2757,7 +2780,9 @@
               <option>$50,000+</option>
             </select>
           </label>
-          <label>Monthly paid media spend
+
+          <label>
+            Monthly paid media spend
             <select name="Monthly paid media spend" required>
               <option value="">Select a range</option>
               <option>None currently</option>
@@ -2767,60 +2792,85 @@
               <option>$25,000+</option>
             </select>
           </label>
+
+          <!-- US EXPANSION OBJECTIVE -->
           <fieldset class="gf-bf-campaign__form-wide gf-objectives">
-  <legend>What is your primary US expansion objective?</legend>
+            <legend>What is your primary US expansion objective?</legend>
 
-  <label class="gf-objective-card">
-    <input type="radio" name="US expansion objective"
-      value="Scale US ARR & Paid Lead Pipeline (Google/Meta Ads)" required>
-    <span>
-      <strong>Scale US ARR & Paid Lead Pipeline</strong>
-      <small>Google/Meta Ads</small>
-    </span>
-  </label>
+            <label class="gf-objective-card">
+              <input
+                type="radio"
+                name="US expansion objective"
+                value="Scale US ARR & Paid Lead Pipeline (Google/Meta Ads)"
+                required
+              >
+              <span>
+                <strong>Scale US ARR & Paid Lead Pipeline</strong>
+                <small>Google/Meta Ads</small>
+              </span>
+            </label>
 
-  <label class="gf-objective-card">
-    <input type="radio" name="US expansion objective"
-      value="Capture US Organic Search Market Share (AI-Driven SEO)">
-    <span>
-      <strong>Capture US Organic Search Market Share</strong>
-      <small>AI-Driven SEO</small>
-    </span>
-  </label>
+            <label class="gf-objective-card">
+              <input
+                type="radio"
+                name="US expansion objective"
+                value="Capture US Organic Search Market Share (AI-Driven SEO)"
+              >
+              <span>
+                <strong>Capture US Organic Search Market Share</strong>
+                <small>AI-Driven SEO</small>
+              </span>
+            </label>
 
-  <label class="gf-objective-card">
-    <input type="radio" name="US expansion objective"
-      value="Optimize US Landing Page Conversions (CRO & Funnel Optimization)">
-    <span>
-      <strong>Optimize US Landing Page Conversions</strong>
-      <small>CRO & Funnel Optimization</small>
-    </span>
-  </label>
+            <label class="gf-objective-card">
+              <input
+                type="radio"
+                name="US expansion objective"
+                value="Optimize US Landing Page Conversions (CRO & Funnel Optimization)"
+              >
+              <span>
+                <strong>Optimize US Landing Page Conversions</strong>
+                <small>CRO & Funnel Optimization</small>
+              </span>
+            </label>
 
-  <label class="gf-objective-card">
-    <input type="radio" name="US expansion objective"
-      value="Full 6-Month US Go-To-Market Execution (All-in-One Growth Roadmap)">
-    <span>
-      <strong>Full 6-Month US Go-To-Market Execution</strong>
-      <small>All-in-One Growth Roadmap</small>
-    </span>
-  </label>
+            <label class="gf-objective-card">
+              <input
+                type="radio"
+                name="US expansion objective"
+                value="Full 6-Month US Go-To-Market Execution (All-in-One Growth Roadmap)"
+              >
+              <span>
+                <strong>Full 6-Month US Go-To-Market Execution</strong>
+                <small>All-in-One Growth Roadmap</small>
+              </span>
+            </label>
 
-  <label class="gf-objective-card">
-    <input type="radio" name="US expansion objective" value="Other">
-    <span>
-      <strong>Other</strong>
-      <small>Specify your objective</small>
-    </span>
-  </label>
+            <label class="gf-objective-card">
+              <input
+                type="radio"
+                name="US expansion objective"
+                value="Other"
+              >
+              <span>
+                <strong>Other</strong>
+                <small>Specify your objective</small>
+              </span>
+            </label>
 
-  <label class="gf-objective-other">
-    Additional details (optional)
-    <input type="text" name="US expansion additional details"
-      placeholder="Briefly describe your objective">
-  </label>
-</fieldset>
-          <label>Target US launch window
+            <label class="gf-objective-other" id="gfObjectiveOtherField" hidden>
+              Additional details (optional)
+              <input
+                type="text"
+                name="US expansion additional details"
+                id="gfObjectiveOtherDetails"
+                placeholder="Briefly describe your objective"
+              >
+            </label>
+          </fieldset>
+
+          <label>
+            Target US launch window
             <select name="US launch window" required>
               <option value="">Select a timeframe</option>
               <option>Already operating in the US</option>
@@ -2830,7 +2880,9 @@
               <option>12+ months</option>
             </select>
           </label>
-          <label>Current marketing leadership
+
+          <label>
+            Current marketing leadership
             <select name="Marketing leadership" required>
               <option value="">Select one</option>
               <option>In-house marketing leader</option>
@@ -2840,7 +2892,9 @@
               <option>Building the function</option>
             </select>
           </label>
-          <label class="gf-bf-campaign__form-wide">Six-month partnership readiness
+
+          <label class="gf-bf-campaign__form-wide">
+            Six-month partnership readiness
             <select name="Six-month partnership readiness" required>
               <option value="">Select one</option>
               <option>Ready to consider a six-month engagement at $1,500–$5,000 per month</option>
@@ -2848,13 +2902,32 @@
               <option>Not currently considering a six-month engagement</option>
             </select>
           </label>
+
         </div>
-        <button class="gf-bf-campaign__button gf-bf-campaign__button--primary" type="submit">Send My Executive Application</button>
-        <p class="gf-bf-campaign__form-note">Submitting this form does not create a contractual commitment. GrowthForge will use the information you provide to review your enquiry and contact you about your application. For details about how we collect, use, retain, and protect personal data, international processing, and your privacy rights under applicable data protection laws, including the GDPR where applicable, please read our <a href="https://www.growthforge-ai.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
+
+        <button
+          class="gf-bf-campaign__button gf-bf-campaign__button--primary"
+          type="submit"
+        >
+          Send My Executive Application
+        </button>
+
+        <p class="gf-bf-campaign__form-note">
+          Submitting this form does not create a contractual commitment.
+          GrowthForge will use the information you provide to review your enquiry
+          and contact you about your application. For details about how we collect,
+          use, retain, and protect personal data, international processing, and
+          your privacy rights under applicable data protection laws, including
+          the GDPR where applicable, please read our
+          <a href="https://www.growthforge-ai.com/privacy-policy"
+             target="_blank"
+             rel="noopener noreferrer">Privacy Policy</a>.
+        </p>
       </form>
     </div>
   </div>
 </section>
+
 
 
     <!-- FAQ -->
@@ -3532,6 +3605,34 @@
         startApplicationInitialization();
     }
 
+})();
+</script>
+
+  <!-- OBJECTIVE CARD INTERACTION -->
+<script>
+(function () {
+  const form = document.getElementById("gfExecutiveApplication");
+  if (!form || form.dataset.gfObjectiveInitialized === "true") return;
+
+  form.dataset.gfObjectiveInitialized = "true";
+
+  const otherField = document.getElementById("gfObjectiveOtherField");
+  const otherInput = document.getElementById("gfObjectiveOtherDetails");
+
+  if (!otherField) return;
+
+  form.querySelectorAll('input[name="US expansion objective"]').forEach(function (radio) {
+    radio.addEventListener("change", function () {
+      const showOther = radio.checked && radio.value === "Other";
+
+      if (showOther) {
+        otherField.hidden = false;
+      } else if (radio.checked) {
+        otherField.hidden = true;
+        if (otherInput) otherInput.value = "";
+      }
+    });
+  });
 })();
 </script>
 
