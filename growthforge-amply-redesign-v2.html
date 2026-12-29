@@ -1,0 +1,444 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GrowthForge — Amply-inspired homepage concept</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet"><style>
+:root{--night:#101015;--night2:#19191f;--paper:#f4f2ee;--white:#fff;--ink:#17171c;--muted:#aaa8b1;--violet:#7655f6;--lime:#d6f36a;--line:#34333b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff}
+.site-header{height:64px;background:#fff;border-bottom:1px solid #e8e8ec}
+.site-header .container{max-width:1400px;margin:auto;padding:0 34px}
+.header-inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.header-logo{font:800 34px/1 Manrope,Arial,sans-serif;letter-spacing:-1.8px;color:#111827;text-decoration:none}
+.header-logo strong{color:#2864ed}.header-nav{display:flex;gap:38px}.header-nav a{font-weight:700;color:#29364a;text-decoration:none}
+.header-cta{padding:15px 22px;border-radius:10px;background:#2864ed;color:#fff;text-decoration:none;font-size:14px;font-weight:800}
+.hero{position:relative;overflow:hidden;background:linear-gradient(108deg,#020817 0%,#07143b 52%,#3920a6 100%);color:#fff;padding:52px 0 48px}
+.hero .container{width:min(1400px,calc(100% - 80px));margin:auto}.hero-inner{display:grid;grid-template-columns:1.15fr .9fr;gap:7%;align-items:center}
+.hero .eyebrow{color:#5ca8ff;font-size:11px;font-weight:800;letter-spacing:.14em;margin:0 0 16px}
+.hero h1{max-width:730px;margin:0 0 18px;color:#fff;font:800 clamp(42px,4.2vw,62px)/1.02 Manrope,Inter,Arial,sans-serif;letter-spacing:-.055em}
+.hero .lead{max-width:660px;color:#cbd5e1;font-size:17px;line-height:1.55;font-weight:600;margin:0 0 22px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}.hero .btn,.hero .ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:700}
+.hero .btn{background:#2864ed;color:#fff;border:1px solid #4c82ff}.hero .ghost{color:#fff;border:1px solid #52617d}
+.hero-benefits{display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px;border-top:1px solid #ffffff24;max-width:650px}
+.hero-benefit{padding:16px 14px 0 0}.hero-benefit+.hero-benefit{border-left:1px solid #ffffff24;padding-left:18px}
+.hero-benefit h4{margin:0 0 5px;color:#fff;font:800 24px Manrope,Inter,sans-serif}.hero-benefit p{margin:0;color:#b9c5d8;font-size:12px;line-height:1.4}
+.hero-trust,.hero-glow,.hero-grid,.hero-lines{display:none}
+.audit-dashboard.expansion-blueprint{padding:22px;border:1px solid #38517c;border-radius:18px;background:linear-gradient(145deg,#101d3b,#071329);box-shadow:0 26px 70px #0005;color:#fff}
+.blueprint-header{display:flex;justify-content:space-between;gap:15px;padding-bottom:16px;border-bottom:1px solid #ffffff20}
+.blueprint-eyebrow{display:block;color:#60a9ff;font-size:9px;font-weight:800;letter-spacing:.13em}
+.blueprint-header h3{margin:8px 0 5px;color:#fff;font:800 22px Manrope,Inter,sans-serif}.blueprint-header p{margin:0;color:#aab8cf;font-size:12px}
+.blueprint-status{height:max-content;padding:7px 9px;border:1px solid #31518a;border-radius:6px;color:#a9caff;font-size:8px;font-weight:700}
+.blueprint-origin{display:flex;align-items:center;gap:12px;margin:16px 0;padding:12px;border:1px solid #294477;border-radius:10px;background:#16264b}
+.origin-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:#1b3c7c;color:#d8e8ff;font-weight:800}
+.blueprint-origin strong,.blueprint-origin div span{display:block}.blueprint-origin strong{font-size:12px}.blueprint-origin div span{margin-top:4px;color:#aab8cf;font-size:10px}
+.blueprint-connector{display:flex;align-items:center;gap:10px;margin:10px 0 13px}.blueprint-connector span{height:1px;flex:1;background:#31558e}.blueprint-connector small{color:#65aaff;font-size:8px;font-weight:800}
+.blueprint-stages{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.blueprint-stage{position:relative;min-height:112px;padding:13px;border:1px solid #2a3d60;border-radius:10px;background:#15223c}
+.stage-number{position:absolute;right:12px;top:12px;color:#7889a7;font-size:9px}.stage-icon{display:grid;place-items:center;width:30px;height:30px;margin-bottom:9px;border:1px solid #3969a8;border-radius:8px;background:#19345f;color:#9bc7ff}
+.blueprint-stage strong{display:block;color:#f4f7fc;font-size:12px}.blueprint-stage p{margin:5px 0 0;color:#aab8cf;font-size:10px;line-height:1.45}
+.blueprint-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px;border:1px solid #244478;border-radius:9px;background:#0e1e3d}
+.blueprint-footer strong{display:block;margin-top:7px;color:#e6edf9;font-size:10px}.footer-arrow{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#17376e;color:#a9cbff}
+.logo-marquee{overflow:hidden;background:#07132f;padding:12px 0}.logo-track{display:flex;align-items:center;justify-content:space-around;gap:34px;min-width:100%;padding:0 24px}
+.logo-track img{width:auto;max-width:170px;height:30px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.72}
+
+/* Amply-inspired page system: editorial scale, dark/light alternation, proof-led content, clear conversion */
+.gf{background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
+.gf .wrap{width:min(1240px,calc(100% - 72px));margin:auto}
+.gf section{padding:104px 0}
+.gf .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--violet);margin:0 0 20px}
+.gf h2{font:800 clamp(40px,5.2vw,72px)/.99 Manrope,Inter,sans-serif;letter-spacing:-.065em;margin:0;color:inherit;max-width:850px}
+.gf p{font-size:16px;line-height:1.65;color:#686770}
+.gf .intro{background:var(--paper);padding:88px 0 96px}
+.gf .intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:9%;align-items:end}
+.gf .intro h2{font-size:clamp(42px,5vw,68px)}
+.gf .intro h2 span{color:var(--violet)}
+.gf .intro p{max-width:440px;margin:0 0 7px;font-size:18px}
+.gf .section-top{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+.gf .section-top p{max-width:390px;margin:0}
+.gf .why{background:var(--night);color:#fff}
+.gf .why .section-top h2{max-width:760px}
+.gf .why .section-top p{color:#b7b5bf}
+.gf .why-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #45434c;border-bottom:1px solid #45434c}
+.gf .why-card{padding:28px 22px 24px 0;min-height:220px}
+.gf .why-card+.why-card{border-left:1px solid #45434c;padding-left:22px}
+.gf .why-card .num{font-size:12px;color:#aaa7b2}
+.gf .why-card h3{font:700 23px/1.1 Manrope,Inter,sans-serif;letter-spacing:-.035em;margin:42px 0 12px}
+.gf .why-card p{color:#b7b5bf;font-size:14px;margin:0}
+.gf .services{background:#e8e5df}
+.gf .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gf .service{background:#f7f6f3;padding:30px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between}
+.gf .service .num{font-size:12px;color:#77747d}
+.gf .service h3{font:800 28px/1.05 Manrope,Inter,sans-serif;letter-spacing:-.04em;margin:45px 0 8px}
+.gf .service p{font-size:14px;margin:0}
+.gf .service .arrow{font-size:22px;color:var(--violet);align-self:flex-end}
+.gf .proof{background:var(--night2);color:#fff}
+.gf .proof .section-top p{color:#b7b5bf}
+.gf .proof-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.gf .proof-feature{background:#27262d;min-height:390px;padding:34px;display:flex;flex-direction:column;justify-content:space-between}
+.gf .proof-feature .tag{color:#b9aaff;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+.gf .proof-feature h3{font:800 48px/.98 Manrope,Inter,sans-serif;letter-spacing:-.055em;max-width:570px;margin:35px 0}
+.gf .proof-feature p{color:#c3c1c9;max-width:460px}
+.gf .proof-side{display:grid;grid-template-rows:1fr 1fr;gap:14px}
+.gf .proof-stat{background:#302f37;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.gf .proof-stat strong{font:800 54px/1 Manrope,Inter,sans-serif;letter-spacing:-.06em;color:#fff}
+.gf .proof-stat span{color:#c3c1c9;font-size:13px}
+.gf .proof-note{font-size:11px;color:#9996a1;margin-top:18px}
+.gf .audit{background:#6f52ef;color:#fff;position:relative;overflow:hidden}
+.gf .audit:after{content:"";position:absolute;right:-140px;top:-180px;width:500px;height:500px;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 70px #ffffff08,0 0 0 140px #ffffff06;pointer-events:none}
+.gf .audit-grid{display:grid;grid-template-columns:1fr .72fr;gap:10%;align-items:center;position:relative;z-index:1}
+.gf .audit .kicker{color:#e3dcff}
+.gf .audit h2{font-size:clamp(48px,6vw,82px);max-width:650px}
+.gf .audit p{color:#eeeaff;max-width:570px;font-size:17px}
+.gf .audit ul{padding:0;list-style:none;margin:28px 0 0;display:grid;gap:13px}
+.gf .audit li{padding-left:25px;position:relative;color:#fff;font-size:14px}
+.gf .audit li:before{content:"✓";position:absolute;left:0;font-weight:800}
+.gf .price-card{background:#fff;color:#17171c;padding:34px;max-width:380px;box-shadow:0 20px 60px #291b6840}
+.gf .price-card .small{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#77747d;font-weight:800}
+.gf .price-card strong{display:block;font:800 76px/1 Manrope,Inter,sans-serif;letter-spacing:-.07em;margin:18px 0 3px}
+.gf .price-card .desc{font-size:14px;color:#686770}
+.gf .price-card a{display:block;text-align:center;text-decoration:none;background:#17171c;color:#fff;padding:18px 20px;font-weight:800;margin:24px 0 14px}
+.gf .price-card .fine{font-size:11px;color:#77747d;text-align:center;margin:0}
+.gf .approach{background:#f7f6f3}
+.gf .approach-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:12%;align-items:start}
+.gf .approach-list{border-top:1px solid #d4d1cb}
+.gf .approach-row{display:grid;grid-template-columns:55px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid #d4d1cb}
+.gf .approach-row b{font-size:12px;color:var(--violet)}
+.gf .approach-row h3{font:700 23px Manrope,Inter,sans-serif;margin:0 0 5px}
+.gf .approach-row p{font-size:14px;margin:0}
+.gf .case{background:#e8e5df}
+.gf .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.gf .case-copy h2{font-size:clamp(42px,5vw,66px)}
+.gf .case-copy p{max-width:490px}
+.gf .case-copy a{display:inline-block;margin-top:15px;color:var(--violet);font-weight:800;text-decoration:none}
+.gf .case-score{background:#17171c;color:#fff;padding:32px}
+.gf .score-line{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:18px 0;border-bottom:1px solid #414047}
+.gf .score-line strong{font:800 34px Manrope,Inter,sans-serif}
+.gf .score-line span{font-size:13px;color:#c3c1c9}
+.gf .case-score small{display:block;color:#a5a2ad;font-size:11px;margin-top:18px;line-height:1.5}
+.gf .faq{background:#f7f6f3}
+.gf .faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:10%}
+.gf .faq-grid h2{font-size:clamp(38px,4.5vw,60px)}
+.gf details{padding:22px 0;border-bottom:1px solid #d4d1cb}
+.gf summary{cursor:pointer;list-style:none;font-weight:800;font-size:17px}
+.gf summary:after{content:"+";float:right;color:var(--violet);font-size:22px}
+.gf details[open] summary:after{content:"−"}
+.gf details p{font-size:14px;max-width:650px}
+.gf .final-cta{background:var(--night);color:#fff}
+.gf .final-grid{display:flex;justify-content:space-between;align-items:end;gap:40px}
+.gf .final-grid h2{max-width:760px}
+.gf .final-grid a{background:var(--violet);color:#fff;text-decoration:none;padding:20px 25px;font-weight:800;white-space:nowrap}
+.gf-footer{background:#09090d;color:#fff;padding:42px 0}
+.gf-footer .wrap{width:min(1240px,calc(100% - 72px));margin:auto;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.gf-footer strong{font:800 30px Manrope,Inter,sans-serif}.gf-footer strong span{color:#8c74ff}
+.gf-footer nav{display:flex;gap:25px}.gf-footer a{color:#c8c6ce;text-decoration:none;font-size:13px}.gf-footer small{color:#898791;font-size:11px}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:34px}.hero-visual{max-width:650px}.header-nav{gap:16px}.gf .wrap{width:calc(100% - 44px)}.gf .intro-grid,.gf .audit-grid,.gf .approach-grid,.gf .case-grid,.gf .faq-grid{grid-template-columns:1fr;gap:36px}.gf .why-grid{grid-template-columns:1fr 1fr}.gf .why-card:nth-child(3){border-left:0;padding-left:0}.gf .why-card{min-height:190px}.gf .proof-grid{grid-template-columns:1fr}.gf .proof-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gf .final-grid{display:block}.gf .final-grid a{display:inline-block;margin-top:30px}}
+@media(max-width:600px){.site-header .container{padding:0 18px}.header-logo{font-size:26px}.header-nav{display:none}.header-cta{font-size:11px;padding:11px}.hero{padding:40px 0}.hero .container{width:calc(100% - 36px)}.hero h1{font-size:42px}.hero .lead{font-size:15px}.hero-benefit h4{font-size:20px}.audit-dashboard.expansion-blueprint{padding:15px}.blueprint-status{display:none}.logo-track img{max-width:105px;height:23px}.gf .wrap,.gf-footer .wrap{width:calc(100% - 36px)}.gf section{padding:66px 0}.gf .why-grid,.gf .services-grid,.gf .proof-side{grid-template-columns:1fr}.gf .why-card+.why-card{border-left:0;padding-left:0;border-top:1px solid #45434c}.gf .why-card{min-height:0}.gf .why-card h3{margin-top:25px}.gf .service{min-height:190px}.gf .proof-feature{min-height:300px}.gf .proof-feature h3{font-size:38px}.gf .price-card{padding:26px}.gf .final-grid h2{font-size:43px}.gf-footer .wrap{display:block}.gf-footer nav{margin:24px 0;flex-wrap:wrap}}
+
+.gf .europe{background:#f4f2ee;padding:88px 0 100px}
+.gf .europe-grid{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.gf .europe-copy h2{font-size:clamp(40px,4.8vw,66px);max-width:660px}
+.gf .europe-copy>p{max-width:550px;font-size:17px}
+.gf .city-strip{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+.gf .city-strip span{border:1px solid #d7d3cc;padding:9px 12px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#55535c}
+.gf .people-photos{display:grid;grid-template-columns:1.18fr .82fr;gap:12px;align-items:end}
+.gf .people-photos figure{margin:0;position:relative;overflow:hidden;background:#ddd}
+.gf .people-photos figure:first-child{height:420px}
+.gf .people-photos figure:last-child{height:300px;margin-bottom:38px}
+.gf .people-photos img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82)}
+.gf .people-photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 15px 13px;background:linear-gradient(transparent,#111a);color:#fff;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:900px){.gf .europe-grid{grid-template-columns:1fr;gap:32px}.gf .people-photos{max-width:650px}.gf .people-photos figure:first-child{height:360px}}
+@media(max-width:600px){.gf .people-photos{grid-template-columns:1fr .8fr;gap:8px}.gf .people-photos figure:first-child{height:280px}.gf .people-photos figure:last-child{height:210px;margin-bottom:20px}.gf .city-strip span{font-size:9px;padding:8px}}
+
+</style></head><body><header class="site-header">
+
+    <div class="container">
+
+        <div class="header-inner">
+
+            <a href="/" class="header-logo" aria-label="GrowthForge">
+                <span>Growth</span><strong>Forge</strong>
+            </a>
+
+            <nav class="header-nav" aria-label="Primary navigation">
+
+                <a href="/about">About</a>
+                <a href="/insights">Insights</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/contact">Contact</a>
+
+            </nav>
+
+            <a href="/executive-growth-audit" class="header-cta">
+                Start Executive Growth Audit
+                <span aria-hidden="true">→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+<!-- =========================================================
+     GROWTHFORGE — HOMEPAGE HERO
+     ========================================================= -->
+
+<section class="hero">
+
+    <div class="container hero-inner">
+
+        <!-- =====================================================
+             HERO CONTENT
+             ===================================================== -->
+
+        <div class="hero-content">
+
+<p class="eyebrow">
+    US EXPANSION &amp; US MARKET ENTRY CONSULTING FOR B2B SAAS
+</p>
+
+<h1>
+    Enter the US Market.<br>
+    Build Your US Expansion<br>
+    Strategy with Confidence.
+</h1>
+
+<p class="lead">
+GrowthForge helps European B2B SaaS companies enter the US market and B2B teams rebuild lead generation after their marketing manager leaves.
+</p>
+
+            <div class="cta">
+
+                <a class="btn" href="/executive-growth-audit">
+                    Start Executive Growth Audit
+                </a>
+
+                <a class="ghost" href="/ai-search-authority-checklist">
+                    Download AI Search Checklist
+                </a>
+
+            </div>
+
+
+            <!-- =================================================
+                 PROOF METRICS
+                 ================================================= -->
+
+            <div class="hero-benefits">
+
+                <div class="hero-benefit">
+                    <h4>50+</h4>
+                    <p>
+                        Executive Growth Audits Completed
+                    </p>
+                </div>
+
+                <div class="hero-benefit">
+                    <h4>+32%</h4>
+                    <p>
+                        Conversion Rate Improvement
+                    </p>
+                </div>
+
+                <div class="hero-benefit">
+                    <h4>+41%</h4>
+                    <p>
+                        Qualified Lead Growth
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 TRUST / MARKET COVERAGE
+                 ================================================= -->
+
+            <div class="hero-trust">
+
+                <span>
+                    TRUSTED BY AMBITIOUS BUSINESSES
+                </span>
+
+<div class="hero-industries">
+    <span>European B2B SaaS</span>
+    <span>US Market Entry</span>
+    <span>US Expansion Strategy</span>
+    <span>Go-to-Market Strategy</span>
+    <span>Digital Marketing Recovery</span>
+</div>
+
+            </div>
+
+        </div>
+
+
+     <!-- =====================================================
+     HERO RESULTS DASHBOARD — US MARKET ENTRY BLUEPRINT
+     ===================================================== -->
+
+<div class="hero-visual">
+
+    <div class="hero-glow"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-lines"></div>
+
+    <div class="audit-dashboard expansion-blueprint">
+
+        <!-- HEADER -->
+        <div class="blueprint-header">
+            <div>
+                <span class="blueprint-eyebrow">
+                    GROWTHFORGE STRATEGIC FRAMEWORK
+                </span>
+
+                <h3>US Market Entry Blueprint</h3>
+
+                <p>From European SaaS to US market growth.</p>
+            </div>
+
+            <span class="blueprint-status">
+                STRATEGY <span>→</span> EXECUTION
+            </span>
+        </div>
+
+        <!-- ORIGIN -->
+        <div class="blueprint-origin">
+            <span class="origin-icon">EU</span>
+
+            <div>
+                <strong>European B2B SaaS</strong>
+                <span>Ready to expand into the United States</span>
+            </div>
+        </div>
+
+        <!-- CONNECTOR -->
+        <div class="blueprint-connector">
+            <span></span>
+            <small>YOUR US EXPANSION STRATEGY</small>
+            <span></span>
+        </div>
+
+        <!-- STRATEGIC STAGES -->
+        <div class="blueprint-stages">
+
+            <div class="blueprint-stage">
+                <span class="stage-number">01</span>
+                <div class="stage-icon">◎</div>
+
+                <strong>Market Entry</strong>
+
+                <p>
+                    Market research, opportunity assessment
+                    and competitive positioning.
+                </p>
+            </div>
+
+            <div class="blueprint-stage">
+                <span class="stage-number">02</span>
+                <div class="stage-icon">⌘</div>
+
+                <strong>Go-to-Market</strong>
+
+                <p>
+                    US buyer targeting, messaging
+                    and acquisition strategy.
+                </p>
+            </div>
+
+            <div class="blueprint-stage">
+                <span class="stage-number">03</span>
+                <div class="stage-icon">↗</div>
+
+                <strong>Qualified Pipeline</strong>
+
+                <p>
+                    Build repeatable systems
+                    to generate qualified opportunities.
+                </p>
+            </div>
+
+            <div class="blueprint-stage">
+                <span class="stage-number">04</span>
+                <div class="stage-icon">⌁</div>
+
+                <strong>Revenue Growth</strong>
+
+                <p>
+                    Measure, optimize and scale
+                    commercial performance.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="blueprint-footer">
+            <div>
+                <span class="footer-label">
+                    THE GROWTHFORGE APPROACH
+                </span>
+
+                <strong>
+                    Human strategy. AI-powered execution.
+                </strong>
+            </div>
+
+            <span class="footer-arrow">↗</span>
+        </div>
+
+    </div>
+
+</div>
+
+</section><section class="logo-marquee">
+
+    <div class="logo-track">
+
+        <!-- First Set -->
+
+        <img src="images/logos/google-ads.svg.webp" alt="Google Ads">
+        <img src="images/logos/meta.svg.webp" alt="Meta">
+        <img src="images/logos/google-analytics.svg.webp" alt="Google Analytics">
+        <img src="images/logos/google-search-console.svg.webp" alt="Google Search Console">
+        <img src="images/logos/chatgpt.svg.webp" alt="ChatGPT">
+        <img src="images/logos/claude.svg.webp" alt="Claude">
+        <img src="images/logos/perplexity.svg.webp" alt="Perplexity">
+        <img src="images/logos/hubspot.svg.webp" alt="HubSpot">
+        <img src="images/logos/clarity.svg.webp" alt="Microsoft Clarity">
+        <img src="images/logos/shopify.svg" alt="Shopify">
+
+        <!-- Duplicate Set (Required for Infinite Loop) -->
+
+        <img src="images/logos/google-ads.svg.webp" alt="Google Ads">
+        <img src="images/logos/meta.svg.webp" alt="Meta">
+        <img src="images/logos/google-analytics.svg.webp" alt="Google Analytics">
+        <img src="images/logos/google-search-console.svg.webp" alt="Google Search Console">
+        <img src="images/logos/chatgpt.svg.webp" alt="ChatGPT">
+        <img src="images/logos/claude.svg.webp" alt="Claude">
+        <img src="images/logos/perplexity.svg.webp" alt="Perplexity">
+        <img src="images/logos/hubspot.svg.webp" alt="HubSpot">
+        <img src="images/logos/clarity.svg.webp" alt="Microsoft Clarity">
+        <img src="images/logos/shopify.svg" alt="Shopify">
+
+    </div>
+
+</section>
+<main class="gf">
+<section class="intro"><div class="wrap intro-grid"><div><p class="kicker">GrowthForge / Growth advisory for B2B SaaS</p><h2>Growth that moves your business <span>forward.</span></h2></div><p>We help European B2B SaaS companies make the move into the US market — and help established teams build a more reliable path from marketing activity to qualified pipeline.</p></div></section>
+
+<section class="europe"><div class="wrap europe-grid">
+  <div class="europe-copy">
+    <p class="kicker">A European starting point. A bigger market ahead.</p>
+    <h2>From your home market to the US — with a clearer plan.</h2>
+    <p>European companies do not enter the US from one shared starting line. Buyer expectations, competitive pressure, language, sales cycles and available resources vary across markets. GrowthForge helps leadership teams turn that complexity into a focused market-entry and growth plan.</p>
+    <div class="city-strip" aria-label="European business markets"><span>Berlin</span><span>Amsterdam</span><span>Paris</span><span>Madrid</span><span>Stockholm</span><span>Dublin</span></div>
+  </div>
+  <div class="people-photos" aria-label="People behind growth strategy">
+    <figure><img src="/images/growthforge-ai-executive-growth-consulting.webp" alt="Business leaders collaborating during an executive growth strategy session" loading="lazy"><figcaption>Leadership / Strategy / Execution</figcaption></figure>
+    <figure><img src="/founder.jpg" alt="GrowthForge founder" loading="lazy"><figcaption>Direct senior involvement</figcaption></figure>
+  </div>
+</div></section>
+<section class="why"><div class="wrap"><div class="section-top"><div><p class="kicker">Why EU companies hire GrowthForge</p><h2>A US growth partner who understands the distance between strategy and execution.</h2></div><p>Entering the US is not simply a new campaign. It is a new commercial environment. You need informed decisions, focused priorities and a system that can execute.</p></div><div class="why-grid"><article class="why-card"><span class="num">01 / MARKET CONTEXT</span><h3>Understand the market before spending into it.</h3><p>Assess buyer fit, competitive position and market-entry readiness before committing more budget.</p></article><article class="why-card"><span class="num">02 / COMMERCIAL FOCUS</span><h3>Build around qualified opportunities.</h3><p>Connect positioning, acquisition, conversion and sales qualification to the buyers who matter.</p></article><article class="why-card"><span class="num">03 / SENIOR INVOLVEMENT</span><h3>Work directly on the decisions that matter.</h3><p>Get strategic direction and clear priorities, not a disconnected list of marketing tasks.</p></article><article class="why-card"><span class="num">04 / ACCOUNTABILITY</span><h3>Know what to fix, what to fund and what comes next.</h3><p>Use measurable findings and a sequenced roadmap to guide the next stage of growth.</p></article></div></div></section>
+<section class="services"><div class="wrap"><div class="section-top"><div><p class="kicker">Where we create impact</p><h2>Commercial growth, connected.</h2></div><p>From market-entry decisions to the operating system behind demand generation, we work across the parts of growth that influence pipeline.</p></div><div class="services-grid"><article class="service"><span class="num">01 / MARKET</span><div><h3>US market entry</h3><p>Market assessment, ICP definition, positioning and go-to-market priorities.</p></div><span class="arrow">↗</span></article><article class="service"><span class="num">02 / DEMAND</span><div><h3>Demand generation</h3><p>Acquisition strategy, channel performance and qualified lead generation.</p></div><span class="arrow">↗</span></article><article class="service"><span class="num">03 / SYSTEM</span><div><h3>Growth infrastructure</h3><p>Conversion, measurement, automation and repeatable execution.</p></div><span class="arrow">↗</span></article></div></div></section>
+<section class="proof"><div class="wrap"><div class="section-top"><div><p class="kicker">Evidence over promises</p><h2>Make the growth system visible.</h2></div><p>Our work begins by identifying what is working, what is underperforming and where the next commercial improvement should come from.</p></div><div class="proof-grid"><article class="proof-feature"><span class="tag">Client audit / Goal Station</span><div><h3>A clearer view of digital performance and conversion readiness.</h3><p>A structured review of website performance, discoverability and conversion foundations — translated into specific areas for improvement.</p></div></article><div class="proof-side"><article class="proof-stat"><strong>90/100</strong><span>Performance audit score</span></article><article class="proof-stat"><strong>42/100</strong><span>Conversion audit score</span></article></div></div><p class="proof-note">Scores shown are audit assessment results, not revenue or conversion-lift claims.</p></div></section>
+<section class="audit"><div class="wrap audit-grid"><div><p class="kicker">Start with the Executive Growth Audit</p><h2>Know what is holding growth back.</h2><p>A focused executive assessment for business leaders who need a clear view of their growth system — and a practical plan for what to do next.</p><ul><li>Six-dimension assessment of your growth system</li><li>Key constraints and highest-impact opportunities</li><li>Prioritised 90-day growth roadmap</li><li>One-hour executive strategy session</li></ul></div><aside class="price-card"><span class="small">One-time investment</span><strong>$750</strong><span class="desc">Executive Growth Audit</span><a href="/executive-growth-audit">Start Your Executive Growth Audit →</a><p class="fine">A structured assessment. Clear recommendations. No long-term commitment required.</p></aside></div></section>
+<section class="approach"><div class="wrap approach-grid"><div><p class="kicker">The audit framework</p><h2>Six areas. One commercial picture.</h2><p>We look at the connected system behind growth, rather than judging individual channels in isolation.</p></div><div class="approach-list"><article class="approach-row"><b>01</b><div><h3>Market &amp; positioning</h3><p>Target segments, buyer needs, differentiation and market readiness.</p></div></article><article class="approach-row"><b>02</b><div><h3>Go-to-market strategy</h3><p>Market priorities, offer clarity, messaging and sales alignment.</p></div></article><article class="approach-row"><b>03</b><div><h3>Demand generation</h3><p>Channel strategy, acquisition quality and demand capture.</p></div></article><article class="approach-row"><b>04</b><div><h3>Conversion &amp; pipeline</h3><p>Website journeys, lead qualification and conversion friction.</p></div></article><article class="approach-row"><b>05</b><div><h3>Measurement &amp; economics</h3><p>Tracking, reporting, acquisition costs and performance visibility.</p></div></article><article class="approach-row"><b>06</b><div><h3>Execution readiness</h3><p>People, process, technology and operating priorities.</p></div></article></div></div></section>
+<section class="case"><div class="wrap case-grid"><div class="case-copy"><p class="kicker">Selected work / Goal Station</p><h2>Find the friction before scaling spend.</h2><p>GrowthForge assessed the digital foundations behind Goal Station's acquisition journey, including performance, visibility and conversion readiness.</p><a href="/case-studies/goal-station">View the case study →</a></div><div class="case-score"><div class="score-line"><span>Overall audit score</span><strong>66/100</strong></div><div class="score-line"><span>Performance</span><strong>90/100</strong></div><div class="score-line"><span>Conversion</span><strong>42/100</strong></div><small>These are diagnostic audit scores. They are not presented as commercial outcomes.</small></div></div></section>
+<section class="faq"><div class="wrap faq-grid"><div><p class="kicker">Before you get started</p><h2>Good questions deserve clear answers.</h2></div><div><details><summary>What do I receive for the $750 Executive Growth Audit?</summary><p>You receive a structured assessment of six growth dimensions, identified constraints and opportunities, a prioritised 90-day roadmap and a one-hour executive strategy session.</p></details><details><summary>Is GrowthForge suitable for EU companies entering the US?</summary><p>Yes. The advisory is designed to help European B2B SaaS leadership teams assess market readiness, sharpen positioning and establish acquisition priorities for US expansion.</p></details><details><summary>Do I have to sign a retainer after the audit?</summary><p>No. The audit is a standalone engagement. Any further execution support is a separate decision.</p></details><details><summary>Will our business information remain confidential?</summary><p>Business information shared for the assessment is treated as confidential and used to inform the engagement.</p></details></div></div></section>
+<section class="final-cta"><div class="wrap final-grid"><div><p class="kicker">Your next growth decision</p><h2>Get a clear view of what needs to happen next.</h2></div><a href="/executive-growth-audit">Book the $750 Executive Growth Audit →</a></div></section>
+<footer class="gf-footer"><div class="wrap"><strong>Growth<span>Forge</span></strong><nav><a href="/about">About</a><a href="/insights">Insights</a><a href="/pricing">Pricing</a><a href="/contact">Contact</a></nav><small>© 2026 GrowthForge Business Consultancy Services.</small></div></footer>
+</main>
+</body></html>
