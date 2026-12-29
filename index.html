@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-
- <!-- Google Tag Manager -->
+ 
+  <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-PPQQ6GBF');</script>
 <!-- End Google Tag Manager -->
-    
-<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>GrowthForge — Amply-inspired homepage concept</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/><style>
+ 
+ <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>GrowthForge — Amply-inspired homepage concept</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/><style>
 :root{--night:#101015;--night2:#19191f;--paper:#f4f2ee;--white:#fff;--ink:#17171c;--muted:#aaa8b1;--violet:#2864ed;--lime:#d6f36a;--line:#34333b}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff}
 .site-header{height:64px;background:#fff;border-bottom:1px solid #e8e8ec}
@@ -43,8 +43,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .blueprint-stage strong{display:block;color:#f4f7fc;font-size:12px}.blueprint-stage p{margin:5px 0 0;color:#aab8cf;font-size:10px;line-height:1.45}
 .blueprint-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px;border:1px solid #244478;border-radius:9px;background:#0e1e3d}
 .blueprint-footer strong{display:block;margin-top:7px;color:#e6edf9;font-size:10px}.footer-arrow{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#17376e;color:#a9cbff}
-.logo-marquee{overflow:hidden;background:#07132f;padding:12px 0}.logo-track{display:flex;align-items:center;justify-content:space-around;gap:34px;min-width:100%;padding:0 24px}
-.logo-track img{width:auto;max-width:170px;height:30px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.72}
+/* Seamless, continuously moving partner/tool logo marquee */
+.logo-marquee{position:relative;overflow:hidden;background:#07132f;padding:16px 0;}
+.logo-track{display:flex;align-items:center;justify-content:flex-start;gap:64px;width:max-content;min-width:max-content;padding:0;animation:gf-logo-scroll 34s linear infinite;will-change:transform;}
+.logo-track img{display:block;flex:0 0 auto;width:auto;max-width:170px;height:30px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.78;}
+.logo-marquee:hover .logo-track{animation-play-state:paused;}
+@keyframes gf-logo-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.logo-track{animation:none;transform:none;flex-wrap:wrap;width:100%;min-width:0;justify-content:center;gap:24px;padding:0 24px;}}
+
 
 /* Amply-inspired page system: editorial scale, dark/light alternation, proof-led content, clear conversion */
 .gf{background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
@@ -145,14 +151,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .gf .europe-copy>p{max-width:550px;font-size:17px}
 .gf .city-strip{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
 .gf .city-strip span{border:1px solid #d7d3cc;padding:9px 12px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#55535c}
-.gf .people-photos{display:grid;grid-template-columns:1.18fr .82fr;gap:12px;align-items:end}
+.gf .people-photos{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
 .gf .people-photos figure{margin:0;position:relative;overflow:hidden;background:#ddd}
-.gf .people-photos figure:first-child{height:420px}
+.gf .people-photos figure:first-child{height:360px}
 .gf .people-photos figure:last-child{height:300px;margin-bottom:38px}
 .gf .people-photos img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82)}
 .gf .people-photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 15px 13px;background:linear-gradient(transparent,#111a);color:#fff;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
 @media(max-width:900px){.gf .europe-grid{grid-template-columns:1fr;gap:32px}.gf .people-photos{max-width:650px}.gf .people-photos figure:first-child{height:360px}}
-@media(max-width:600px){.gf .people-photos{grid-template-columns:1fr .8fr;gap:8px}.gf .people-photos figure:first-child{height:280px}.gf .people-photos figure:last-child{height:210px;margin-bottom:20px}.gf .city-strip span{font-size:9px;padding:8px}}
+@media(max-width:600px){.gf .people-photos{grid-template-columns:1fr;gap:8px}.gf .people-photos figure:first-child{height:280px}.gf .city-strip span{font-size:9px;padding:8px}}
 
 </style><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -344,7 +350,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <a href="/pricing">Pricing</a>
 <a href="/contact">Contact</a>
 </nav>
-<a class="header-cta" data-open-audit-modal="true" href="/executive-growth-audit">
+<a class="header-cta" href="/executive-growth-audit">
                 Start Executive Growth Audit
                 <span aria-hidden="true">→</span>
 </a>
@@ -371,7 +377,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 GrowthForge helps European B2B SaaS companies enter the US market and B2B teams rebuild lead generation after their marketing manager leaves.
 </p>
 <div class="cta">
-<a class="btn" data-open-audit-modal="true" href="/executive-growth-audit">
+<a class="btn" href="/executive-growth-audit">
                     Start Executive Growth Audit
                 </a>
 <a class="ghost" href="/ai-search-authority-checklist">
@@ -540,9 +546,8 @@ GrowthForge helps European B2B SaaS companies enter the US market and B2B teams 
 <p>European companies do not enter the US from one shared starting line. Buyer expectations, competitive pressure, language, sales cycles and available resources vary across markets. GrowthForge helps leadership teams turn that complexity into a focused market-entry and growth plan.</p>
 <div aria-label="European business markets" class="city-strip"><span>Berlin</span><span>Amsterdam</span><span>Paris</span><span>Madrid</span><span>Stockholm</span><span>Dublin</span></div>
 </div>
-<div aria-label="People behind growth strategy" class="people-photos">
+<div aria-label="Growth strategy session" class="people-photos">
 <figure><img alt="Business leaders collaborating during an executive growth strategy session" loading="lazy" src="/images/growthforge-ai-executive-growth-consulting.webp"/><figcaption>Leadership / Strategy / Execution</figcaption></figure>
-<figure><img alt="GrowthForge founder" loading="lazy" src="/founder.jpg"/><figcaption>Direct senior involvement</figcaption></figure>
 </div>
 </div></section>
 <section class="why"><div class="wrap"><div class="section-top"><div><p class="kicker">Why EU companies hire GrowthForge</p><h2>A US growth partner who understands the distance between strategy and execution.</h2></div><p>Entering the US is not simply a new campaign. It is a new commercial environment. You need informed decisions, focused priorities and a system that can execute.</p></div><div class="why-grid"><article class="why-card"><span class="num">01 / MARKET CONTEXT</span><h3>Understand the market before spending into it.</h3><p>Assess buyer fit, competitive position and market-entry readiness before committing more budget.</p></article><article class="why-card"><span class="num">02 / COMMERCIAL FOCUS</span><h3>Build around qualified opportunities.</h3><p>Connect positioning, acquisition, conversion and sales qualification to the buyers who matter.</p></article><article class="why-card"><span class="num">03 / SENIOR INVOLVEMENT</span><h3>Work directly on the decisions that matter.</h3><p>Get strategic direction and clear priorities, not a disconnected list of marketing tasks.</p></article><article class="why-card"><span class="num">04 / ACCOUNTABILITY</span><h3>Know what to fix, what to fund and what comes next.</h3><p>Use measurable findings and a sequenced roadmap to guide the next stage of growth.</p></article></div></div></section>
@@ -2047,6 +2052,6 @@ document.addEventListener("DOMContentLoaded", function () {
 </script><script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll('[data-open-audit-modal="true"]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();var modal=document.getElementById('growth-audit-modal');if(modal){modal.hidden=false;modal.setAttribute('aria-hidden','false');}});});var modal=document.getElementById('growth-audit-modal');if(modal){modal.querySelectorAll('[data-growth-audit-modal-close],#growth-audit-modal-close').forEach(function(btn){btn.addEventListener('click',function(){modal.hidden=true;modal.setAttribute('aria-hidden','true');});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden){modal.hidden=true;modal.setAttribute('aria-hidden','true');}});}});
 
 </script>
-
+ 
 </body>
 </html>
