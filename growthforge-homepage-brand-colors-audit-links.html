@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>GrowthForge — Amply-inspired homepage concept</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/><style>
+:root{--night:#101015;--night2:#19191f;--paper:#f4f2ee;--white:#fff;--ink:#17171c;--muted:#aaa8b1;--violet:#2864ed;--lime:#d6f36a;--line:#34333b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff}
+.site-header{height:64px;background:#fff;border-bottom:1px solid #e8e8ec}
+.site-header .container{max-width:1400px;margin:auto;padding:0 34px}
+.header-inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.header-logo{font:800 34px/1 Manrope,Arial,sans-serif;letter-spacing:-1.8px;color:#111827;text-decoration:none}
+.header-logo strong{color:#2864ed}.header-nav{display:flex;gap:38px}.header-nav a{font-weight:700;color:#29364a;text-decoration:none}
+.header-cta{padding:15px 22px;border-radius:10px;background:#2864ed;color:#fff;text-decoration:none;font-size:14px;font-weight:800}
+.hero{position:relative;overflow:hidden;background:linear-gradient(108deg,#020817 0%,#07143b 52%,#3920a6 100%);color:#fff;padding:52px 0 48px}
+.hero .container{width:min(1400px,calc(100% - 80px));margin:auto}.hero-inner{display:grid;grid-template-columns:1.15fr .9fr;gap:7%;align-items:center}
+.hero .eyebrow{color:#5ca8ff;font-size:11px;font-weight:800;letter-spacing:.14em;margin:0 0 16px}
+.hero h1{max-width:730px;margin:0 0 18px;color:#fff;font:800 clamp(42px,4.2vw,62px)/1.02 Manrope,Inter,Arial,sans-serif;letter-spacing:-.055em}
+.hero .lead{max-width:660px;color:#cbd5e1;font-size:17px;line-height:1.55;font-weight:600;margin:0 0 22px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}.hero .btn,.hero .ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:700}
+.hero .btn{background:#2864ed;color:#fff;border:1px solid #4c82ff}.hero .ghost{color:#fff;border:1px solid #52617d}
+.hero-benefits{display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px;border-top:1px solid #ffffff24;max-width:650px}
+.hero-benefit{padding:16px 14px 0 0}.hero-benefit+.hero-benefit{border-left:1px solid #ffffff24;padding-left:18px}
+.hero-benefit h4{margin:0 0 5px;color:#fff;font:800 24px Manrope,Inter,sans-serif}.hero-benefit p{margin:0;color:#b9c5d8;font-size:12px;line-height:1.4}
+.hero-trust,.hero-glow,.hero-grid,.hero-lines{display:none}
+.audit-dashboard.expansion-blueprint{padding:22px;border:1px solid #38517c;border-radius:18px;background:linear-gradient(145deg,#101d3b,#071329);box-shadow:0 26px 70px #0005;color:#fff}
+.blueprint-header{display:flex;justify-content:space-between;gap:15px;padding-bottom:16px;border-bottom:1px solid #ffffff20}
+.blueprint-eyebrow{display:block;color:#60a9ff;font-size:9px;font-weight:800;letter-spacing:.13em}
+.blueprint-header h3{margin:8px 0 5px;color:#fff;font:800 22px Manrope,Inter,sans-serif}.blueprint-header p{margin:0;color:#aab8cf;font-size:12px}
+.blueprint-status{height:max-content;padding:7px 9px;border:1px solid #31518a;border-radius:6px;color:#a9caff;font-size:8px;font-weight:700}
+.blueprint-origin{display:flex;align-items:center;gap:12px;margin:16px 0;padding:12px;border:1px solid #294477;border-radius:10px;background:#16264b}
+.origin-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:#1b3c7c;color:#d8e8ff;font-weight:800}
+.blueprint-origin strong,.blueprint-origin div span{display:block}.blueprint-origin strong{font-size:12px}.blueprint-origin div span{margin-top:4px;color:#aab8cf;font-size:10px}
+.blueprint-connector{display:flex;align-items:center;gap:10px;margin:10px 0 13px}.blueprint-connector span{height:1px;flex:1;background:#31558e}.blueprint-connector small{color:#65aaff;font-size:8px;font-weight:800}
+.blueprint-stages{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.blueprint-stage{position:relative;min-height:112px;padding:13px;border:1px solid #2a3d60;border-radius:10px;background:#15223c}
+.stage-number{position:absolute;right:12px;top:12px;color:#7889a7;font-size:9px}.stage-icon{display:grid;place-items:center;width:30px;height:30px;margin-bottom:9px;border:1px solid #3969a8;border-radius:8px;background:#19345f;color:#9bc7ff}
+.blueprint-stage strong{display:block;color:#f4f7fc;font-size:12px}.blueprint-stage p{margin:5px 0 0;color:#aab8cf;font-size:10px;line-height:1.45}
+.blueprint-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px;border:1px solid #244478;border-radius:9px;background:#0e1e3d}
+.blueprint-footer strong{display:block;margin-top:7px;color:#e6edf9;font-size:10px}.footer-arrow{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#17376e;color:#a9cbff}
+/* Seamless, continuously moving partner/tool logo marquee */
+.logo-marquee{position:relative;overflow:hidden;background:#07132f;padding:16px 0;}
+.logo-track{display:flex;align-items:center;justify-content:flex-start;gap:64px;width:max-content;min-width:max-content;padding:0;animation:gf-logo-scroll 34s linear infinite;will-change:transform;}
+.logo-track img{display:block;flex:0 0 auto;width:auto;max-width:170px;height:30px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.78;}
+.logo-marquee:hover .logo-track{animation-play-state:paused;}
+@keyframes gf-logo-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.logo-track{animation:none;transform:none;flex-wrap:wrap;width:100%;min-width:0;justify-content:center;gap:24px;padding:0 24px;}}
+
+
+/* Amply-inspired page system: editorial scale, dark/light alternation, proof-led content, clear conversion */
+.gf{background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
+.gf .wrap{width:min(1240px,calc(100% - 72px));margin:auto}
+.gf section{padding:104px 0}
+.gf .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--violet);margin:0 0 20px}
+.gf h2{font:800 clamp(40px,5.2vw,72px)/.99 Manrope,Inter,sans-serif;letter-spacing:-.065em;margin:0;color:inherit;max-width:850px}
+.gf p{font-size:16px;line-height:1.65;color:#686770}
+.gf .intro{background:var(--paper);padding:88px 0 96px}
+.gf .intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:9%;align-items:end}
+.gf .intro h2{font-size:clamp(42px,5vw,68px)}
+.gf .intro h2 span{color:var(--violet)}
+.gf .intro p{max-width:440px;margin:0 0 7px;font-size:18px}
+.gf .section-top{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+.gf .section-top p{max-width:390px;margin:0}
+.gf .why{background:var(--night);color:#fff}
+.gf .why .section-top h2{max-width:760px}
+.gf .why .section-top p{color:#b7b5bf}
+.gf .why-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #45434c;border-bottom:1px solid #45434c}
+.gf .why-card{padding:28px 22px 24px 0;min-height:220px}
+.gf .why-card+.why-card{border-left:1px solid #45434c;padding-left:22px}
+.gf .why-card .num{font-size:12px;color:#aaa7b2}
+.gf .why-card h3{font:700 23px/1.1 Manrope,Inter,sans-serif;letter-spacing:-.035em;margin:42px 0 12px}
+.gf .why-card p{color:#b7b5bf;font-size:14px;margin:0}
+.gf .services{background:#e8e5df}
+.gf .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gf .service{background:#f7f6f3;padding:30px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between}
+.gf .service .num{font-size:12px;color:#77747d}
+.gf .service h3{font:800 28px/1.05 Manrope,Inter,sans-serif;letter-spacing:-.04em;margin:45px 0 8px}
+.gf .service p{font-size:14px;margin:0}
+.gf .service .arrow{font-size:22px;color:#2864ed;align-self:flex-end}
+.gf .proof{background:var(--night2);color:#fff}
+.gf .proof .section-top p{color:#b7b5bf}
+.gf .proof-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.gf .proof-feature{background:#27262d;min-height:390px;padding:34px;display:flex;flex-direction:column;justify-content:space-between}
+.gf .proof-feature .tag{color:#78b5ff;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+.gf .proof-feature h3{font:800 48px/.98 Manrope,Inter,sans-serif;letter-spacing:-.055em;max-width:570px;margin:35px 0}
+.gf .proof-feature p{color:#c3c1c9;max-width:460px}
+.gf .proof-side{display:grid;grid-template-rows:1fr 1fr;gap:14px}
+.gf .proof-stat{background:#302f37;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.gf .proof-stat strong{font:800 54px/1 Manrope,Inter,sans-serif;letter-spacing:-.06em;color:#fff}
+.gf .proof-stat span{color:#c3c1c9;font-size:13px}
+.gf .proof-note{font-size:11px;color:#9996a1;margin-top:18px}
+.gf .audit{background:linear-gradient(108deg,#020817 0%,#07143b 68%,#123b78 100%);color:#fff;position:relative;overflow:hidden}
+.gf .audit:after{content:"";position:absolute;right:-140px;top:-180px;width:500px;height:500px;border:1px solid #70aaff38;border-radius:50%;box-shadow:0 0 0 70px #2864ed12,0 0 0 140px #2864ed0a;pointer-events:none}
+.gf .audit-grid{display:grid;grid-template-columns:1fr .72fr;gap:10%;align-items:center;position:relative;z-index:1}
+.gf .audit .kicker{color:#8fc2ff}
+.gf .audit h2{font-size:clamp(48px,6vw,82px);max-width:650px}
+.gf .audit p{color:#eeeaff;max-width:570px;font-size:17px}
+.gf .audit ul{padding:0;list-style:none;margin:28px 0 0;display:grid;gap:13px}
+.gf .audit li{padding-left:25px;position:relative;color:#fff;font-size:14px}
+.gf .audit li:before{content:"✓";position:absolute;left:0;font-weight:800}
+.gf .price-card{background:#fff;color:#17171c;padding:34px;max-width:380px;box-shadow:0 20px 60px #291b6840}
+.gf .price-card .small{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#77747d;font-weight:800}
+.gf .price-card strong{display:block;font:800 76px/1 Manrope,Inter,sans-serif;letter-spacing:-.07em;margin:18px 0 3px}
+.gf .price-card .desc{font-size:14px;color:#686770}
+.gf .price-card a{display:block;text-align:center;text-decoration:none;background:#17171c;color:#fff;padding:18px 20px;font-weight:800;margin:24px 0 14px}
+.gf .price-card .fine{font-size:11px;color:#77747d;text-align:center;margin:0}
+.gf .approach{background:#f7f6f3}
+.gf .approach-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:12%;align-items:start}
+.gf .approach-list{border-top:1px solid #d4d1cb}
+.gf .approach-row{display:grid;grid-template-columns:55px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid #d4d1cb}
+.gf .approach-row b{font-size:12px;color:var(--violet)}
+.gf .approach-row h3{font:700 23px Manrope,Inter,sans-serif;margin:0 0 5px}
+.gf .approach-row p{font-size:14px;margin:0}
+.gf .case{background:#e8e5df}
+.gf .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.gf .case-copy h2{font-size:clamp(42px,5vw,66px)}
+.gf .case-copy p{max-width:490px}
+.gf .case-copy a{display:inline-block;margin-top:15px;color:var(--violet);font-weight:800;text-decoration:none}
+.gf .case-score{background:#17171c;color:#fff;padding:32px}
+.gf .score-line{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:18px 0;border-bottom:1px solid #414047}
+.gf .score-line strong{font:800 34px Manrope,Inter,sans-serif}
+.gf .score-line span{font-size:13px;color:#c3c1c9}
+.gf .case-score small{display:block;color:#a5a2ad;font-size:11px;margin-top:18px;line-height:1.5}
+.gf .faq{background:#f7f6f3}
+.gf .faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:10%}
+.gf .faq-grid h2{font-size:clamp(38px,4.5vw,60px)}
+.gf details{padding:22px 0;border-bottom:1px solid #d4d1cb}
+.gf summary{cursor:pointer;list-style:none;font-weight:800;font-size:17px}
+.gf summary:after{content:"+";float:right;color:var(--violet);font-size:22px}
+.gf details[open] summary:after{content:"−"}
+.gf details p{font-size:14px;max-width:650px}
+.gf .final-cta{background:var(--night);color:#fff}
+.gf .final-grid{display:flex;justify-content:space-between;align-items:end;gap:40px}
+.gf .final-grid h2{max-width:760px}
+.gf .final-grid a{background:#2864ed;color:#fff;text-decoration:none;padding:20px 25px;font-weight:800;white-space:nowrap;transition:background .2s,transform .2s}.gf .final-grid a:hover{background:#1d54d8;transform:translateY(-2px)}
+.gf-footer{background:#09090d;color:#fff;padding:42px 0}
+.gf-footer .wrap{width:min(1240px,calc(100% - 72px));margin:auto;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.gf-footer strong{font:800 30px Manrope,Inter,sans-serif}.gf-footer strong span{color:#1684ff}
+.gf-footer nav{display:flex;gap:25px}.gf-footer a{color:#c8c6ce;text-decoration:none;font-size:13px}.gf-footer small{color:#898791;font-size:11px}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:34px}.hero-visual{max-width:650px}.header-nav{gap:16px}.gf .wrap{width:calc(100% - 44px)}.gf .intro-grid,.gf .audit-grid,.gf .approach-grid,.gf .case-grid,.gf .faq-grid{grid-template-columns:1fr;gap:36px}.gf .why-grid{grid-template-columns:1fr 1fr}.gf .why-card:nth-child(3){border-left:0;padding-left:0}.gf .why-card{min-height:190px}.gf .proof-grid{grid-template-columns:1fr}.gf .proof-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gf .final-grid{display:block}.gf .final-grid a{display:inline-block;margin-top:30px}}
+@media(max-width:600px){.site-header .container{padding:0 18px}.header-logo{font-size:26px}.header-nav{display:none}.header-cta{font-size:11px;padding:11px}.hero{padding:40px 0}.hero .container{width:calc(100% - 36px)}.hero h1{font-size:42px}.hero .lead{font-size:15px}.hero-benefit h4{font-size:20px}.audit-dashboard.expansion-blueprint{padding:15px}.blueprint-status{display:none}.logo-track img{max-width:105px;height:23px}.gf .wrap,.gf-footer .wrap{width:calc(100% - 36px)}.gf section{padding:66px 0}.gf .why-grid,.gf .services-grid,.gf .proof-side{grid-template-columns:1fr}.gf .why-card+.why-card{border-left:0;padding-left:0;border-top:1px solid #45434c}.gf .why-card{min-height:0}.gf .why-card h3{margin-top:25px}.gf .service{min-height:190px}.gf .proof-feature{min-height:300px}.gf .proof-feature h3{font-size:38px}.gf .price-card{padding:26px}.gf .final-grid h2{font-size:43px}.gf-footer .wrap{display:block}.gf-footer nav{margin:24px 0;flex-wrap:wrap}}
+
+.gf .europe{background:#f4f2ee;padding:88px 0 100px}
+.gf .europe-grid{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.gf .europe-copy h2{font-size:clamp(40px,4.8vw,66px);max-width:660px}
+.gf .europe-copy>p{max-width:550px;font-size:17px}
+.gf .city-strip{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+.gf .city-strip span{border:1px solid #d7d3cc;padding:9px 12px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#55535c}
+.gf .people-photos{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+.gf .people-photos figure{margin:0;position:relative;overflow:hidden;background:#ddd}
+.gf .people-photos figure:first-child{height:360px}
+.gf .people-photos figure:last-child{height:300px;margin-bottom:38px}
+.gf .people-photos img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82)}
+.gf .people-photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 15px 13px;background:linear-gradient(transparent,#111a);color:#fff;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:900px){.gf .europe-grid{grid-template-columns:1fr;gap:32px}.gf .people-photos{max-width:650px}.gf .people-photos figure:first-child{height:360px}}
+@media(max-width:600px){.gf .people-photos{grid-template-columns:1fr;gap:8px}.gf .people-photos figure:first-child{height:280px}.gf .city-strip span{font-size:9px;padding:8px}}
+
+</style><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PPQQ6GBF');</script><style>
+/* Growth System Score — aligned with GrowthForge's editorial homepage */
+.growth-system-score-section {
+  --gss-ink: #111b2b;
+  --gss-paper: #f4f5f7;
+  --gss-violet: #2864ed;
+  --gss-purple-soft: #78b5ff;
+  --gss-muted: #aeb8c7;
+  width: 100%;
+  padding: 94px 36px;
+  background: var(--gss-paper);
+  color: var(--gss-ink);
+  font-family: inherit;
+}
+.growth-system-score-section *, .growth-audit-modal * { box-sizing: border-box; }
+.gss-container {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr);
+  align-items: center;
+  gap: clamp(34px, 6vw, 88px);
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: clamp(34px, 5vw, 68px);
+  overflow: hidden;
+  background: #111b2b;
+  color: #fff;
+}
+.gss-container:after {
+  content: ""; position: absolute; width: 430px; height: 430px; right: -185px; top: -245px;
+  border: 1px solid #ffffff1c; border-radius: 50%;
+  box-shadow: 0 0 0 58px #ffffff08, 0 0 0 116px #ffffff06; pointer-events: none;
+}
+.gss-content { position: relative; z-index: 1; min-width: 0; }
+.gss-kicker { display:flex; align-items:center; gap:10px; margin-bottom:34px; color:#c5c2cd; font-size:10px; font-weight:800; letter-spacing:.17em; }
+.gss-kicker-dot { width:7px; height:7px; border-radius:50%; background:var(--gss-purple-soft); box-shadow:0 0 0 5px #78b5ff24; }
+.gss-overline { display:block; margin-bottom:15px; color:#78b5ff; font-size:10px; font-weight:800; letter-spacing:.16em; }
+.gss-heading h2 { max-width:650px; margin:0 0 18px; color:#fff; font:800 clamp(42px,5vw,68px)/.99 Manrope,Inter,Arial,sans-serif; letter-spacing:-.065em; }
+.gss-heading h2 span { color:#78b5ff; }
+.gss-heading p { max-width:470px; margin:0; color:#c3c1c9; font-size:15px; line-height:1.7; }
+.gss-form { margin-top:34px; }
+.gss-input-label { display:block; margin-bottom:10px; color:#d1ced8; font-size:10px; font-weight:800; letter-spacing:.14em; }
+.gss-input-group { display:flex; align-items:center; gap:8px; max-width:650px; padding:6px; border:1px solid #55525f; background:#24232b; transition:border-color .2s,box-shadow .2s; }
+.gss-input-group:focus-within { border-color:#78b5ff; box-shadow:0 0 0 3px #aaa3d71c; }
+.gss-url-icon { display:flex; flex:0 0 34px; align-items:center; justify-content:center; color:#aaa6b5; }
+.gss-url-icon svg { width:18px; height:18px; }
+.gss-input { flex:1; width:100%; min-width:0; height:48px; padding:0 5px; border:0!important; outline:none!important; background:transparent!important; box-shadow:none!important; color:#fff; font:inherit; font-size:13px; }
+.gss-input::placeholder { color:#8e8a98; }
+.gss-submit { display:inline-flex; flex-shrink:0; align-items:center; justify-content:center; gap:13px; min-height:48px; padding:0 20px; border:0; background:#2864ed; color:#fff; cursor:pointer; font:inherit; font-size:12px; font-weight:800; transition:background .2s,transform .2s; }
+.gss-submit:hover { background:#1d54d8; transform:translateY(-1px); }
+.gss-submit svg { width:16px; height:16px; }
+.gss-submit:disabled { opacity:.65; cursor:wait; }
+.gss-error { margin-top:10px; color:#ffaaa8; font-size:12px; line-height:1.5; }
+.gss-error[hidden] { display:none!important; }
+.gss-assurance { display:flex; flex-wrap:wrap; gap:18px; margin-top:20px; }
+.gss-assurance span { display:flex; align-items:center; gap:6px; color:#c3c1c9; font-size:10px; font-weight:600; }
+.gss-assurance span::first-letter { color:var(--gss-purple-soft); }
+.gss-visual { position:relative; z-index:1; min-width:0; padding:24px; border:1px solid #45434c; background:#17253a; }
+.gss-visual-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:17px; border-bottom:1px solid #45434c; }
+.gss-visual-label,.gss-status { color:#c7c4ce; font-size:9px; font-weight:800; letter-spacing:.12em; }
+.gss-status { display:flex; align-items:center; gap:8px; color:#78b5ff; font-size:8px; }
+.gss-status i,.gss-result-indicator i { width:7px; height:7px; border-radius:50%; background:#5ca8ff; }
+.gss-gauge-wrap { position:relative; display:flex; width:min(100%,270px); aspect-ratio:1; align-items:center; justify-content:center; margin:24px auto; }
+.gss-gauge { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
+.gss-gauge-track,.gss-gauge-progress { fill:none; stroke-width:8; }
+.gss-gauge-track { stroke:#45434c; }
+.gss-gauge-progress { stroke:url(#gssGaugeGradient); stroke-linecap:round; stroke-dasharray:678.6; stroke-dashoffset:678.6; transition:stroke-dashoffset 1s ease; }
+.gss-gauge-center { position:relative; display:flex; flex-direction:column; align-items:center; }
+.gss-gauge-caption,.gss-gauge-subtitle { color:#aaa7b2; font-size:9px; font-weight:800; letter-spacing:.14em; }
+.gss-score-reading { display:flex; align-items:baseline; gap:4px; margin:8px 0; }
+.gss-score-reading span { color:#fff; font:800 76px/1 Manrope,Inter,sans-serif; letter-spacing:-.075em; }
+.gss-score-reading small { color:#aaa7b2; font-size:14px; font-weight:700; }
+.gss-visual-bottom { padding-top:17px; border-top:1px solid #45434c; color:#c3c1c9; font-size:12px; }
+.gss-result { grid-column:1/-1; width:100%; animation:gssReveal .35s ease both; }
+.gss-result[hidden] { display:none!important; }
+.growth-system-score-section.is-result .gss-visual,.growth-system-score-section:has(#growth-system-score-result-state:not([hidden])) .gss-visual { display:none; }
+.gss-result-top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:18px; border-bottom:1px solid #45434c; }
+.gss-result-indicator,.gss-result-tag { display:flex; align-items:center; gap:8px; color:#78b5ff; font-size:10px; font-weight:800; letter-spacing:.12em; }
+.gss-result-tag { color:#b7b5bf; }
+.gss-result-main { display:flex; align-items:center; gap:30px; padding:34px 0; }
+.gss-result-number { display:flex; flex-shrink:0; align-items:baseline; gap:4px; color:#78b5ff; }
+.gss-result-score { font:800 86px/1 Manrope,Inter,sans-serif; letter-spacing:-.075em; }
+.gss-result-denominator { color:#aaa7b2; font-size:15px; font-weight:700; }
+.gss-result-copy h3 { margin:0 0 9px; color:#fff; font:800 30px/1.05 Manrope,Inter,sans-serif; letter-spacing:-.04em; }
+.gss-result-copy p { max-width:560px; margin:0; color:#c3c1c9; font-size:14px; line-height:1.7; }
+.gss-result-cta { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 24px; background:#1b293d; }
+.gss-result-cta strong,.gss-result-cta>div>span { display:block; }
+.gss-result-cta strong { margin-bottom:6px; color:#fff; font-size:14px; }
+.gss-result-cta>div>span { color:#c3c1c9; font-size:12px; }
+.gss-audit-link { display:inline-flex; align-items:center; justify-content:center; gap:14px; flex-shrink:0; padding:15px 19px; background:#2864ed; color:#fff!important; text-decoration:none; font-size:12px; font-weight:800; transition:background .2s; }
+.gss-audit-link:hover { background:#1d54d8; }
+.gss-audit-link span { font-size:17px; }
+.growth-system-score-section.is-loading .gss-submit { opacity:.65; pointer-events:none; }
+.growth-system-score-section.is-loading .gss-gauge-progress { animation:gssLoading 1.3s ease-in-out infinite alternate; }
+.gss-result-cta a:focus-visible,.gss-submit:focus-visible { outline:2px solid #5ca8ff; outline-offset:3px; }
+@keyframes gssReveal { from{opacity:0;transform:translateY(9px)} to{opacity:1;transform:translateY(0)} }
+@keyframes gssLoading { from{stroke-dashoffset:678.6} to{stroke-dashoffset:180} }
+@media(max-width:800px) {
+ .growth-system-score-section { padding:68px 22px; }
+ .gss-container { grid-template-columns:1fr; gap:34px; max-width:680px; padding:36px; }
+ .gss-visual { width:100%; max-width:430px; margin:0 auto; }
+ .gss-result { grid-column:auto; }
+}
+@media(max-width:520px) {
+ .growth-system-score-section { padding:54px 18px; }
+ .gss-container { gap:27px; padding:27px 21px; }
+ .gss-kicker { margin-bottom:27px; }
+ .gss-heading h2 { font-size:clamp(39px,11vw,52px); }
+ .gss-heading p { font-size:13px; }
+ .gss-form { margin-top:27px; }
+ .gss-input-group { flex-wrap:wrap; gap:3px; }
+ .gss-input { height:43px; }
+ .gss-submit { width:100%; }
+ .gss-assurance { gap:10px 14px; }
+ .gss-assurance span { font-size:9px; }
+ .gss-visual { padding:18px; }
+ .gss-gauge-wrap { max-width:225px; }
+ .gss-result-top { align-items:flex-start; flex-direction:column; }
+ .gss-result-main { align-items:flex-start; flex-direction:column; gap:15px; padding:27px 0; }
+ .gss-result-score { font-size:74px; }
+ .gss-result-copy h3 { font-size:26px; }
+ .gss-result-cta { align-items:stretch; flex-direction:column; gap:16px; padding:19px; }
+ .gss-audit-link { width:100%; justify-content:space-between; }
+}
+@media(prefers-reduced-motion:reduce) { .growth-system-score-section * { animation:none!important; transition:none!important; } }
+
+</style><style>.popup-overlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(12,14,17,.72);align-items:center;justify-content:center;padding:22px}
+.popup-modal{position:relative;width:min(520px,100%);background:#f7f6f1;padding:54px 46px;box-shadow:0 25px 80px rgba(0,0,0,.3)}
+.popup-modal h2{font-family:var(--serif);font-size:38px;line-height:1.1;font-weight:400;margin:0 30px 16px 0}
+.popup-modal p{color:#5c6268}
+.popup-close{position:absolute;right:18px;top:12px;border:0;background:none;font-size:32px;cursor:pointer}
+.popup-modal form{display:flex;gap:8px;margin-top:24px}
+.popup-modal input{min-width:0;flex:1;padding:14px;border:1px solid #c8c9c4}
+.popup-modal form button{border:0;background:#17191d;color:#fff;padding:14px 16px;cursor:pointer;font-weight:700}
+.growth-audit-modal[hidden]{display:none!important}
+.growth-audit-modal{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px}
+.growth-audit-modal-overlay{position:absolute;inset:0;background:rgba(10,12,15,.78)}
+.growth-audit-modal-container{position:relative;z-index:1;background:#f7f6f1;width:min(620px,100%);max-height:90vh;overflow:auto;padding:52px}
+.growth-audit-modal-close{position:absolute;right:18px;top:14px;border:0;background:none;font-size:32px;cursor:pointer}
+.growth-audit-modal-content h2{font-family:var(--serif);font-size:42px;line-height:1.1;font-weight:400}
+.growth-audit-modal-primary{display:inline-block;padding:14px 18px;background:#17191d;color:#fff;text-decoration:none}
+.growth-audit-modal-secondary{display:block;margin-top:16px;border:0;background:none;text-decoration:underline;cursor:pointer}
+.growth-audit-modal-price{margin-top:22px;font-size:14px}
+.growth-audit-modal-price strong{font-size:30px}
+#welcome-popup{z-index:99999}
+</style>
+<style id="growthforge-signature-purple-accent">
+/* Signature purple is a secondary accent; the existing navy/blue design remains primary. */
+:root{--gf-signature-purple:#8b5cf6;--gf-signature-purple-soft:#b8a1ff;}
+/* Small brand signatures across the light navigation and editorial sections. */
+.header-logo strong{color:#0877f9;}
+.gf .kicker{position:relative;}
+.gf .kicker:before{content:"";display:inline-block;width:18px;height:3px;margin:0 9px 3px 0;background:var(--gf-signature-purple);border-radius:3px;}
+.gf .intro h2 span{color:var(--gf-signature-purple);}
+.gf .why-card .num,.gf .approach-row b{color:var(--gf-signature-purple);}
+.gf .service .arrow,.gf .case-copy a{color:var(--gf-signature-purple);}
+.gf summary:after{color:var(--gf-signature-purple);}
+/* Purple appears as a fine highlight within the existing blue hero/dashboard palette. */
+.hero .eyebrow{color:#b8a1ff;}
+.hero .blueprint-status{border-color:#7052b8;color:#d2c2ff;}
+.hero .blueprint-connector small{color:#b8a1ff;}
+.hero .stage-icon{border-color:#7052b8;background:#25234b;color:#d2c2ff;}
+.hero .footer-arrow{background:#30265b;color:#d2c2ff;}
+/* Growth System Score: restrained purple detail, without changing its layout or behavior. */
+.growth-system-score-section{--gss-purple-soft:#b8a1ff;}
+.gss-container:after{border-color:#8b5cf64a;box-shadow:0 0 0 70px #8b5cf610,0 0 0 140px #8b5cf608;}
+.gss-eyebrow,.gss-kicker{color:#b8a1ff;}
+.gss-container .gss-accent,.gss-container .gss-highlight{color:#b8a1ff;}
+.gss-container .gss-progress-fill,.gss-container .gss-score-fill{background:linear-gradient(90deg,#2864ed,#8b5cf6);}
+.gss-container .gss-submit:hover{box-shadow:0 8px 24px #8b5cf633;}
+/* Purple hover/focus details complement, rather than replace, the existing blue CTAs. */
+.header-cta:hover,.gf .final-grid a:hover{box-shadow:0 0 0 3px #8b5cf62b;}
+.gf a:focus-visible,.site-header a:focus-visible,.hero a:focus-visible{outline:2px solid var(--gf-signature-purple);outline-offset:3px;}
+</style>
+</head><body><header class="site-header">
+<div class="container">
+<div class="header-inner">
+<a aria-label="GrowthForge" class="header-logo" href="/">
+<span>Growth</span><strong>Forge</strong>
+</a>
+<nav aria-label="Primary navigation" class="header-nav">
+<a href="/about">About</a>
+<a href="/insights">Insights</a>
+<a href="/pricing">Pricing</a>
+<a href="/contact">Contact</a>
+</nav>
+<a class="header-cta" href="/executive-growth-audit">
+                Start Executive Growth Audit
+                <span aria-hidden="true">→</span>
+</a>
+</div>
+</div>
+<!-- =========================================================
+     GROWTHFORGE — HOMEPAGE HERO
+     ========================================================= -->
+<section class="hero">
+<div class="container hero-inner">
+<!-- =====================================================
+             HERO CONTENT
+             ===================================================== -->
+<div class="hero-content">
+<p class="eyebrow">
+    US EXPANSION &amp; US MARKET ENTRY CONSULTING FOR B2B SAAS
+</p>
+<h1>
+    Enter the US Market.<br/>
+    Build Your US Expansion<br/>
+    Strategy with Confidence.
+</h1>
+<p class="lead">
+GrowthForge helps European B2B SaaS companies enter the US market and B2B teams rebuild lead generation after their marketing manager leaves.
+</p>
+<div class="cta">
+<a class="btn" href="/executive-growth-audit">
+                    Start Executive Growth Audit
+                </a>
+<a class="ghost" href="/ai-search-authority-checklist">
+                    Download AI Search Checklist
+                </a>
+</div>
+<!-- =================================================
+                 PROOF METRICS
+                 ================================================= -->
+<div class="hero-benefits">
+<div class="hero-benefit">
+<h4>50+</h4>
+<p>
+                        Executive Growth Audits Completed
+                    </p>
+</div>
+<div class="hero-benefit">
+<h4>+32%</h4>
+<p>
+                        Conversion Rate Improvement
+                    </p>
+</div>
+<div class="hero-benefit">
+<h4>+41%</h4>
+<p>
+                        Qualified Lead Growth
+                    </p>
+</div>
+</div>
+<!-- =================================================
+                 TRUST / MARKET COVERAGE
+                 ================================================= -->
+<div class="hero-trust">
+<span>
+                    TRUSTED BY AMBITIOUS BUSINESSES
+                </span>
+<div class="hero-industries">
+<span>European B2B SaaS</span>
+<span>US Market Entry</span>
+<span>US Expansion Strategy</span>
+<span>Go-to-Market Strategy</span>
+<span>Digital Marketing Recovery</span>
+</div>
+</div>
+</div>
+<!-- =====================================================
+     HERO RESULTS DASHBOARD — US MARKET ENTRY BLUEPRINT
+     ===================================================== -->
+<div class="hero-visual">
+<div class="hero-glow"></div>
+<div class="hero-grid"></div>
+<div class="hero-lines"></div>
+<div class="audit-dashboard expansion-blueprint">
+<!-- HEADER -->
+<div class="blueprint-header">
+<div>
+<span class="blueprint-eyebrow">
+                    GROWTHFORGE STRATEGIC FRAMEWORK
+                </span>
+<h3>US Market Entry Blueprint</h3>
+<p>From European SaaS to US market growth.</p>
+</div>
+<span class="blueprint-status">
+                STRATEGY <span>→</span> EXECUTION
+            </span>
+</div>
+<!-- ORIGIN -->
+<div class="blueprint-origin">
+<span class="origin-icon">EU</span>
+<div>
+<strong>European B2B SaaS</strong>
+<span>Ready to expand into the United States</span>
+</div>
+</div>
+<!-- CONNECTOR -->
+<div class="blueprint-connector">
+<span></span>
+<small>YOUR US EXPANSION STRATEGY</small>
+<span></span>
+</div>
+<!-- STRATEGIC STAGES -->
+<div class="blueprint-stages">
+<div class="blueprint-stage">
+<span class="stage-number">01</span>
+<div class="stage-icon">◎</div>
+<strong>Market Entry</strong>
+<p>
+                    Market research, opportunity assessment
+                    and competitive positioning.
+                </p>
+</div>
+<div class="blueprint-stage">
+<span class="stage-number">02</span>
+<div class="stage-icon">⌘</div>
+<strong>Go-to-Market</strong>
+<p>
+                    US buyer targeting, messaging
+                    and acquisition strategy.
+                </p>
+</div>
+<div class="blueprint-stage">
+<span class="stage-number">03</span>
+<div class="stage-icon">↗</div>
+<strong>Qualified Pipeline</strong>
+<p>
+                    Build repeatable systems
+                    to generate qualified opportunities.
+                </p>
+</div>
+<div class="blueprint-stage">
+<span class="stage-number">04</span>
+<div class="stage-icon">⌁</div>
+<strong>Revenue Growth</strong>
+<p>
+                    Measure, optimize and scale
+                    commercial performance.
+                </p>
+</div>
+</div>
+<!-- FOOTER -->
+<div class="blueprint-footer">
+<div>
+<span class="footer-label">
+                    THE GROWTHFORGE APPROACH
+                </span>
+<strong>
+                    Human strategy. AI-powered execution.
+                </strong>
+</div>
+<span class="footer-arrow">↗</span>
+</div>
+</div>
+</div>
+</div></section><section class="logo-marquee">
+<div class="logo-track">
+<!-- First Set -->
+<img alt="Google Ads" src="images/logos/google-ads.svg.webp"/>
+<img alt="Meta" src="images/logos/meta.svg.webp"/>
+<img alt="Google Analytics" src="images/logos/google-analytics.svg.webp"/>
+<img alt="Google Search Console" src="images/logos/google-search-console.svg.webp"/>
+<img alt="ChatGPT" src="images/logos/chatgpt.svg.webp"/>
+<img alt="Claude" src="images/logos/claude.svg.webp"/>
+<img alt="Perplexity" src="images/logos/perplexity.svg.webp"/>
+<img alt="HubSpot" src="images/logos/hubspot.svg.webp"/>
+<img alt="Microsoft Clarity" src="images/logos/clarity.svg.webp"/>
+<img alt="Shopify" src="images/logos/shopify.svg"/>
+<!-- Duplicate Set (Required for Infinite Loop) -->
+<img alt="Google Ads" src="images/logos/google-ads.svg.webp"/>
+<img alt="Meta" src="images/logos/meta.svg.webp"/>
+<img alt="Google Analytics" src="images/logos/google-analytics.svg.webp"/>
+<img alt="Google Search Console" src="images/logos/google-search-console.svg.webp"/>
+<img alt="ChatGPT" src="images/logos/chatgpt.svg.webp"/>
+<img alt="Claude" src="images/logos/claude.svg.webp"/>
+<img alt="Perplexity" src="images/logos/perplexity.svg.webp"/>
+<img alt="HubSpot" src="images/logos/hubspot.svg.webp"/>
+<img alt="Microsoft Clarity" src="images/logos/clarity.svg.webp"/>
+<img alt="Shopify" src="images/logos/shopify.svg"/>
+</div>
+</section>
+<main class="gf">
+<section class="intro"><div class="wrap intro-grid"><div><p class="kicker">GrowthForge / Growth advisory for B2B SaaS</p><h2>Growth that moves your business <span>forward.</span></h2></div><p>We help European B2B SaaS companies make the move into the US market — and help established teams build a more reliable path from marketing activity to qualified pipeline.</p></div></section>
+<section class="europe"><div class="wrap europe-grid">
+<div class="europe-copy">
+<p class="kicker">A European starting point. A bigger market ahead.</p>
+<h2>From your home market to the US — with a clearer plan.</h2>
+<p>European companies do not enter the US from one shared starting line. Buyer expectations, competitive pressure, language, sales cycles and available resources vary across markets. GrowthForge helps leadership teams turn that complexity into a focused market-entry and growth plan.</p>
+<div aria-label="European business markets" class="city-strip"><span>Berlin</span><span>Amsterdam</span><span>Paris</span><span>Madrid</span><span>Stockholm</span><span>Dublin</span></div>
+</div>
+<div aria-label="Growth strategy session" class="people-photos">
+<figure><img alt="Business leaders collaborating during an executive growth strategy session" loading="lazy" src="/images/growthforge-ai-executive-growth-consulting.webp"/><figcaption>Leadership / Strategy / Execution</figcaption></figure>
+</div>
+</div></section>
+<section class="why"><div class="wrap"><div class="section-top"><div><p class="kicker">Why EU companies hire GrowthForge</p><h2>A US growth partner who understands the distance between strategy and execution.</h2></div><p>Entering the US is not simply a new campaign. It is a new commercial environment. You need informed decisions, focused priorities and a system that can execute.</p></div><div class="why-grid"><article class="why-card"><span class="num">01 / MARKET CONTEXT</span><h3>Understand the market before spending into it.</h3><p>Assess buyer fit, competitive position and market-entry readiness before committing more budget.</p></article><article class="why-card"><span class="num">02 / COMMERCIAL FOCUS</span><h3>Build around qualified opportunities.</h3><p>Connect positioning, acquisition, conversion and sales qualification to the buyers who matter.</p></article><article class="why-card"><span class="num">03 / SENIOR INVOLVEMENT</span><h3>Work directly on the decisions that matter.</h3><p>Get strategic direction and clear priorities, not a disconnected list of marketing tasks.</p></article><article class="why-card"><span class="num">04 / ACCOUNTABILITY</span><h3>Know what to fix, what to fund and what comes next.</h3><p>Use measurable findings and a sequenced roadmap to guide the next stage of growth.</p></article></div></div></section>
+<section class="services"><div class="wrap"><div class="section-top"><div><p class="kicker">Where we create impact</p><h2>Commercial growth, connected.</h2></div><p>From market-entry decisions to the operating system behind demand generation, we work across the parts of growth that influence pipeline.</p></div><div class="services-grid"><article class="service"><span class="num">01 / MARKET</span><div><h3>US market entry</h3><p>Market assessment, ICP definition, positioning and go-to-market priorities.</p></div><span class="arrow">↗</span></article><article class="service"><span class="num">02 / DEMAND</span><div><h3>Demand generation</h3><p>Acquisition strategy, channel performance and qualified lead generation.</p></div><span class="arrow">↗</span></article><article class="service"><span class="num">03 / SYSTEM</span><div><h3>Growth infrastructure</h3><p>Conversion, measurement, automation and repeatable execution.</p></div><span class="arrow">↗</span></article></div></div></section>
+<section class="proof"><div class="wrap"><div class="section-top"><div><p class="kicker">Evidence over promises</p><h2>Make the growth system visible.</h2></div><p>Our work begins by identifying what is working, what is underperforming and where the next commercial improvement should come from.</p></div><div class="proof-grid"><article class="proof-feature"><span class="tag">Client audit / Goal Station</span><div><h3>A clearer view of digital performance and conversion readiness.</h3><p>A structured review of website performance, discoverability and conversion foundations — translated into specific areas for improvement.</p></div></article><div class="proof-side"><article class="proof-stat"><strong>90/100</strong><span>Performance audit score</span></article><article class="proof-stat"><strong>42/100</strong><span>Conversion audit score</span></article></div></div><p class="proof-note">Scores shown are audit assessment results, not revenue or conversion-lift claims.</p></div></section><section class="growth-system-score-section" id="growth-system-score">
+<div class="gss-container">
+<!-- INPUT STATE -->
+<div class="gss-content" id="growth-system-score-input-state">
+<div class="gss-kicker">
+<span class="gss-kicker-dot"></span>
+        GROWTHFORGE
+      </div>
+<div class="gss-heading">
+<span class="gss-overline">FREE GROWTH ASSESSMENT</span>
+<h2>Is Your Growth System<br/><span>Built to Perform?</span></h2>
+<p>Enter your website URL to receive a quick assessment of your growth system.</p>
+</div>
+<form class="gss-form" id="growth-system-score-form" novalidate="">
+<label class="gss-input-label" for="growth-system-score-website">
+          YOUR WEBSITE
+        </label>
+<div class="gss-input-group">
+<div aria-hidden="true" class="gss-url-icon">
+<svg fill="none" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle>
+<path d="M3 12h18M12 3c2.3 2.5 3.3 5.5 3.3 9s-1 6.5-3.3 9c-2.3-2.5-3.3-5.5-3.3-9S9.7 5.5 12 3Z" stroke="currentColor" stroke-width="1.4"></path>
+</svg>
+</div>
+<input aria-label="Your website" autocomplete="url" class="gss-input" id="growth-system-score-website" inputmode="url" name="website" placeholder="https://yourcompany.com" required="" type="url"/>
+<button class="gss-submit" id="growth-system-score-submit" type="submit">
+<span>Get My Score</span>
+<svg aria-hidden="true" fill="none" viewbox="0 0 24 24">
+<path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</button>
+</div>
+<div aria-live="polite" class="gss-error" hidden="" id="growth-system-score-error" role="alert"></div>
+</form>
+<div class="gss-assurance">
+<span>✓ Free assessment</span>
+<span>✓ Quick results</span>
+<span>✓ No commitment</span>
+</div>
+</div>
+<!-- SCORE PREVIEW -->
+<div aria-label="Growth System Score preview" class="gss-visual">
+<div class="gss-visual-top">
+<span class="gss-visual-label">GROWTH SYSTEM SCORE</span>
+<span class="gss-status"><i></i> READY TO ANALYZE</span>
+</div>
+<div class="gss-gauge-wrap">
+<svg aria-hidden="true" class="gss-gauge" viewbox="0 0 260 260">
+<defs>
+<lineargradient id="gssGaugeGradient" x1="0%" x2="100%" y1="100%" y2="0%">
+<stop offset="0%" stop-color="#77739f"></stop>
+<stop offset="100%" stop-color="#b5afd9"></stop>
+</lineargradient>
+</defs>
+<circle class="gss-gauge-track" cx="130" cy="130" r="108"></circle>
+<circle class="gss-gauge-progress" cx="130" cy="130" r="108"></circle>
+</svg>
+<div class="gss-gauge-center">
+<span class="gss-gauge-caption">YOUR SCORE</span>
+<div class="gss-score-reading">
+<span id="growth-system-score-number">?</span>
+<small>/100</small>
+</div>
+<span class="gss-gauge-subtitle">GROWTH SYSTEM SCORE</span>
+</div>
+</div>
+<div class="gss-visual-bottom">
+<span>Discover your growth opportunities.</span>
+</div>
+</div>
+<!-- RESULT STATE -->
+<div class="gss-result" hidden="" id="growth-system-score-result-state">
+<div class="gss-result-top">
+<span class="gss-result-indicator"><i></i> ASSESSMENT COMPLETE</span>
+<span class="gss-result-tag">GROWTHFORGE SCORE</span>
+</div>
+<div class="gss-result-main">
+<div class="gss-result-number">
+<span class="gss-result-score" id="growth-system-score-result-number">?</span>
+<span class="gss-result-denominator">/100</span>
+</div>
+<div class="gss-result-copy">
+<span class="gss-overline">YOUR GROWTH SYSTEM SCORE</span>
+<h3>Your score is ready.</h3>
+<p>Discover what's driving your growth performance and where the biggest opportunities may be.</p>
+</div>
+</div>
+<div class="gss-result-cta">
+<div>
+<strong>Go beyond the score.</strong>
+<span>Get the strategic picture behind your growth.</span>
+</div>
+<a class="gss-audit-link" data-open-audit-modal="true" href="/executive-growth-audit">
+          Explore the Executive Growth Audit <span>→</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<section class="audit"><div class="wrap audit-grid"><div><p class="kicker">Start with the Executive Growth Audit</p><h2>Know what is holding growth back.</h2><p>A focused executive assessment for business leaders who need a clear view of their growth system — and a practical plan for what to do next.</p><ul><li>Six-dimension assessment of your growth system</li><li>Key constraints and highest-impact opportunities</li><li>Prioritised 90-day growth roadmap</li><li>One-hour executive strategy session</li></ul></div><aside class="price-card"><span class="small">One-time investment</span><strong>$750</strong><span class="desc">Executive Growth Audit</span><a data-open-audit-modal="true" href="/executive-growth-audit">Start Your Executive Growth Audit →</a><p class="fine">A structured assessment. Clear recommendations. No long-term commitment required.</p></aside></div></section>
+<section class="approach"><div class="wrap approach-grid"><div><p class="kicker">The audit framework</p><h2>Six areas. One commercial picture.</h2><p>We look at the connected system behind growth, rather than judging individual channels in isolation.</p></div><div class="approach-list"><article class="approach-row"><b>01</b><div><h3>Market &amp; positioning</h3><p>Target segments, buyer needs, differentiation and market readiness.</p></div></article><article class="approach-row"><b>02</b><div><h3>Go-to-market strategy</h3><p>Market priorities, offer clarity, messaging and sales alignment.</p></div></article><article class="approach-row"><b>03</b><div><h3>Demand generation</h3><p>Channel strategy, acquisition quality and demand capture.</p></div></article><article class="approach-row"><b>04</b><div><h3>Conversion &amp; pipeline</h3><p>Website journeys, lead qualification and conversion friction.</p></div></article><article class="approach-row"><b>05</b><div><h3>Measurement &amp; economics</h3><p>Tracking, reporting, acquisition costs and performance visibility.</p></div></article><article class="approach-row"><b>06</b><div><h3>Execution readiness</h3><p>People, process, technology and operating priorities.</p></div></article></div></div></section>
+<section class="case"><div class="wrap case-grid"><div class="case-copy"><p class="kicker">Selected work / Goal Station</p><h2>Find the friction before scaling spend.</h2><p>GrowthForge assessed the digital foundations behind Goal Station's acquisition journey, including performance, visibility and conversion readiness.</p><a href="/case-studies/goal-station">View the case study →</a></div><div class="case-score"><div class="score-line"><span>Overall audit score</span><strong>66/100</strong></div><div class="score-line"><span>Performance</span><strong>90/100</strong></div><div class="score-line"><span>Conversion</span><strong>42/100</strong></div><small>These are diagnostic audit scores. They are not presented as commercial outcomes.</small></div></div></section>
+<section class="faq"><div class="wrap faq-grid"><div><p class="kicker">Before you get started</p><h2>Good questions deserve clear answers.</h2></div><div><details><summary>What do I receive for the $750 Executive Growth Audit?</summary><p>You receive a structured assessment of six growth dimensions, identified constraints and opportunities, a prioritised 90-day roadmap and a one-hour executive strategy session.</p></details><details><summary>Is GrowthForge suitable for EU companies entering the US?</summary><p>Yes. The advisory is designed to help European B2B SaaS leadership teams assess market readiness, sharpen positioning and establish acquisition priorities for US expansion.</p></details><details><summary>Do I have to sign a retainer after the audit?</summary><p>No. The audit is a standalone engagement. Any further execution support is a separate decision.</p></details><details><summary>Will our business information remain confidential?</summary><p>Business information shared for the assessment is treated as confidential and used to inform the engagement.</p></details></div></div></section>
+<section class="final-cta"><div class="wrap final-grid"><div><p class="kicker">Your next growth decision</p><h2>Get a clear view of what needs to happen next.</h2></div><a href="/executive-growth-audit">Book the $750 Executive Growth Audit →</a></div></section>
+<footer class="gf-footer"><div class="wrap"><strong>Growth<span>Forge</span></strong><nav><a href="/about">About</a><a href="/insights">Insights</a><a href="/pricing">Pricing</a><a href="/contact">Contact</a></nav><small>© 2026 GrowthForge Business Consultancy Services.</small></div></footer>
+</main>
+</header><div class="popup-overlay" id="welcome-popup">
+<div class="popup-modal">
+<button class="popup-close" type="button">×</button>
+<h2>Is Your Business Ready for AI Search?</h2>
+<p>
+            Get the free Executive AI Search Checklist and see how visible your business is in ChatGPT, Google AI Overviews, Gemini, Claude and Perplexity.
+        </p>
+<form id="popup-form">
+<input autocomplete="email" id="popup-email" name="email" placeholder="Enter your work email" required="" type="email"/>
+<button type="submit">
+                Get Free Checklist
+            </button>
+</form>
+</div>
+</div><div aria-describedby="growth-audit-modal-description" aria-labelledby="growth-audit-modal-title" aria-modal="true" class="growth-audit-modal" hidden="" id="growth-audit-modal" role="dialog">
+<div class="growth-audit-modal-overlay" data-growth-audit-modal-close=""></div>
+<div class="growth-audit-modal-container">
+<button aria-label="Close Executive Growth Audit" class="growth-audit-modal-close" id="growth-audit-modal-close" type="button">×</button>
+<div class="growth-audit-modal-content">
+<div class="gss-modal-mark">GF</div>
+<div class="growth-audit-modal-badge">EXECUTIVE GROWTH AUDIT</div>
+<h2 class="growth-audit-modal-title" id="growth-audit-modal-title">
+        Your Score Is Just the Starting Point.
+      </h2>
+<p class="growth-audit-modal-description" id="growth-audit-modal-description">
+        Understand what's driving your growth performance, identify constraints, and build a strategic roadmap for what comes next.
+      </p>
+<div class="growth-audit-modal-features">
+<div class="growth-audit-modal-feature"><span>✓</span><span>Identify growth constraints</span></div>
+<div class="growth-audit-modal-feature"><span>✓</span><span>Find highest-impact opportunities</span></div>
+<div class="growth-audit-modal-feature"><span>✓</span><span>Prioritized 90-day growth roadmap</span></div>
+<div class="growth-audit-modal-feature"><span>✓</span><span>Executive-level growth recommendations</span></div>
+</div>
+<div class="growth-audit-modal-actions">
+<a class="growth-audit-modal-primary" href="/executive-growth-audit">
+          Get Your Executive Growth Audit <span>→</span>
+</a>
+<button class="growth-audit-modal-secondary" data-growth-audit-modal-close="" type="button">
+          Maybe Later
+        </button>
+</div>
+<div class="growth-audit-modal-price">
+<strong>$750</strong> <span>One-time investment</span>
+</div>
+</div>
+</div>
+</div><script>
+(() => {
+  const section = document.getElementById('executive-growth-audit');
+
+  if (!section || section.dataset.auditInitialized === 'true') return;
+
+  section.dataset.auditInitialized = 'true';
+
+  const tabs = Array.from(section.querySelectorAll('[data-audit-tab]'));
+  const panels = Array.from(section.querySelectorAll('[data-audit-panel]'));
+
+  const previous = section.querySelector('#audit-previous');
+  const next = section.querySelector('#audit-next');
+  const counter = section.querySelector('#audit-current-number');
+  const dots = Array.from(section.querySelectorAll('.audit-navigation-dots span'));
+
+  let activeIndex = 0;
+
+  function activateTab(index, moveFocus = false) {
+    if (index < 0 || index >= tabs.length) return;
+
+    activeIndex = index;
+
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.setAttribute('tabindex', active ? '0' : '-1');
+
+      panels[i].classList.toggle('is-active', active);
+      panels[i].hidden = !active;
+
+      if (moveFocus && active) tab.focus();
+    });
+
+    counter.textContent = String(index + 1).padStart(2, '0');
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === index);
+      dot.classList.toggle('is-complete', i < index);
+    });
+
+    previous.disabled = index === 0;
+
+    next.disabled = index === tabs.length - 1;
+
+    next.innerHTML = index === tabs.length - 1
+      ? 'End of overview <span>✓</span>'
+      : 'Next category <span>→</span>';
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      activateTab(index);
+    });
+
+    tab.addEventListener('keydown', event => {
+      let target = null;
+
+      if (event.key === 'ArrowRight') {
+        target = (index + 1) % tabs.length;
+      } else if (event.key === 'ArrowLeft') {
+        target = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === 'Home') {
+        target = 0;
+      } else if (event.key === 'End') {
+        target = tabs.length - 1;
+      }
+
+      if (target !== null) {
+        event.preventDefault();
+        activateTab(target, true);
+      }
+    });
+  });
+
+  previous.addEventListener('click', () => {
+    activateTab(activeIndex - 1);
+  });
+
+  next.addEventListener('click', () => {
+    if (activeIndex < tabs.length - 1) {
+      activateTab(activeIndex + 1);
+    }
+  });
+
+  activateTab(0);
+})();
+</script><script src="/chatbot.js"></script><script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const popup = document.getElementById("welcome-popup");
+    const close = document.querySelector(".popup-close");
+    const form = document.getElementById("popup-form");
+    const emailInput = document.getElementById("popup-email");
+
+    if (!popup) {
+        console.error("Popup not found");
+        return;
+    }
+
+    if (!close) {
+        console.error("Close button not found");
+        return;
+    }
+
+    if (!form) {
+        console.error("Popup form not found");
+        return;
+    }
+
+    if (!emailInput) {
+        console.error("Input with id='popup-email' not found");
+        return;
+    }
+
+    function closePopup() {
+        popup.style.display = "none";
+        document.body.style.overflow = "";
+    }
+
+    setTimeout(() => {
+        popup.style.display = "flex";
+        document.body.style.overflow = "hidden";
+    }, 600);
+
+    close.addEventListener("click", closePopup);
+
+    popup.addEventListener("click", (e) => {
+        if (e.target === popup) {
+            closePopup();
+        }
+    });
+
+    form.addEventListener("submit", async (e) => {
+
+        e.preventDefault();
+
+        const email = emailInput.value.trim();
+
+        if (!email) {
+            alert("Please enter your work email.");
+            return;
+        }
+
+        console.log("Submitting:", email);
+
+        try {
+
+            const response = await fetch(
+                "https://growthforgegrowth.app.n8n.cloud/webhook/35b8cdac-eb8a-4763-a993-7679ebd2d2a4",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email,
+                        source: "Website Popup",
+                        page: window.location.href,
+                        timestamp: new Date().toISOString()
+                    })
+                }
+            );
+
+            console.log("Status:", response.status);
+
+if (response.ok) {
+
+    console.log("Webhook success");
+
+    // Google Tag Manager / GA4 Event
+    window.dataLayer = window.dataLayer || [];
+
+    window.dataLayer.push({
+        event: "popup_form_submit",
+        form_name: "AI Search Checklist Popup",
+        form_location: "Homepage Popup",
+        lead_source: "Website Popup"
+    });
+
+    alert("Thank you! Your AI Search Checklist is on its way.");
+
+    form.reset();
+
+    closePopup();
+
+} else {
+
+    const error = await response.text();
+
+    console.error(error);
+
+    alert(
+        "Webhook returned " +
+        response.status +
+        ". Check the browser console."
+    );
+
+}
+
+} catch (err) {
+
+    console.error(err);
+
+    alert(
+        "Network error. Please try again."
+    );
+
+}
+
+});
+
+});
+</script><script>
+/* =========================================================
+   GROWTHFORGE — GROWTH SYSTEM SCORE
+   UPDATED FRONTEND INTEGRATION
+
+   FLOW
+   1. User enters website
+   2. Website is submitted to existing n8n webhook
+   3. n8n returns the Growth System Score
+   4. Frontend extracts score / overall_score
+   5. Score and SVG gauge are updated
+   6. Result state is displayed
+   7. Executive Growth Audit modal opens after 4 seconds
+   8. User can close modal
+   9. Existing Audit CTA can reopen modal
+
+   PRESERVED
+   - Existing n8n webhook URL
+   - POST method
+   - Content-Type: application/json
+   - Existing { website: website } payload
+   - Existing score calculation and response structure
+   - Existing four-second modal delay
+   ========================================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =====================================================
+       ELEMENT SELECTORS
+       ===================================================== */
+
+    const section = document.getElementById(
+        "growth-system-score"
+    );
+
+    const form = document.getElementById(
+        "growth-system-score-form"
+    );
+
+    const websiteInput = document.getElementById(
+        "growth-system-score-website"
+    );
+
+    const submitButton = document.getElementById(
+        "growth-system-score-submit"
+    );
+
+    const errorMessage = document.getElementById(
+        "growth-system-score-error"
+    );
+
+    /* Updated score elements */
+
+    const previewScore = document.getElementById(
+        "growth-system-score-number"
+    );
+
+    const resultScore = document.getElementById(
+        "growth-system-score-result-number"
+    );
+
+    /* Updated SVG gauge */
+
+    const scoreGauge = section
+        ? section.querySelector(".gss-gauge-progress")
+        : null;
+
+    /* Input and result states */
+
+    const inputState = document.getElementById(
+        "growth-system-score-input-state"
+    );
+
+    const resultState = document.getElementById(
+        "growth-system-score-result-state"
+    );
+
+    /* Executive Growth Audit modal */
+
+    const auditModal = document.getElementById(
+        "growth-audit-modal"
+    );
+
+    const auditModalClose = document.getElementById(
+        "growth-audit-modal-close"
+    );
+
+    const auditModalOverlay = auditModal
+        ? auditModal.querySelector(
+            ".growth-audit-modal-overlay"
+        )
+        : null;
+
+    /* Existing CTA in updated HTML */
+
+    const auditResultCTA = section
+        ? section.querySelector(".gss-audit-link")
+        : null;
+
+
+    /* =====================================================
+       SAFETY CHECK
+       ===================================================== */
+
+    if (
+        !section ||
+        !form ||
+        !websiteInput ||
+        !submitButton
+    ) {
+        console.error(
+            "Growth System Score: Required elements not found."
+        );
+
+        return;
+    }
+
+    /*
+     * Prevent duplicate event listeners if the script
+     * is initialized more than once.
+     */
+
+    if (section.dataset.gssInitialized === "true") {
+        return;
+    }
+
+    section.dataset.gssInitialized = "true";
+
+
+    /* =====================================================
+       STATE
+       ===================================================== */
+
+    let currentWebsite = "";
+
+    let currentScore = null;
+
+    let auditModalHasAutoOpened = false;
+
+    let auditModalTimer = null;
+
+    let scoreAnimationFrame = null;
+
+    let previousBodyOverflow = "";
+
+
+    /* =====================================================
+       CONFIGURATION
+       ===================================================== */
+
+    const AUDIT_MODAL_DELAY = 4000;
+
+    const GAUGE_RADIUS = 108;
+
+    const GAUGE_CIRCUMFERENCE =
+        2 * Math.PI * GAUGE_RADIUS;
+
+
+    /* =====================================================
+       INITIAL STATE
+       ===================================================== */
+
+    if (auditModal) {
+        auditModal.hidden = true;
+    }
+
+    if (resultState) {
+        resultState.hidden = true;
+    }
+
+    if (inputState) {
+        inputState.hidden = false;
+    }
+
+    section.classList.remove(
+        "is-result",
+        "is-loading"
+    );
+
+    if (previewScore) {
+        previewScore.textContent = "?";
+    }
+
+    if (resultScore) {
+        resultScore.textContent = "?";
+    }
+
+    resetScoreGauge();
+
+    clearError();
+
+
+    /* =====================================================
+       FORM SUBMISSION
+       ===================================================== */
+
+    form.addEventListener(
+        "submit",
+        async function (event) {
+
+            event.preventDefault();
+
+            clearError();
+
+            cancelAuditModalTimer();
+
+            auditModalHasAutoOpened = false;
+
+            const website = normalizeWebsite(
+                websiteInput.value.trim()
+            );
+
+
+            /* ---------------------------------------------
+               VALIDATION
+               --------------------------------------------- */
+
+            if (!website) {
+
+                showError(
+                    "Please enter your website."
+                );
+
+                websiteInput.focus();
+
+                return;
+            }
+
+            if (!isValidWebsite(website)) {
+
+                showError(
+                    "Please enter a valid website address."
+                );
+
+                websiteInput.focus();
+
+                return;
+            }
+
+            currentWebsite = website;
+
+
+            /* ---------------------------------------------
+               PREPARE NEW ASSESSMENT
+               --------------------------------------------- */
+
+            if (resultState) {
+                resultState.hidden = true;
+            }
+
+            if (inputState) {
+                inputState.hidden = false;
+            }
+
+            section.classList.remove("is-result");
+
+            currentScore = null;
+
+            resetScoreGauge();
+
+            if (previewScore) {
+                previewScore.textContent = "?";
+            }
+
+            if (resultScore) {
+                resultScore.textContent = "?";
+            }
+
+
+            /* ---------------------------------------------
+               LOADING STATE
+               --------------------------------------------- */
+
+            setLoadingState(true);
+
+
+            try {
+
+                /* =========================================
+                   EXISTING N8N WEBHOOK REQUEST
+
+                   DO NOT CHANGE THE WEBHOOK OR PAYLOAD.
+                   ========================================= */
+
+                const response = await fetch(
+                    "https://growthforgegrowth.app.n8n.cloud/webhook/6fc33b00-0750-4d72-b76b-30179a30e384",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            website: website
+                        })
+                    }
+                );
+
+
+                /* -----------------------------------------
+                   READ RESPONSE
+                   ----------------------------------------- */
+
+                const responseText = await response.text();
+
+
+                /* -----------------------------------------
+                   HTTP ERROR
+                   ----------------------------------------- */
+
+                if (!response.ok) {
+
+                    console.error(
+                        "Growth System Score server response:",
+                        response.status,
+                        responseText
+                    );
+
+                    throw new Error(
+                        "Assessment request failed. Please try again."
+                    );
+                }
+
+
+                /* -----------------------------------------
+                   PARSE JSON
+                   ----------------------------------------- */
+
+                let responseData;
+
+                try {
+
+                    responseData = JSON.parse(
+                        responseText
+                    );
+
+                } catch (parseError) {
+
+                    console.error(
+                        "Invalid Growth System Score JSON:",
+                        responseText
+                    );
+
+                    throw new Error(
+                        "The assessment returned an invalid response."
+                    );
+                }
+
+
+                /* -----------------------------------------
+                   NORMALIZE N8N RESPONSE
+                   ----------------------------------------- */
+
+                const result = normalizeResponse(
+                    responseData
+                );
+
+                if (!result) {
+
+                    console.error(
+                        "Unexpected Growth System Score response:",
+                        responseData
+                    );
+
+                    throw new Error(
+                        "Growth System Score was not returned."
+                    );
+                }
+
+
+                /* -----------------------------------------
+                   EXTRACT OVERALL SCORE
+                   ----------------------------------------- */
+
+                const returnedScore =
+                    result.score ??
+                    result.overall_score;
+
+
+                /* -----------------------------------------
+                   VALIDATE SCORE
+                   ----------------------------------------- */
+
+                if (
+                    returnedScore === undefined ||
+                    returnedScore === null ||
+                    returnedScore === ""
+                ) {
+
+                    console.error(
+                        "Score missing from n8n response:",
+                        result
+                    );
+
+                    throw new Error(
+                        "The assessment did not return a score."
+                    );
+                }
+
+                const numericScore = Number(
+                    returnedScore
+                );
+
+                if (
+                    !Number.isFinite(numericScore) ||
+                    numericScore < 0 ||
+                    numericScore > 100
+                ) {
+
+                    console.error(
+                        "Invalid Growth System Score:",
+                        returnedScore
+                    );
+
+                    throw new Error(
+                        "The assessment returned an invalid score."
+                    );
+                }
+
+
+                /* -----------------------------------------
+                   DISPLAY RESULT
+                   ----------------------------------------- */
+
+                displayResult(
+                    Math.round(numericScore)
+                );
+
+
+                /* -----------------------------------------
+                   SCHEDULE AUDIT MODAL
+                   ----------------------------------------- */
+
+                scheduleAuditModal();
+
+
+                /* -----------------------------------------
+                   DEBUG INFORMATION
+                   ----------------------------------------- */
+
+                console.info(
+                    "Growth System Score successfully received:",
+                    numericScore
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Growth System Score error:",
+                    error
+                );
+
+                showError(
+                    error.message ||
+                    "Something went wrong. Please try again."
+                );
+
+            } finally {
+
+                setLoadingState(false);
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       NORMALIZE N8N RESPONSE
+       ===================================================== */
+
+    function normalizeResponse(data) {
+
+        /*
+         * n8n may return:
+         *
+         * [
+         *   {
+         *     "score": 84,
+         *     "overall_score": 84,
+         *     "dimensions": {}
+         *   }
+         * ]
+         *
+         * OR:
+         *
+         * {
+         *   "score": 84,
+         *   "overall_score": 84,
+         *   "dimensions": {}
+         * }
+         */
+
+        if (Array.isArray(data)) {
+
+            if (data.length === 0) {
+                return null;
+            }
+
+            return normalizeResponse(data[0]);
+        }
+
+        if (!data || typeof data !== "object") {
+            return null;
+        }
+
+        /*
+         * Also support a response wrapped inside body.
+         */
+
+        if (
+            data.body &&
+            typeof data.body === "object" &&
+            data.score === undefined &&
+            data.overall_score === undefined
+        ) {
+            return normalizeResponse(data.body);
+        }
+
+        return data;
+    }
+
+
+    /* =====================================================
+       NORMALIZE WEBSITE
+       ===================================================== */
+
+    function normalizeWebsite(value) {
+
+        if (!value) {
+            return "";
+        }
+
+        let website = value.trim();
+
+        if (
+            !website.startsWith("http://") &&
+            !website.startsWith("https://")
+        ) {
+            website = "https://" + website;
+        }
+
+        return website;
+    }
+
+
+    /* =====================================================
+       VALIDATE WEBSITE
+       ===================================================== */
+
+    function isValidWebsite(value) {
+
+        try {
+
+            const url = new URL(value);
+
+            return (
+                (
+                    url.protocol === "http:" ||
+                    url.protocol === "https:"
+                ) &&
+                url.hostname.includes(".")
+            );
+
+        } catch {
+
+            return false;
+
+        }
+    }
+
+
+    /* =====================================================
+       NORMALIZE SCORE
+       ===================================================== */
+
+    function normalizeScore(value) {
+
+        const number = Number(value);
+
+        if (!Number.isFinite(number)) {
+            return null;
+        }
+
+        if (number < 0 || number > 100) {
+            return null;
+        }
+
+        return Math.round(number);
+    }
+
+
+    /* =====================================================
+       DISPLAY RESULT
+       ===================================================== */
+
+    function displayResult(scoreValue) {
+
+        const score = normalizeScore(scoreValue);
+
+        if (score === null) {
+
+            throw new Error(
+                "Growth System Score is invalid."
+            );
+        }
+
+        currentScore = score;
+
+
+        /* ---------------------------------------------
+           UPDATE PREVIEW SCORE
+           --------------------------------------------- */
+
+        if (previewScore) {
+
+            animateScore(
+                previewScore,
+                score
+            );
+
+        }
+
+
+        /* ---------------------------------------------
+           UPDATE RESULT SCORE
+           --------------------------------------------- */
+
+        if (resultScore) {
+
+            animateScore(
+                resultScore,
+                score
+            );
+
+        }
+
+
+        /* ---------------------------------------------
+           UPDATE SVG GAUGE
+           --------------------------------------------- */
+
+        updateScoreGauge(score);
+
+
+        /* ---------------------------------------------
+           SWITCH INPUT TO RESULT
+           --------------------------------------------- */
+
+        if (inputState) {
+            inputState.hidden = true;
+        }
+
+        if (resultState) {
+            resultState.hidden = false;
+        }
+
+
+        /* ---------------------------------------------
+           ACTIVATE RESULT DESIGN
+           --------------------------------------------- */
+
+        section.classList.add("is-result");
+
+
+        /* ---------------------------------------------
+           REMOVE ANY UNWANTED RESULT PRICE
+           --------------------------------------------- */
+
+        removeResultPrice();
+
+
+        /* ---------------------------------------------
+           SCROLL TO RESULT
+           --------------------------------------------- */
+
+        requestAnimationFrame(function () {
+
+            if (resultState) {
+
+                resultState.scrollIntoView({
+                    behavior: "smooth",
+                    block: "nearest"
+                });
+
+            }
+
+        });
+
+    }
+
+
+    /* =====================================================
+       SCORE ANIMATION
+       ===================================================== */
+
+    function animateScore(element, targetScore) {
+
+        if (!element) {
+            return;
+        }
+
+        const duration = 900;
+
+        const startTime = performance.now();
+
+        function update(currentTime) {
+
+            const elapsed =
+                currentTime - startTime;
+
+            const progress = Math.min(
+                elapsed / duration,
+                1
+            );
+
+            const easedProgress =
+                1 - Math.pow(1 - progress, 3);
+
+            const currentValue = Math.round(
+                targetScore * easedProgress
+            );
+
+            element.textContent = currentValue;
+
+            if (progress < 1) {
+
+                scoreAnimationFrame =
+                    requestAnimationFrame(update);
+
+            } else {
+
+                element.textContent = targetScore;
+
+                scoreAnimationFrame = null;
+
+            }
+
+        }
+
+        requestAnimationFrame(update);
+
+    }
+
+
+    /* =====================================================
+       CANCEL SCORE ANIMATION
+       ===================================================== */
+
+    function cancelScoreAnimation() {
+
+        if (scoreAnimationFrame !== null) {
+
+            cancelAnimationFrame(
+                scoreAnimationFrame
+            );
+
+            scoreAnimationFrame = null;
+
+        }
+
+    }
+
+
+    /* =====================================================
+       UPDATE SVG SCORE GAUGE
+       ===================================================== */
+
+    function updateScoreGauge(score) {
+
+        if (!scoreGauge) {
+            return;
+        }
+
+        const percentage = Math.max(
+            0,
+            Math.min(100, score)
+        ) / 100;
+
+        const offset =
+            GAUGE_CIRCUMFERENCE *
+            (1 - percentage);
+
+        scoreGauge.style.strokeDasharray =
+            GAUGE_CIRCUMFERENCE;
+
+        scoreGauge.style.strokeDashoffset =
+            offset;
+
+    }
+
+
+    /* =====================================================
+       RESET SVG SCORE GAUGE
+       ===================================================== */
+
+    function resetScoreGauge() {
+
+        if (!scoreGauge) {
+            return;
+        }
+
+        scoreGauge.style.strokeDasharray =
+            GAUGE_CIRCUMFERENCE;
+
+        scoreGauge.style.strokeDashoffset =
+            GAUGE_CIRCUMFERENCE;
+
+    }
+
+
+    /* =====================================================
+       AUTOMATIC AUDIT MODAL
+       ===================================================== */
+
+    function scheduleAuditModal() {
+
+        if (
+            !auditModal ||
+            auditModalHasAutoOpened
+        ) {
+            return;
+        }
+
+        cancelAuditModalTimer();
+
+        auditModalTimer = setTimeout(function () {
+
+            if (
+                resultState &&
+                resultState.hidden
+            ) {
+                return;
+            }
+
+            if (auditModalHasAutoOpened) {
+                return;
+            }
+
+            auditModalHasAutoOpened = true;
+
+            openAuditModal();
+
+        }, AUDIT_MODAL_DELAY);
+
+    }
+
+
+    /* =====================================================
+       CANCEL AUDIT MODAL TIMER
+       ===================================================== */
+
+    function cancelAuditModalTimer() {
+
+        if (auditModalTimer !== null) {
+
+            clearTimeout(auditModalTimer);
+
+            auditModalTimer = null;
+
+        }
+
+    }
+
+
+    /* =====================================================
+       OPEN AUDIT MODAL
+       ===================================================== */
+
+    function openAuditModal() {
+
+        if (!auditModal) {
+            return;
+        }
+
+        cancelAuditModalTimer();
+
+        auditModal.hidden = false;
+
+        previousBodyOverflow =
+            document.body.style.overflow;
+
+        document.body.style.overflow = "hidden";
+
+        if (auditModalClose) {
+
+            requestAnimationFrame(function () {
+
+                auditModalClose.focus();
+
+            });
+
+        }
+
+    }
+
+
+    /* =====================================================
+       CLOSE AUDIT MODAL
+       ===================================================== */
+
+    function closeAuditModal() {
+
+        if (!auditModal) {
+            return;
+        }
+
+        auditModal.hidden = true;
+
+        document.body.style.overflow =
+            previousBodyOverflow;
+
+        if (auditResultCTA) {
+            auditResultCTA.focus();
+        }
+
+    }
+
+
+    /* =====================================================
+       EXISTING AUDIT CTA
+       ===================================================== */
+
+    if (auditResultCTA) {
+
+        auditResultCTA.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+                openAuditModal();
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       MODAL CLOSE BUTTON
+       ===================================================== */
+
+    if (auditModalClose) {
+
+        auditModalClose.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+                closeAuditModal();
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       MODAL OVERLAY
+       ===================================================== */
+
+    if (auditModalOverlay) {
+
+        auditModalOverlay.addEventListener(
+            "click",
+            closeAuditModal
+        );
+
+    }
+
+
+    /* =====================================================
+       MODAL DATA ATTRIBUTE CLOSE ELEMENTS
+       ===================================================== */
+
+    if (auditModal) {
+
+        auditModal
+            .querySelectorAll(
+                "[data-growth-audit-modal-close]"
+            )
+            .forEach(function (element) {
+
+                element.addEventListener(
+                    "click",
+                    function (event) {
+
+                        event.preventDefault();
+
+                        closeAuditModal();
+
+                    }
+                );
+
+            });
+
+    }
+
+
+    /* =====================================================
+       ESCAPE KEY
+       ===================================================== */
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape" &&
+                auditModal &&
+                !auditModal.hidden
+            ) {
+
+                closeAuditModal();
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       REMOVE UNWANTED RESULT PRICE
+       ===================================================== */
+
+    function removeResultPrice() {
+
+        if (!section) {
+            return;
+        }
+
+        const resultPrices = section.querySelectorAll(
+            ".growth-system-score-price, " +
+            ".growth-system-score-result-price"
+        );
+
+        resultPrices.forEach(function (element) {
+            element.remove();
+        });
+
+    }
+
+
+    /* =====================================================
+       LOADING STATE
+       ===================================================== */
+
+    function setLoadingState(isLoading) {
+
+        section.classList.toggle(
+            "is-loading",
+            isLoading
+        );
+
+        submitButton.disabled = isLoading;
+
+        websiteInput.disabled = isLoading;
+
+        const buttonText =
+            submitButton.querySelector("span");
+
+        if (buttonText) {
+
+            buttonText.textContent = isLoading
+                ? "Analyzing..."
+                : "Get My Score";
+
+        }
+
+        submitButton.setAttribute(
+            "aria-busy",
+            String(isLoading)
+        );
+
+    }
+
+
+    /* =====================================================
+       ERROR HANDLING
+       ===================================================== */
+
+    function showError(message) {
+
+        if (!errorMessage) {
+
+            console.error(
+                "Growth System Score:",
+                message
+            );
+
+            return;
+        }
+
+        errorMessage.textContent = message;
+
+        errorMessage.hidden = false;
+
+    }
+
+
+    /* =====================================================
+       CLEAR ERROR
+       ===================================================== */
+
+    function clearError() {
+
+        if (!errorMessage) {
+            return;
+        }
+
+        errorMessage.textContent = "";
+
+        errorMessage.hidden = true;
+
+    }
+
+
+    /* =====================================================
+       INITIALIZATION COMPLETE
+       ===================================================== */
+
+    console.info(
+        "GrowthForge Growth System Score initialized."
+    );
+
+});
+</script><script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll('[data-open-audit-modal="true"]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();var modal=document.getElementById('growth-audit-modal');if(modal){modal.hidden=false;modal.setAttribute('aria-hidden','false');}});});var modal=document.getElementById('growth-audit-modal');if(modal){modal.querySelectorAll('[data-growth-audit-modal-close],#growth-audit-modal-close').forEach(function(btn){btn.addEventListener('click',function(){modal.hidden=true;modal.setAttribute('aria-hidden','true');});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden){modal.hidden=true;modal.setAttribute('aria-hidden','true');}});}});</script></body></html>
